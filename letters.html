@@ -104,7 +104,7 @@ body{background:radial-gradient(ellipse at 8% 6%,#f2edff 0,transparent 27%),radi
     return;
   }
   grid.innerHTML = letters.map(function (l) {
-    return '<a class="letter-tile' + (l.book ? ' in-book' : '') + '" href="lesson.html?letter=' + encodeURIComponent(l.id) + '" aria-label="حرف ' + l.name + (l.book ? ' — من كتاب الوزارة صفحة ' + l.page : ' — درس إضافي') + '">' +
+    return '<a class="letter-tile' + (l.book ? ' in-book' : '') + '" href="lesson.html?letter=' + encodeURIComponent(l.id) + '" aria-label="حرف ' + l.name + (l.book ? ' — من كتاب الوزارة صفحة ' + l.page + ' من ملف الكتاب' : ' — درس إضافي') + '">' +
       '<span class="glyph" aria-hidden="true">' + l.ch + '</span>' +
       '<span class="tile-name">' + l.name + '</span>' +
       '<span class="tile-hint">' + (l.book ? '📗 ص ' + l.page : '➕ إثرائي') + '</span></a>';
