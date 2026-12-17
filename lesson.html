@@ -124,6 +124,7 @@ h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.35;margin:4px 4px 6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.list li{opacity:1}}
 @media(min-width:600px){.opts{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}}
 </style>
+<script src="letters-ar.js"></script>
 </head>
 <body>
 <header><div class="wrap head">
@@ -245,22 +246,13 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   const BT = window.BT, K = BT.kit;
   const T = K.PARENT_AR;
 
-  const LETTERS = [
-    { ch: 'أ', name: 'الألف', say: 'ألف', h: ['أَ', 'إِ', 'أُ'], forms: [['وحده', 'ا'], ['أول', 'ا'], ['وسط', 'ـا'], ['آخر', 'ـا']], words: [['🦁', 'أَسَد'], ['🐇', 'أَرْنَب'], ['👂', 'أُذُن']], extra: ['🪓', 'فَأْس', 'وسط الكلمة'] },
-    { ch: 'ب', name: 'الباء', say: 'باء', h: ['بَ', 'بِ', 'بُ'], forms: [['وحده', 'ب'], ['أول', 'بـ'], ['وسط', 'ـبـ'], ['آخر', 'ـب']], words: [['🦆', 'بَطَّة'], ['🐄', 'بَقَرَة'], ['🏠', 'بَيْت']], extra: ['📖', 'كِتَاب', 'آخر الكلمة'] },
-    { ch: 'م', name: 'الميم', say: 'ميم', h: ['مَ', 'مِ', 'مُ'], forms: [['وحده', 'م'], ['أول', 'مـ'], ['وسط', 'ـمـ'], ['آخر', 'ـم']], words: [['🍌', 'مَوْز'], ['✂️', 'مِقَصّ'], ['🔑', 'مِفْتَاح']], extra: ['✏️', 'قَلَم', 'وسط الكلمة'] },
-    { ch: 'ح', name: 'الحاء', say: 'حاء', h: ['حَ', 'حِ', 'حُ'], forms: [['وحده', 'ح'], ['أول', 'حـ'], ['وسط', 'ـحـ'], ['آخر', 'ـح']], words: [['🐴', 'حِصَان'], ['🕊️', 'حَمَامَة'], ['🐋', 'حُوت']], extra: ['🍎', 'تُفَّاح', 'آخر الكلمة'] },
-    { ch: 'ج', name: 'الجيم', say: 'جيم', h: ['جَ', 'جِ', 'جُ'], forms: [['وحده', 'ج'], ['أول', 'جـ'], ['وسط', 'ـجـ'], ['آخر', 'ـج']], words: [['🐪', 'جَمَل'], ['🧀', 'جُبْن'], ['🔔', 'جَرَس']], extra: ['❄️', 'ثَلْج', 'آخر الكلمة'] },
-    { ch: 'د', name: 'الدال', say: 'دال', h: ['دَ', 'دِ', 'دُ'], forms: [['وحده', 'د'], ['أول', 'د'], ['وسط', 'ـد'], ['آخر', 'ـد']], words: [['🐻', 'دُبّ'], ['🐓', 'دِيك'], ['🚲', 'دَرَّاجَة']], extra: ['🌹', 'وَرْد', 'آخر الكلمة'] },
-    { ch: 'خ', name: 'الخاء', say: 'خاء', h: ['خَ', 'خِ', 'خُ'], forms: [['وحده', 'خ'], ['أول', 'خـ'], ['وسط', 'ـخـ'], ['آخر', 'ـخ']], words: [['🐑', 'خَرُوف'], ['🥒', 'خِيَار'], ['🍞', 'خُبْز']], extra: ['🌴', 'نَخْلَة', 'وسط الكلمة'] },
-    { ch: 'ت', name: 'التاء', say: 'تاء', h: ['تَ', 'تِ', 'تُ'], forms: [['وحده', 'ت'], ['أول', 'تـ'], ['وسط', 'ـتـ'], ['آخر', 'ـت']], words: [['🐊', 'تِمْسَاح'], ['🍎', 'تُفَّاحَة'], ['👑', 'تَاج']], extra: ['🌱', 'نَبَات', 'وسط الكلمة'] },
-    { ch: 'ل', name: 'اللام', say: 'لام', h: ['لَ', 'لِ', 'لُ'], forms: [['وحده', 'ل'], ['أول', 'لـ'], ['وسط', 'ـلـ'], ['آخر', 'ـل']], words: [['🍋', 'لَيْمُون'], ['🥛', 'لَبَن'], ['🧸', 'لُعْبَة']], extra: ['⛰️', 'جَبَل', 'وسط الكلمة'] },
-    { ch: 'س', name: 'السين', say: 'سين', h: ['سَ', 'سِ', 'سُ'], forms: [['وحده', 'س'], ['أول', 'سـ'], ['وسط', 'ـسـ'], ['آخر', 'ـس']], words: [['🐟', 'سَمَكَة'], ['🐢', 'سُلَحْفَاة'], ['🚗', 'سَيَّارَة']], extra: ['🪑', 'كُرْسِي', 'وسط الكلمة'] },
-    { ch: 'ن', name: 'النون', say: 'نون', h: ['نَ', 'نِ', 'نُ'], forms: [['وحده', 'ن'], ['أول', 'نـ'], ['وسط', 'ـنـ'], ['آخر', 'ـن']], words: [['🐝', 'نَحْلَة'], ['🐯', 'نَمِر'], ['⭐', 'نَجْمَة']], extra: ['🍇', 'عِنَب', 'آخر الكلمة'] },
-  ];
+  const LETTERS = window.BT_LETTERS || [];
   const LET = {};
   LETTERS.forEach((L, i) => (LET[L.name] = K.letterAr(L, i, LETTERS)));
   const L = (n) => LET[n];
+  BT.letters = LETTERS;
+  BT.letterLessons = LET;
+  BT.letterById = (k) => LETTERS.filter((x) => x.id === k || x.name === k || x.ch === k)[0] || null;
 
   /* ---------------- Unit 1: التهيئة ---------------- */
   const u1 = [
@@ -740,7 +732,10 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   const ui = Math.max(0, parseInt(qs.get('u') || '0', 10) || 0);
   const li = Math.max(0, parseInt(qs.get('l') || '0', 10) || 0);
   const course = BT.courses[cid];
-  const lesson = course && course.units[ui] && course.units[ui][li];
+  let lesson = course && course.units[ui] && course.units[ui][li];
+  const letterQ = (qs.get('letter') || '').trim();
+  const letter = letterQ && BT.letterById ? BT.letterById(letterQ) : null;
+  if (letter) lesson = (BT.letterLessons || {})[letter.name] || lesson;
   const app = $('app');
 
   if (!lesson) {
@@ -752,7 +747,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   document.documentElement.lang = ar ? 'ar' : 'en';
   document.documentElement.dir = ar ? 'rtl' : 'ltr';
   document.title = lesson.t + ' — BravoTen';
-  $('backLink').href = 'kg1.html?c=' + encodeURIComponent(cid) + '&u=' + ui;
+  $('backLink').href = letter ? 'letters.html' : 'kg1.html?c=' + encodeURIComponent(cid) + '&u=' + ui;
   if (!ar) app.classList.add('ltr');
 
   const T = ar
@@ -773,13 +768,18 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         hello: 'Let’s learn!', stars: 'stars', sticker: 'sticker', allDone: 'You finished every lesson! 🏆',
       };
   $('backLink').textContent = T.back;
+  const crumbText = letter ? ('حروف العربية · حرف ' + letter.name) : T.crumb(ui, li);
 
   /* ---------- storage ---------- */
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
   };
-  const lid = cid + ':' + ui + ':' + li;
+  const lid = letter ? (function () {
+    let slot = null;
+    (course.units || []).forEach((u, uu) => u.forEach((ls, ll) => { if (ls && ls.t === 'حرف ' + letter.name) slot = cid + ':' + uu + ':' + ll; }));
+    return slot || ('letter:' + letter.ch);
+  })() : cid + ':' + ui + ':' + li;
   const totalStars = () => Object.values(store.get('bt.progress', {})).reduce((a, b) => a + (b.stars || 0), 0);
   const refreshHud = () => { $('totalStars').textContent = totalStars(); };
   refreshHud();
@@ -848,7 +848,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
 
   /* ---------- header / frame ---------- */
   function frame(inner) {
-    return '<div class="crumb">' + esc(T.crumb(ui, li)) + '</div><h1>' + esc(lesson.t) + '</h1><p class="goal">' + esc(lesson.goal || '') + '</p>' + inner;
+    return '<div class="crumb">' + esc(crumbText) + '</div><h1>' + esc(lesson.t) + '</h1><p class="goal">' + esc(lesson.goal || '') + '</p>' + inner;
   }
 
   /* ---------- LEARN phase ---------- */
@@ -978,6 +978,14 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     return ['🌟', lesson.t];
   }
   function nextLessonUrl() {
+    if (letter) {
+      const all = BT.letters || [];
+      const nx = all[all.indexOf(letter) + 1];
+      if (!nx) return null;
+      let slot = null;
+      (course.units || []).forEach((u, uu) => u.forEach((ls, ll) => { if (ls && ls.t === 'حرف ' + nx.name) slot = 'lesson.html?c=' + encodeURIComponent(cid) + '&u=' + uu + '&l=' + ll; }));
+      return slot || ('lesson.html?letter=' + encodeURIComponent(nx.id));
+    }
     let u = ui, l = li + 1;
     if (l >= course.units[u].length) { u++; l = 0; }
     if (u >= course.units.length) return null;
