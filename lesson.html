@@ -121,6 +121,7 @@ h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.35;margin:4px 4px 6px}
 .ltr{direction:ltr;text-align:left}
 .ltr .bubble{direction:ltr}
 .err{text-align:center;padding:40px 10px}
+.src{display:inline-block;margin:0 0 6px;padding:5px 12px;border-radius:99px;background:#f1efff;color:#5140bb;font-size:.85rem;font-weight:bold}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.list li{opacity:1}}
 @media(min-width:600px){.opts{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}}
 </style>
@@ -143,16 +144,54 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   const PARENT_EN = 'For parents: let your child trace the letter in the air, then on the table or in flour or sand, before using a pencil. Praise every try.';
   const at = (arr, i) => arr[((i % arr.length) + arr.length) % arr.length];
 
-  /* ---------- Arabic letter lesson ---------- */
+  /* ---------- Arabic letter lesson ----------
+     كل درس حرف بيطلّع ١٠ أسئلة بالظبط، من مادة الدرس نفسه بس:
+     الحرف، الحركات الثلاث، الكلمات الثلاث، وكلمة الوسط/الآخر.
+     كل سؤال ٣ اختيارات، والتوزيع ثابت مع أي حرف جديد:
+       ١ اختر الحرف · ٢ و٦ كلمة تبدأ بالحرف · ٣ و٤ الحرف الأول في الكلمة
+       · ٥ صورة ← كلمة · ٧ و٨ موضع الحرف · ٩ و١٠ الحركة
+     المشتّتات دايمًا من حروف تانية، ومفيش مشتّت يبدأ بنفس الحرف (عشان مايبقاش
+     صح كمان)، ومفيش مشتّت بنفس الصورة أو نفس الكلمة. */
+  const BARE = (s) => String(s == null ? '' : s).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
+  const LET0 = (s) => BARE(s).replace(/^[أإآٱ]/, 'ا').charAt(0);
+  const POS = ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'];
   function letterAr(L, i, ALL) {
     const others = ALL.filter((_, j) => j !== i);
-    const o2 = [at(others, i).ch, at(others, i + 3).ch];
-    const dw = [at(others, i).words[0], at(others, i + 4).words[1]];
     const lab = (w) => w[0] + ' ' + w[1];
     const W = L.words;
     const ex = L.extra;
+    const key = LET0(L.ch);
+    /* حروف تانية للاختيار منها: مش نفس الحرف ومش نفس أول صوت */
+    const chPool = [];
+    others.forEach((o) => { if (o.ch !== L.ch && LET0(o.ch) !== key && chPool.indexOf(o.ch) < 0) chPool.push(o.ch); });
+    /* كلمات تانية للاختيار منها: مش بادئة بنفس الحرف */
+    const wPool = [];
+    others.forEach((o) => {
+      [o.words[0], o.words[1], o.words[2], o.extra].forEach((w) => {
+        if (!w || !w[1] || LET0(w[1]) === key) return;
+        if (wPool.some((x) => x[1] === w[1])) return;
+        wPool.push([w[0] || '', w[1]]);
+      });
+    });
+    const chD = (seed, n) => {
+      const out = [];
+      for (let k = 0; out.length < n && k < chPool.length * 2; k++) { const c = at(chPool, seed + k); if (out.indexOf(c) < 0) out.push(c); }
+      return out;
+    };
+    const wD = (seed, n, avoid) => {
+      const out = [];
+      for (let k = 0; out.length < n && k < wPool.length * 3; k++) {
+        const w = at(wPool, seed + k);
+        if (avoid && (w[1] === avoid[1] || (w[0] && w[0] === avoid[0]))) continue;
+        if (out.some((x) => x[1] === w[1] || (x[0] && x[0] === w[0]))) continue;
+        out.push(w);
+      }
+      return out;
+    };
+    const startsQ = (w, seed, stem) => ({ q: stem + ' ' + L.name + '؟', o: [lab(w)].concat(wD(seed, 2, w).map(lab)), a: lab(w) });
     return {
       t: 'حرف ' + L.name,
+      src: L.book ? '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ' + L.page : '➕ درس إضافي: الحرف ده مش في منهج الترم الأول',
       goal: 'أتعرّف على حرف ' + L.name + ' وشكله وصوته، وأميّزه في أول الكلمات وفي وسطها وآخرها.',
       steps: [
         { h: 'نلاحظ الحرف', big: L.ch, sub: L.h.join(' — '), p: 'هذا حرف ' + L.name + '. نسمع صوته ونكرره معًا: ' + L.h.join('، ') + '.', say: L.say + '. ' + L.h.join('، ') },
@@ -162,10 +201,16 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { h: 'نكتب الحرف', p: 'نرسم الحرف في الهواء، ثم على الطاولة، ثم على الورقة. نبدأ من النقطة ونتبع الاتجاه.', tip: PARENT_AR },
       ],
       q: [
-        { q: 'اختر حرف ' + L.name, o: [L.ch].concat(o2), a: L.ch },
-        { q: 'أي كلمة تبدأ بحرف ' + L.name + '؟', o: [lab(W[0]), lab(dw[0]), lab(dw[1])], a: lab(W[0]) },
-        { q: 'ما الحرف الأول في كلمة ' + W[1][1] + ' ' + W[1][0] + '؟', o: [L.ch].concat(o2), a: L.ch },
-        { q: 'أين نجد حرف ' + L.name + ' في كلمة ' + ex[1] + ' ' + ex[0] + '؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: ex[2] },
+        { q: 'اختَر حَرْف ' + L.name, o: [L.ch].concat(chD(i, 2)), a: L.ch },
+        startsQ(W[0], i + 1, 'أي كلمة تبدأ بحرف'),
+        { q: 'ما الحرف الأول في كلمة ' + W[1][1] + ' ' + W[1][0] + '؟', o: [L.ch].concat(chD(i + 3, 2)), a: L.ch },
+        { q: 'ما الحرف الأول في كلمة ' + W[2][1] + ' ' + W[2][0] + '؟', o: [L.ch].concat(chD(i + 6, 2)), a: L.ch },
+        { q: 'الصورة ' + W[1][0] + ' — أي كلمة تدل عليها؟', o: [W[1][1]].concat(wD(i + 9, 2, W[1]).map((w) => w[1])), a: W[1][1] },
+        startsQ(W[2], i + 12, 'أي صورة تبدأ بحرف'),
+        { q: 'أين نجد حرف ' + L.name + ' في كلمة ' + ex[1] + ' ' + ex[0] + '؟', o: POS.slice(), a: ex[2] },
+        { q: 'أين نجد حرف ' + L.name + ' في كلمة ' + W[0][1] + ' ' + W[0][0] + '؟', o: POS.slice(), a: 'أول الكلمة' },
+        { q: 'أي شكل لحرف ' + L.name + ' عليه فَتْحَة؟', o: [L.h[0], L.h[1], L.h[2]], a: L.h[0] },
+        { q: 'أي شكل لحرف ' + L.name + ' عليه كَسْرَة؟', o: [L.h[1], L.h[0], L.h[2]], a: L.h[1] },
       ],
     };
   }
@@ -848,7 +893,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
 
   /* ---------- header / frame ---------- */
   function frame(inner) {
-    return '<div class="crumb">' + esc(crumbText) + '</div><h1>' + esc(lesson.t) + '</h1><p class="goal">' + esc(lesson.goal || '') + '</p>' + inner;
+    return '<div class="crumb">' + esc(crumbText) + '</div><h1>' + esc(lesson.t) + '</h1><p class="goal">' + esc(lesson.goal || '') + '</p>' + (lesson.src ? '<p class="src">' + esc(lesson.src) + '</p>' : '') + inner;
   }
 
   /* ---------- LEARN phase ---------- */
@@ -993,7 +1038,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   }
   function finish() {
     const ratio = firstTry / questions.length;
-    const stars = ratio >= 0.99 ? 3 : ratio >= 0.5 ? 2 : 1;
+    const stars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : 1;
     const prog = store.get('bt.progress', {});
     const prev = prog[lid] ? prog[lid].stars || 0 : 0;
     prog[lid] = { stars: Math.max(prev, stars), at: Date.now() };

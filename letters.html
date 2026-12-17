@@ -67,6 +67,10 @@ body{background:radial-gradient(ellipse at 8% 6%,#f2edff 0,transparent 27%),radi
 .letter-tile .tile-name{font-size:.85rem;font-weight:900}
 .letter-tile .tile-hint{font-size:.7rem;color:var(--muted);font-weight:800}
 .letters-note{margin-top:14px}
+.letter-tile.in-book{background:linear-gradient(160deg,#f4fffb,#ffffff);border-color:#cdeee4}
+.letter-tile.in-book .tile-hint{color:#15845d}
+.letters-legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+.letters-legend b{color:var(--ink)}
 @media(max-width:560px){.letters-grid{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}.letter-tile{padding:10px 3px 8px;border-radius:17px}.letter-tile .glyph{font-size:2.1rem}.letter-tile .tile-name{font-size:.78rem}.letter-tile .tile-hint{font-size:.66rem}}
 </style>
 </head>
@@ -78,12 +82,13 @@ body{background:radial-gradient(ellipse at 8% 6%,#f2edff 0,transparent 27%),radi
 </div></header>
 <main id="home">
 <section class="hero" style="padding:26px 0 6px"><div class="wrap"><div class="hero-shell" style="grid-template-columns:1fr;padding:26px 28px">
-<div class="hero-copy"><span class="pill">🔤 حروف اللغة العربية</span><h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">اختار حرفك وابدأ <span class="brand-word">مغامرة</span> جديدة</h1><p>28 حرفًا، ولكل حرف درس كامل: الحركات الثلاث، وأشكال الحرف في أول الكلمة ووسطها وآخرها، وثلاث كلمات مصوّرة، وتدريب قصير في الآخر.</p><div class="hero-actions"><a class="btn btn-primary" href="lesson.html?letter=alif">ابدأ بحرف الألف ←</a><a class="btn btn-light" href="kg1.html">خريطة منهج KG1 🧸</a></div></div>
+<div class="hero-copy"><span class="pill">🔤 حروف اللغة العربية</span><h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">اختار حرفك وابدأ <span class="brand-word">مغامرة</span> جديدة</h1><p>28 حرفًا، ولكل حرف درس كامل: الحركات الثلاث، وأشكال الحرف في أول الكلمة ووسطها وآخرها، وثلاث كلمات مصوّرة، و10 أسئلة في الآخر. الحروف اللي في منهج الترم الأول (11 حرفًا) كلماتها من كتاب الوزارة نفسه.</p><div class="hero-actions"><a class="btn btn-primary" href="lesson.html?letter=alif">ابدأ بحرف الألف ←</a><a class="btn btn-light" href="kg1.html">خريطة منهج KG1 🧸</a></div></div>
 </div></div></section>
 <section class="wrap section" id="letters">
 <div class="section-heading"><div><span class="section-kicker">🎒 فهرس الحروف</span><h2>كل الحروف الـ28</h2><p class="section-desc">اضغط على أي حرف عشان يفتح درسه على طول.</p></div><span class="heading-sticker" aria-hidden="true">🔤</span></div>
 <div class="letters-grid" id="lettersGrid"></div>
 <p class="small letters-note" id="lettersNote">الترتيب زي الأبجدية: من الألف للياء. دروس الحروف اللي في منهج KG1 موجودة كمان في خريطة المنهج.</p>
+<p class="small letters-legend"><span><b>📗 ١١ حرفًا</b> من كتاب الوزارة — الترم الأول</span><span><b>➕ ١٧ حرفًا</b> دروس إضافية برّه منهج الترم الأول</span></p>
 </section>
 </main>
 <footer class="footer"><div class="wrap footer-row"><div><div class="footer-brand">BravoTen | برافوتِن ✨</div><div class="small">اتعلّم، العب، انجح! — خطوة صغيرة كل يوم.</div></div><div class="footer-links"><a href="index.html">الرئيسية ↑</a><a href="letters.html">كل الحروف</a><a href="kg1.html">خريطة KG1</a></div><div class="small">© <span id="year"></span> BravoTen — نموذج أولي تعليمي</div></div></footer>
@@ -99,10 +104,10 @@ body{background:radial-gradient(ellipse at 8% 6%,#f2edff 0,transparent 27%),radi
     return;
   }
   grid.innerHTML = letters.map(function (l) {
-    return '<a class="letter-tile" href="lesson.html?letter=' + encodeURIComponent(l.id) + '" aria-label="حرف ' + l.name + '">' +
+    return '<a class="letter-tile' + (l.book ? ' in-book' : '') + '" href="lesson.html?letter=' + encodeURIComponent(l.id) + '" aria-label="حرف ' + l.name + (l.book ? ' — من كتاب الوزارة صفحة ' + l.page : ' — درس إضافي') + '">' +
       '<span class="glyph" aria-hidden="true">' + l.ch + '</span>' +
       '<span class="tile-name">' + l.name + '</span>' +
-      '<span class="tile-hint">▶ الدرس</span></a>';
+      '<span class="tile-hint">' + (l.book ? '📗 ص ' + l.page : '➕ إثرائي') + '</span></a>';
   }).join('');
 })();
 </script>
