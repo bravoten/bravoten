@@ -130,8 +130,10 @@ h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.35;margin:4px 4px 6px}
 /* ---- interactive book page (lesson: الوعي الصوتي) ---- */
 .bookwrap{margin:14px 0 6px}
 body.bookmode .card{overflow:visible}
-.bookpage{position:relative;width:min(1128px,calc(100vw - 24px));margin-inline:calc((100% - min(1128px,calc(100vw - 24px)))/2);background:#fff;border-radius:16px;overflow:hidden;line-height:0;box-shadow:0 8px 26px #1927441a}
-.bookpage img{display:block;width:100%;height:auto}
+.bookpage{position:relative;width:min(1128px,calc(100vw - 24px));margin-inline:calc((100% - min(1128px,calc(100vw - 24px)))/2);background:#fff;border-radius:16px;line-height:0;box-shadow:0 8px 26px #1927441a}
+.bookpage img{display:block;width:100%;height:auto;border-radius:16px}
+.pinch{display:none}
+@media(max-width:600px){.pinch{display:block}}
 .hs{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border:0;padding:0;background:transparent;border-radius:26%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hs::after{content:'';position:absolute;inset:6%;border-radius:26%;box-shadow:0 0 0 3px #ffd45e,0 0 22px 6px #ffd45eaa;opacity:0;transition:opacity .3s;pointer-events:none}
 .hs.glow::after{opacity:1;animation:hintPulse 1.5s ease-in-out infinite}
@@ -1191,7 +1193,8 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     h += '<div class="hsTag" id="hsTag" aria-live="polite"></div></div>';
     h += '<div class="bookbar"><button class="btn" type="button" id="narrPlay">🔊 نسمع الشرح</button>' +
          '<button class="btn light" type="button" id="narrStop">✋ وقف</button>' +
-         '<span class="bookhint">دوس على أي صورة تسمع صوتها</span></div></div>';
+         '<span class="bookhint">دوس على أي صورة تسمع صوتها</span>' +
+         '<span class="bookhint pinch">لو الكتاب صغير عندك، كبّر الصفحة بإصبعين</span></div></div>';
     return h;
   }
 
