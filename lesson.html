@@ -126,6 +126,24 @@ h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.35;margin:4px 4px 6px}
 .src{display:inline-block;margin:0 0 6px;padding:5px 12px;border-radius:99px;background:#f1efff;color:#5140bb;font-size:.85rem;font-weight:bold}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.list li{opacity:1}}
 @media(min-width:600px){.opts{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}}
+
+/* ---- interactive book page (lesson: الوعي الصوتي) ---- */
+.bookwrap{margin:14px 0 6px}
+body.bookmode .card{overflow:visible}
+.bookpage{position:relative;width:min(1128px,calc(100vw - 24px));margin-inline:calc((100% - min(1128px,calc(100vw - 24px)))/2);background:#fff;border-radius:16px;overflow:hidden;line-height:0;box-shadow:0 8px 26px #1927441a}
+.bookpage img{display:block;width:100%;height:auto}
+.hs{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border:0;padding:0;background:transparent;border-radius:26%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hs::after{content:'';position:absolute;inset:6%;border-radius:26%;box-shadow:0 0 0 3px #ffd45e,0 0 22px 6px #ffd45eaa;opacity:0;transition:opacity .3s;pointer-events:none}
+.hs.glow::after{opacity:1;animation:hintPulse 1.5s ease-in-out infinite}
+@keyframes hintPulse{50%{opacity:.3}}
+.hs:active::after,.hs.hit::after{opacity:1;animation:none;box-shadow:0 0 0 4px #20a78e,0 0 26px 9px #20a78e99}
+.hs.hit{animation:hsPop .45s}
+@keyframes hsPop{35%{transform:scale(1.05)}70%{transform:scale(.985)}100%{transform:scale(1)}}
+.hsTag{position:absolute;transform:translate(-50%,-50%) scale(.9);background:#192744;color:#fff;font-weight:900;font-size:.95rem;padding:7px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;line-height:1.4}
+.hsTag.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.bookbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+.bookbar .btn{min-width:auto}
+.bookhint{color:var(--muted);font-size:.9rem}
 </style>
 <script src="letters-ar.js"></script>
 </head>
@@ -336,11 +354,11 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       ],
     },
     {
-      t: 'الوعي السمعي',
+      t: 'الوعي الصوتي',
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 12 من ملف الكتاب',
       goal: 'أستمع إلى الأصوات المختلفة وأميّز بينها، وأعرف أول صوت في الكلمة.',
       steps: [
-        { h: 'نشاهد الفيديو', video: 'videos/samai.mp4', p: 'نتفرج على الفيديو مرة، وبعدين نكرر معاه.' },
+        { h: 'نشاهد صفحة الكتاب', book: 1, p: 'دي صفحة ١٢ من كتاب الوزارة. دوس على أي صورة تسمع صوتها، وبعدين شغّل الشرح واسمع.' },
         { h: 'أصوات حولنا', p: 'نسمع أصواتًا كثيرة. بعضها عالٍ وبعضها هادئ. نضغط على الصورة ونقلّد الصوت.', items: [['🐱', 'القطة: مياو'], ['🐶', 'الكلب: هاو هاو'], ['🐄', 'البقرة: موو'], ['🐓', 'الديك: كوكو كوكو'], ['🔔', 'الجرس: دينج']] },
         { h: 'أول صوت', p: 'كل كلمة لها صوت في أولها. بطة وبقرة وبيت تبدأ بنفس الصوت (بَ). نستمع ونقلّد.', items: [['🦆', 'بَطَّة', 'بَ'], ['🐄', 'بَقَرَة', 'بَ'], ['🏠', 'بَيْت', 'بَ']] },
       ],
@@ -348,6 +366,13 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'من يقول «موو»؟', o: ['🐄 بقرة', '🐱 قطة', '🐶 كلب'], a: '🐄 بقرة' },
         { q: 'أيّ كلمة تبدأ بنفس صوت «بَطَّة»؟', o: ['🐄 بَقَرَة', '🐱 قِطَّة', '🐘 فِيل'], a: '🐄 بَقَرَة' },
         { q: 'أيّهما صوته أعلى؟', o: ['🔔 جرس', '🤫 همس', '🐈 مواء القطة'], a: '🔔 جرس' },
+        { q: 'في صفحة الكتاب: أيّ صورة صوتها عالي؟', o: ['🔔 الجرس', '🐦 العصفور', '🤫 الولاد'], a: '🔔 الجرس' },
+        { q: 'في صفحة الكتاب: أيّ صورة صوتها هادي؟', o: ['🤫 الولاد', '🔔 الجرس', '🦁 الأسد'], a: '🤫 الولاد' },
+        { q: 'مَن مصدر صوت «التغريد»؟', o: ['🐦 العصفور', '🐱 القطة', '🦁 الأسد'], a: '🐦 العصفور' },
+        { q: 'مَن مصدر صوت «الزئير»؟', o: ['🦁 الأسد', '🐦 العصفور', '🐱 القطة'], a: '🦁 الأسد' },
+        { q: 'مَن مصدر صوت «المواء»؟', o: ['🐱 القطة', '🔔 الجرس', '🦁 الأسد'], a: '🐱 القطة' },
+        { q: 'نلوّن علامة الصوت تحت الصورة اللي صوتها…', o: ['عالٍ', 'هادي', 'ساكت'], a: 'عالٍ' },
+        { q: 'نحط دايرة حوالين الصورة اللي هي…', o: ['مصدر الصوت', 'لون أحمر', 'رقم'], a: 'مصدر الصوت' },
       ],
     },
     {
@@ -1120,9 +1145,11 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
 
   function renderStep() {
     const s = lesson.steps[step];
+    document.body.classList.toggle('bookmode', !!s.book);
     let body = '';
     body += '<div class="mascot-row"><div class="mascot" aria-hidden="true">🧸</div><div class="bubble"><h2>' + esc(s.h) + '</h2>' + (s.p ? '<p>' + esc(s.p) + '</p>' : '') + '<button class="say" id="sayStep">' + T.listen + '</button></div></div>';
     if (s.big) body += '<div class="bigbox"><button class="big" id="bigBtn" aria-label="' + esc(s.sub || s.big) + '">' + esc(s.big) + '</button>' + (s.sub ? '<div class="sub">' + esc(s.sub) + '</div>' : '') + '</div>';
+    if (s.book) body += bookHTML();
     if (s.video) body += '<div class="vidbox"><video class="lvid" controls playsinline preload="metadata" src="' + esc(s.video) + '"></video></div>';
     if (s.forms) body += '<div class="forms">' + s.forms.map((f) => '<div class="form"><b>' + esc(f[1]) + '</b><small>' + esc(f[0]) + '</small></div>').join('') + '</div>';
     if (s.items) {
@@ -1145,7 +1172,84 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     bindStep(s);
   }
 
+
+  /* ---------- interactive book page ---------- */
+  function bookHTML() {
+    const spots = [
+      ['samai-bird.mp3', 'العصفور', 8.51, 25.38, 24.38, 19.16],
+      ['samai-lion.mp3', 'الأسد', 37.68, 31.73, 24.91, 20.18],
+      ['samai-cat.mp3', 'القطة', 64.10, 25.00, 23.85, 18.21],
+      ['', 'الولاد بيهمسوا', 7.36, 60.47, 34.31, 22.65],
+      ['samai-bell.mp3', 'الجرس', 54.79, 60.47, 34.31, 22.65]
+    ];
+    let h = '<div class="bookwrap"><div class="bookpage" id="bookPage">';
+    h += '<img src="samai-page12.webp" width="1128" height="1576" alt="صفحة ١٢ من كتاب الوزارة — نشاط الوعي الصوتي" decoding="async">';
+    spots.forEach(function (p) {
+      h += '<button class="hs" type="button" aria-label="' + esc(p[1]) + '" data-snd="' + p[0] + '" data-name="' + esc(p[1]) +
+           '" style="--l:' + p[2] + '%;--t:' + p[3] + '%;--w:' + p[4] + '%;--h:' + p[5] + '%"></button>';
+    });
+    h += '<div class="hsTag" id="hsTag" aria-live="polite"></div></div>';
+    h += '<div class="bookbar"><button class="btn" type="button" id="narrPlay">▶️ نسمع الشرح</button>' +
+         '<button class="btn light" type="button" id="narrStop">⏹️ وقف</button>' +
+         '<span class="bookhint">دوس على أي صورة تسمع صوتها</span></div></div>';
+    return h;
+  }
+
+  let narrAudio = null, narrPlaying = false;
+
+  function bindBook() {
+    const page = $('bookPage');
+    if (!page) return;
+    const hs = Array.prototype.slice.call(document.querySelectorAll('.hs'));
+    const playBtn = $('narrPlay'), stopBtn = $('narrStop'), tag = $('hsTag');
+    const paint = function () { if (playBtn) playBtn.textContent = narrPlaying ? '⏸️ الشرح شغّال' : '▶️ نسمع الشرح'; };
+    const stopNarr = function () { if (narrAudio) { narrAudio.pause(); try { narrAudio.currentTime = 0; } catch (e) {} } narrPlaying = false; paint(); };
+    const startNarr = function () {
+      if (muted) return;
+      if (!narrAudio) {
+        narrAudio = new Audio('samai-narration.mp3');
+        narrAudio.preload = 'auto';
+        narrAudio.addEventListener('ended', function () { narrPlaying = false; paint(); });
+      }
+      if (narrPlaying) { stopNarr(); return; }
+      try { narrAudio.currentTime = 0; } catch (e) {}
+      const pr = narrAudio.play();
+      if (pr && pr.then) pr.then(function () { narrPlaying = true; paint(); }).catch(function () {});
+      else { narrPlaying = true; paint(); }
+    };
+    if (playBtn) playBtn.addEventListener('click', startNarr);
+    if (stopBtn) stopBtn.addEventListener('click', stopNarr);
+    let tagT = null;
+    const showTag = function (txt, el) {
+      if (!tag) return;
+      const r = el.getBoundingClientRect(), pr = page.getBoundingClientRect();
+      tag.textContent = txt;
+      tag.style.left = ((r.left - pr.left) + r.width / 2) + 'px';
+      tag.style.top = ((r.top - pr.top) + r.height * 0.14) + 'px';
+      tag.classList.add('on');
+      clearTimeout(tagT); tagT = setTimeout(function () { tag.classList.remove('on'); }, 1500);
+    };
+    hs.forEach(function (b) {
+      b.classList.add('glow');
+      b.addEventListener('click', function () {
+        if (narrPlaying) stopNarr();
+        b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+        sparkle(b); if (typeof sPop === 'function') sPop();
+        b.classList.remove('glow');
+        const src = b.dataset.snd;
+        if (src && !muted) {
+          try { const a = new Audio(src); a.play().catch(function () {}); } catch (e) {}
+        } else {
+          showTag('🤫 صوت هادي', b);
+        }
+      });
+    });
+    setTimeout(function () { hs.forEach(function (b) { b.classList.remove('glow'); }); }, 2000);
+    window.addEventListener('pagehide', stopNarr);
+  }
+
   function bindStep(s) {
+    if (s.book) bindBook();
     $('sayStep').addEventListener('click', () => { sPop(); speak(sayOf(s)); });
     const big = $('bigBtn');
     if (big) big.addEventListener('click', () => { sparkle(big); sPop(); speak(s.say || s.sub || s.big); });
