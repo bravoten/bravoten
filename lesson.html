@@ -357,7 +357,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     },
     {
       t: 'الوعي الصوتي',
-      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 12 من ملف الكتاب',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ١٢ من ملف الكتاب',
       goal: 'أستمع إلى الأصوات المختلفة وأميّز بينها، وأعرف أول صوت في الكلمة.',
       steps: [
         { h: 'نشاهد صفحة الكتاب', book: 1, p: 'دي صفحة ١٢ من كتاب الوزارة. دوس على أي صورة تسمع صوتها، وبعدين شغّل الشرح واسمع.' },
@@ -1181,7 +1181,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       ['samai-bird.mp3', 'العصفور', 8.51, 25.38, 24.38, 19.16],
       ['samai-lion.mp3', 'الأسد', 37.68, 31.73, 24.91, 20.18],
       ['samai-cat.mp3', 'القطة', 64.10, 25.00, 23.85, 18.21],
-      ['', 'الولاد بيهمسوا', 7.36, 60.47, 34.31, 22.65],
+      ['samai-boys.mp3', 'الولاد بيهمسوا', 7.36, 60.47, 34.31, 22.65],
       ['samai-bell.mp3', 'الجرس', 54.79, 60.47, 34.31, 22.65]
     ];
     let h = '<div class="bookwrap"><div class="bookpage" id="bookPage">';
@@ -1242,9 +1242,8 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         const src = b.dataset.snd;
         if (src && !muted) {
           try { const a = new Audio(src); a.play().catch(function () {}); } catch (e) {}
-        } else {
-          showTag('🤫 صوت هادي', b);
         }
+        if (b.dataset.name) showTag(b.dataset.name, b);
       });
     });
     setTimeout(function () { hs.forEach(function (b) { b.classList.remove('glow'); }); }, 2000);
