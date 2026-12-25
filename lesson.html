@@ -1189,8 +1189,8 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
            '" style="--l:' + p[2] + '%;--t:' + p[3] + '%;--w:' + p[4] + '%;--h:' + p[5] + '%"></button>';
     });
     h += '<div class="hsTag" id="hsTag" aria-live="polite"></div></div>';
-    h += '<div class="bookbar"><button class="btn" type="button" id="narrPlay">▶️ نسمع الشرح</button>' +
-         '<button class="btn light" type="button" id="narrStop">⏹️ وقف</button>' +
+    h += '<div class="bookbar"><button class="btn" type="button" id="narrPlay">🔊 نسمع الشرح</button>' +
+         '<button class="btn light" type="button" id="narrStop">✋ وقف</button>' +
          '<span class="bookhint">دوس على أي صورة تسمع صوتها</span></div></div>';
     return h;
   }
@@ -1202,7 +1202,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (!page) return;
     const hs = Array.prototype.slice.call(document.querySelectorAll('.hs'));
     const playBtn = $('narrPlay'), stopBtn = $('narrStop'), tag = $('hsTag');
-    const paint = function () { if (playBtn) playBtn.textContent = narrPlaying ? '⏸️ الشرح شغّال' : '▶️ نسمع الشرح'; };
+    const paint = function () { if (playBtn) playBtn.textContent = narrPlaying ? 'الشرح شغّال…' : '🔊 نسمع الشرح'; };
     const stopNarr = function () { if (narrAudio) { narrAudio.pause(); try { narrAudio.currentTime = 0; } catch (e) {} } narrPlaying = false; paint(); };
     const startNarr = function () {
       if (muted) return;
