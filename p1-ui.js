@@ -21,15 +21,10 @@
 
   /* سمك نشاط ٢ من صفحة الكتاب: إحداثيات كنسبة من صورة الشريط */
   var FISH = [
-    { l: 33.5, t: 11.7, w: 10.7, h: 38.3, ok: 1, name: 'إِ' },
-    { l: 49.0, t: 26.9, w: 8.3, h: 24.9, ok: 1, name: 'أ' },
-    { l: 62.1, t: 9.8, w: 10.2, h: 38.3, ok: 0, name: 'ب' },
-    { l: 77.7, t: 13.6, w: 7.7, h: 26.7, ok: 1, name: 'أ' },
-    { l: 23.8, t: 55.6, w: 8.2, h: 26.8, ok: 1, name: 'أ' },
-    { l: 37.9, t: 55.6, w: 11.6, h: 26.8, ok: 0, name: 'ص' },
-    { l: 59.7, t: 51.9, w: 10.2, h: 26.8, ok: 0, name: 'ج' },
-    { l: 78.2, t: 51.9, w: 8.2, h: 26.8, ok: 1, name: 'أ' }
+    { ok: 1, name: 'إ' }, { ok: 0, name: 'ـل' }, { ok: 0, name: 'ـم' }, { ok: 1, name: 'إ' },
+    { ok: 1, name: 'إ' }, { ok: 0, name: 'ع' }, { ok: 0, name: 'ج' }, { ok: 1, name: 'إ' }
   ];
+
 
   var CHANT = [
     ['أَلِفٌ أَرْنَبٌ', 0.40],
@@ -77,6 +72,7 @@
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
     '.p1a-big{height:clamp(300px,62vh,580px);width:auto;display:inline-block}',
     '.p1a-card{height:clamp(230px,44vw,400px);width:auto;display:block;margin:0 auto}',
+    '.p1a-sum{height:clamp(150px,26vh,240px);width:auto;display:block;margin:0 auto 8px}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
@@ -120,7 +116,11 @@
     '.p1fishbox img{width:100%;height:auto;display:block}',
     '.p1fishbox .p1sway{animation:p1sway 6s ease-in-out infinite}',
     '@keyframes p1sway{50%{transform:translateX(6px)}}',
-    '.p1fz{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:50%}',
+    '.p1fisher{text-align:center;margin-bottom:2px}',
+    '.p1fisher img{width:104px;height:auto;display:inline-block}',
+    '.p1fishgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:0 auto}',
+    '.p1fz{border:0;padding:0;background:#e8f5fb;border-radius:14px;cursor:pointer;overflow:hidden;aspect-ratio:1.15;display:block}',
+    '.p1fz img{width:100%;height:100%;object-fit:contain;display:block}',
     '.p1fz.hit{animation:p1pop .5s forwards}',
     '@keyframes p1pop{60%{transform:scale(1.25)}100%{transform:scale(.2);opacity:0}}',
     '.p1fz.bad{animation:p1shake .4s}',
@@ -150,7 +150,7 @@
     '.p1drawstage .p1hint{margin:4px 0 0;font-size:.9rem}',
     '.p1drawstage .p1fb{margin-top:2px;min-height:1.2em;font-size:.95rem}',
     '#p1drawbtn{padding:8px 18px;min-height:0;font-size:.98rem}',
-    '.p1drawbox .p1dghost{position:absolute;left:0;top:0;height:100%;width:100%;opacity:.3}',
+    '.p1drawbox .p1dghost{position:absolute;left:0;top:0;height:100%;width:100%;opacity:.5}',
     '.p1drawbox .p1dink{position:relative;z-index:1}',
     '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
     '.p1drawbox .p1pen.p1glow{animation:p1pulse 1.4s ease-in-out infinite}',
@@ -182,7 +182,7 @@
   function stageDraw() {
     return '<div class="p1stage p1drawstage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<img class="p1dghost" src="p1-a-alif.png" alt="">'
+      + '<img class="p1dghost" src="p1-a-alif-ghost.png" alt="">'
       + '<img class="p1dink" id="p1ink" src="p1-a-alif.png" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
@@ -223,13 +223,14 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fishbox"><div class="p1sway"><img src="p1-fishing-band3.webp" alt="نشاط الصياد من صفحة الكتاب"></div>';
+    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
     FISH.forEach(function (f, i) {
-      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة" style="left:' + f.l + '%;top:' + f.t + '%;width:' + f.w + '%;height:' + f.h + '%"></button>';
+      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="p1-fish' + (i + 1) + '.webp" alt=""></button>';
     });
     h += '</div><p class="p1hint">دوس على السمك اللي عليه حرف الأَلِف</p><p class="p1fb" id="p1fb"></p></div>';
     return h;
   }
+
   function stageChant() {
     var h = '<div class="p1stage"><div class="p1chant">';
     CHANT.forEach(function (l) { h += '<div class="p1line">' + esc(l[0]) + '</div>'; });
@@ -247,9 +248,8 @@
       + '</div><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageSummary() {
-    return '<div class="p1stage"><div class="p1bear">🧸</div>'
-      + '<img class="p1bigimg" src="p1-letter-alef.webp" alt="حرف الألف" style="width:min(110px,32vw)">'
-      + '<div class="p1chips"><span class="p1chip">شكله: أ</span><span class="p1chip alt">صوته: أَ</span></div>'
+    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png" alt="حرف الألف">'
+      + '<div class="p1chips"><span class="p1chip">صوته: أَ</span><span class="p1chip alt">حركاته: أَ · إِ · أُ</span></div>'
       + '<p style="font-weight:900;font-size:1.1rem">لقيته في: أَسَد · أُمّ · إِشَارَة</p>'
       + '<p class="p1hint">يلا نجرّب الأسئلة</p></div>';
   }
@@ -409,7 +409,9 @@
     var traced = false, last = 0, drawing = false, demo = false;
 
     function reveal(p) {
-      var a = (p * 100).toFixed(1), b = Math.min(100, p * 100 + 12).toFixed(1);
+      if (p <= 0) { ink.style.webkitMaskImage = 'none'; ink.style.maskImage = 'none'; ink.style.opacity = '0'; }
+      else { ink.style.opacity = '1'; }
+      var a = Math.max(0, p * 100 - 10).toFixed(1), b = Math.min(100, p * 100).toFixed(1);
       var g = 'linear-gradient(#000 ' + a + '%, rgba(0,0,0,0) ' + b + '%)';
       ink.style.webkitMaskImage = g; ink.style.maskImage = g;
       pen.style.top = (p * 100) + '%';
