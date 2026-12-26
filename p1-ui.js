@@ -21,14 +21,14 @@
 
   /* سمك نشاط ٢ من صفحة الكتاب: إحداثيات كنسبة من صورة الشريط */
   var FISH = [
-    { l: 33.5, t: 21.6, w: 10.7, h: 34.0, ok: 1, name: 'إِ' },
-    { l: 49.0, t: 35.1, w: 8.3, h: 22.1, ok: 1, name: 'أ' },
-    { l: 62.1, t: 19.9, w: 10.2, h: 34.0, ok: 0, name: 'ب' },
-    { l: 77.7, t: 23.3, w: 7.7, h: 23.7, ok: 1, name: 'أ' },
-    { l: 23.8, t: 60.6, w: 8.2, h: 23.8, ok: 1, name: 'أ' },
-    { l: 37.9, t: 60.6, w: 11.6, h: 23.8, ok: 0, name: 'ص' },
-    { l: 59.7, t: 57.3, w: 10.2, h: 23.8, ok: 0, name: 'ج' },
-    { l: 78.2, t: 57.3, w: 8.2, h: 23.8, ok: 1, name: 'أ' }
+    { l: 33.5, t: 11.7, w: 10.7, h: 38.3, ok: 1, name: 'إِ' },
+    { l: 49.0, t: 26.9, w: 8.3, h: 24.9, ok: 1, name: 'أ' },
+    { l: 62.1, t: 9.8, w: 10.2, h: 38.3, ok: 0, name: 'ب' },
+    { l: 77.7, t: 13.6, w: 7.7, h: 26.7, ok: 1, name: 'أ' },
+    { l: 23.8, t: 55.6, w: 8.2, h: 26.8, ok: 1, name: 'أ' },
+    { l: 37.9, t: 55.6, w: 11.6, h: 26.8, ok: 0, name: 'ص' },
+    { l: 59.7, t: 51.9, w: 10.2, h: 26.8, ok: 0, name: 'ج' },
+    { l: 78.2, t: 51.9, w: 8.2, h: 26.8, ok: 1, name: 'أ' }
   ];
 
   var CHANT = [
@@ -113,7 +113,7 @@
     '.p1wcard.done{border-color:#20a78e;background:#f1fdf9}',
     '.p1wcard .p1tick{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:#20a78e;color:#fff;font-weight:900;display:none;place-items:center}',
     '.p1wcard.done .p1tick{display:grid}',
-    '.p1fishbox{position:relative;border-radius:18px;overflow:hidden;background:#eef8fd}',
+    '.p1fishbox{position:relative;border-radius:18px;overflow:hidden;background:#eef8fd;margin:0 -8px}',
     '.p1fishbox img{width:100%;height:auto;display:block}',
     '.p1fishbox .p1sway{animation:p1sway 6s ease-in-out infinite}',
     '@keyframes p1sway{50%{transform:translateX(6px)}}',
@@ -212,7 +212,7 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fishbox"><div class="p1sway"><img src="p1-fishing-band2.webp" alt="نشاط الصياد من صفحة الكتاب"></div>';
+    var h = '<div class="p1stage"><div class="p1fishbox"><div class="p1sway"><img src="p1-fishing-band3.webp" alt="نشاط الصياد من صفحة الكتاب"></div>';
     FISH.forEach(function (f, i) {
       h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة" style="left:' + f.l + '%;top:' + f.t + '%;width:' + f.w + '%;height:' + f.h + '%"></button>';
     });
