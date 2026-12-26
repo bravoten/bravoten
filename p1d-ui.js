@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'p1d-s00.mp3', letter: 'p1d-s01.mp3', name: 'p1d-s02.mp3',
@@ -225,6 +225,23 @@
     '.p1v4 .p1vcard{padding:12px 6px;gap:6px;border-radius:18px;background:#fff;border:1px solid #e6eef6;min-height:186px;justify-content:center;overflow:visible}',
     '.p1v4 .p1vcard img{width:auto;max-width:100%;display:block;border-radius:0}',
     '.p1v4 .p1vcard small{font-size:.8rem;font-weight:800}',
+    /* ضبط أحجام الشاشات الطويلة عشان كل خطوة تدخل ٣٩٠×٨٤٤ من غير سكرول */
+    '.p1card-vowels .p1v4 img{height:118px!important}',
+    '.p1card-vowels .p1v4 .p1vcard{min-height:150px}',
+    '.p1card-vowels .p1v4{margin:8px 0}',
+    '.p1card-story .p1storyimg{max-height:min(13vh,104px)}',
+    '.p1card-story .p1stext{font-size:.78rem;line-height:1.5;padding:6px 8px;margin-top:4px}',
+    '.p1card-story .p1q{font-size:.92rem;margin:6px 0 0}',
+    '.p1card-story .p1opts{gap:6px;margin-top:8px}',
+    '.p1card-story .p1opt{padding:6px 8px;font-size:.85rem}',
+    '.p1card-story .p1btn.light{padding:5px 10px;font-size:.85rem}',
+    '.p1card-summary .p1a-sum{height:clamp(120px,18vh,160px)}',
+    '.p1card-summary .p1hkp img{height:104px!important}',
+    '.p1card-summary .p1hks{gap:8px;margin-bottom:4px}',
+    '.p1card-summary p{margin:3px 0}',
+    '.p1card-summary .p1hklab{margin:0 0 2px}',
+    '.p1card-summary .p1btn{padding:9px 16px;font-size:.95rem}',
+    '.p1card-summary .p1hint{font-size:.82rem}',
     '.p1hks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:320px;margin:10px auto}',
     '@media(min-width:640px){.p1hks{grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px}}',
     '.p1hkp{display:flex;align-items:center;justify-content:center;min-height:150px;background:#fff;border:1px solid #e6eef6;border-radius:16px;padding:8px}',
