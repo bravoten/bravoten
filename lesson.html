@@ -157,6 +157,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1m-ui.js?v=6"></script>
 <script src="p1h-ui.js?v=5"></script>
 <script src="p1j-ui.js?v=2"></script>
+<script src="p1d-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1219,6 +1220,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       { q: 'في الحكاية: الرجل كان راكب إيه؟', o: ['جَمَل', 'حِصَان', 'عَرَبَة'], a: 'جَمَل' }
     ]
   });
+  p1u1.push({
+    t: 'حرف الدال',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ٣٢–٣٤ من ملف الكتاب',
+    goal: 'أتعرف شكل حرف الدال وحركاته، وأسمع كلمات فيها دال، وأقرأ قصة أَدْهَم والهدهد والدراجة.',
+    steps: [
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف الدال', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'نشاط الصياد', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
+    ],
+    q: [
+      { q: 'اسم حرف الدال إيه؟', o: ['دَال', 'ذَال', 'رَاء'], a: 'دَال' },
+      { q: 'صوت حرف الدال إيه؟', o: ['دْ', 'ذْ', 'رْ'], a: 'دْ' },
+      { q: 'فين حرف الدال في كلمة «دَرَّاجَة»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف الدال في كلمة «هُدْهُد»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'فين حرف الدال في كلمة «أَسَد»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+      { q: 'أنهي كلمة فيها حرف الدال؟', o: ['دِرْع', 'قَلَم', 'بَحْر'], a: 'دِرْع' },
+      { q: 'أنهي كلمة مفيهاش حرف الدال؟', o: ['دَوَاء', 'حَبْل', 'مُهَنْدِس'], a: 'حَبْل' },
+      { q: 'كلمة «دُرْج» الحركة على الدال إيه؟', o: ['الضمة (دُ)', 'الفتحة (دَ)', 'الكسرة (دِ)'], a: 'الضمة (دُ)' },
+      { q: 'النشيد بيقول: «دَالُ ...» إيه؟', o: ['دُبٌّ', 'أَسَدٌ', 'هِرٌّ'], a: 'دُبٌّ' },
+      { q: 'في الحكاية: مين اللي أصلح الدراجة؟', o: ['أَدْهَم', 'الْجَدّ', 'الْهُدْهُد'], a: 'أَدْهَم' }
+    ]
+  });
   BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
@@ -1369,6 +1400,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
+    if (_lt.indexOf('الدال') >= 0 && window.BT_P1D) return window.BT_P1D;
     return (window.BT_P1B && _lt.indexOf('الباء') >= 0) ? window.BT_P1B : window.BT_P1;
   }
 
@@ -1399,6 +1431,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1M && BT_P1M.stop) BT_P1M.stop();
     if (window.BT_P1H && BT_P1H.stop) BT_P1H.stop();
     if (window.BT_P1J && BT_P1J.stop) BT_P1J.stop();
+    if (window.BT_P1D && BT_P1D.stop) BT_P1D.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
