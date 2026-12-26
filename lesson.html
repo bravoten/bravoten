@@ -1233,6 +1233,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   const sayOf = (s) => s.say || [s.h, s.p].concat((s.list || []).map((x) => x[1])).concat(s.story || []).filter(Boolean).join('. ');
 
   function renderStep() {
+    if (typeof p1Stop === 'function') p1Stop();
     const s = lesson.steps[step];
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
     let body = '';
@@ -1360,6 +1361,10 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   }
 
   let p1Audio = null, p1Playing = false;
+  function p1Stop() {
+    if (p1Audio) { try { p1Audio.pause(); p1Audio.currentTime = 0; } catch (e) {} p1Audio = null; }
+    p1Playing = false;
+  }
   function bindBookP1(idx) {
     const page = $('bookPage');
     if (!page) return;
@@ -1461,7 +1466,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   let qi = 0, firstTry = 0, mistakes = 0, qWrong = false, locked = false;
   const questions = lesson.q;
 
-  function startGame() { qi = 0; firstTry = 0; mistakes = 0; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function startGame() { if (typeof p1Stop === 'function') p1Stop(); qi = 0; firstTry = 0; mistakes = 0; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
   function renderQuestion() {
     const q = questions[qi];
