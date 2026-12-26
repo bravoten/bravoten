@@ -165,7 +165,7 @@
       + '<svg class="p1svg" id="p1svg" viewBox="0 0 200 300" aria-label="رسم حرف الألف">'
       + '<path class="guide" id="p1guide" d="M104 66 L104 252"/>'
       + '<path class="ink" id="p1ink" d="M104 66 L104 252" style="opacity:0"/>'
-      + '<path class="hz" id="p1hz" d="M88 50 q8 -16 18 -4 q-7 12 -18 4"/>'
+      + '<path class="hz" id="p1hz" d="M90 58 q5 -22 20 -10 q-5 16 -20 10 z" fill="#1f6f8b" stroke="none"/>'
       + '<circle id="p1dot" cx="104" cy="66" r="9"/>'
       + '</svg>'
       + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p>'
