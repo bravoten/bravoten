@@ -159,6 +159,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1j-ui.js?v=2"></script>
 <script src="p1d-ui.js?v=2"></script>
 <script src="p1kh-ui.js?v=6"></script>
+<script src="p1t-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1281,6 +1282,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       { q: 'في الحكاية: الخروف أكل إيه؟', o: ['الْخَسّ', 'اللَّحْم', 'الْخُبْز'], a: 'الْخَسّ' }
     ]
   });
+  p1u1.push({
+    t: 'حرف التاء',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ٣٨–٤٠ من ملف الكتاب',
+    goal: 'أتعرف شكل حرف التاء وحركاته، وأسمع كلمات فيها تاء، وأقرأ قصة التمساح والتاج.',
+    steps: [
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف التاء', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'نشاط الصياد', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
+    ],
+    q: [
+      { q: 'اسم حرف التاء إيه؟', o: ['تَاء', 'نَاء', 'بَاء'], a: 'تَاء' },
+      { q: 'صوت حرف التاء إيه؟', o: ['تْ', 'نْ', 'ثْ'], a: 'تْ' },
+      { q: 'فين حرف التاء في كلمة «تَمْر»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف التاء في كلمة «كَتْكُوت»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'فين حرف التاء في كلمة «بِنْت»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+      { q: 'أنهي كلمة فيها حرف التاء؟', o: ['تِمْسَاح', 'قَرْد', 'أَسَد'], a: 'تِمْسَاح' },
+      { q: 'أنهي كلمة مفيهاش حرف التاء؟', o: ['خِيَار', 'كَتْكُوت', 'بِنْت'], a: 'خِيَار' },
+      { q: 'كلمة «تُفَّاح» الحركة على التاء إيه؟', o: ['الضمة (تُ)', 'الفتحة (تَ)', 'الكسرة (تِ)'], a: 'الضمة (تُ)' },
+      { q: 'النشيد بيقول: «تَاءُ ...» إيه؟', o: ['تُفَّاحٌ', 'تُوتٌ', 'تَاجٌ'], a: 'تُفَّاحٌ' },
+      { q: 'في القصة: التمساح طلب إيه؟', o: ['التَّاج', 'التُّوت', 'الْمَاء'], a: 'التَّاج' }
+    ]
+  });
   BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
@@ -1433,6 +1464,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
     if (_lt.indexOf('الدال') >= 0 && window.BT_P1D) return window.BT_P1D;
     if (_lt.indexOf('الخاء') >= 0 && window.BT_P1KH) return window.BT_P1KH;
+    if (_lt.indexOf('التاء') >= 0 && window.BT_P1T) return window.BT_P1T;
     return (window.BT_P1B && _lt.indexOf('الباء') >= 0) ? window.BT_P1B : window.BT_P1;
   }
 
@@ -1465,6 +1497,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1J && BT_P1J.stop) BT_P1J.stop();
     if (window.BT_P1D && BT_P1D.stop) BT_P1D.stop();
     if (window.BT_P1KH && BT_P1KH.stop) BT_P1KH.stop();
+    if (window.BT_P1T && BT_P1T.stop) BT_P1T.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
