@@ -21,12 +21,12 @@
 
   /* سمك نشاط ٢ من صفحة الكتاب: إحداثيات كنسبة من صورة الشريط */
   var FISH = [
-    { img: 'p1-fish1.webp', ok: 1, name: 'أَ' },
-    { img: 'p1-fish2.webp', ok: 0, name: 'ل' },
-    { img: 'p1-fish3.webp', ok: 0, name: 'ب' },
     { img: 'p1-fish4.webp', ok: 1, name: 'أَ' },
-    { img: 'p1-fish6.webp', ok: 0, name: 'ص' },
-    { img: 'p1-fish7.webp', ok: 0, name: 'ج' }
+    { img: 'p1-fish2.webp', ok: 0, name: 'ل' },
+    { img: 'p1-fish7.webp', ok: 0, name: 'ج' },
+    { img: 'p1-fish5.webp', ok: 1, name: 'أَ' },
+    { img: 'p1-fish3.webp', ok: 0, name: 'ج' },
+    { img: 'p1-fish6.webp', ok: 0, name: 'ص' }
   ];
 
 
@@ -189,16 +189,16 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage"><div class="p1bear">🧸</div>'
-      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png?v=36" alt="حرف الألف">'
+      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png?v=37" alt="حرف الألف">'
       + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p>'
       + '<button class="p1btn p1start" id="p1start">يلا نبدأ 🚀</button></div>';
   }
   function stageLetter() {
-    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png?v=36" alt="حرف الألف"></button>'
+    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png?v=37" alt="حرف الألف"></button>'
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png?v=36" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png?v=37" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div></div>';
@@ -206,8 +206,8 @@
   function stageDraw() {
     return '<div class="p1stage p1drawstage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=36" alt="">'
-      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png?v=36" alt="حرف الألف">'
+      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=37" alt="">'
+      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png?v=37" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
       + '<div class="p1drawctl"><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button>'
@@ -247,9 +247,9 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp?v=36" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
+    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp?v=37" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
     FISH.forEach(function (f, i) {
-      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="' + f.img + '?v=36" alt=""></button>';
+      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="' + f.img + '?v=37" alt=""></button>';
     });
     h += '</div><p class="p1hint">دوس على السمك اللي عليه حرف الأَلِف</p><p class="p1fb" id="p1fb"></p></div>';
     return h;
@@ -263,7 +263,7 @@
   }
 
   function stageStory() {
-    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=36" alt="الأسد والأرنب">'
+    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=37" alt="الأسد والأرنب">'
       + '<button class="p1btn light" id="p1stsay" style="margin-top:12px">🔊 اسمع سؤال القصة</button>'
       + '<p class="p1hint">مين اللي في صورة القصة؟</p>'
       + '<div class="p1opts" id="p1opts">'
@@ -273,7 +273,7 @@
       + '</div><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageSummary() {
-    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png?v=36" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png?v=37" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">صوته: أَ</span></div>'
       + '<p class="p1hklab">حركاته</p>'
       + '<div class="p1hks"><span>أَ</span><span>أُ</span><span>إِ</span></div>'
