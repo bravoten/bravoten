@@ -155,6 +155,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1-ui.js?v=42"></script>
 <script src="p1b-ui.js?v=6"></script>
 <script src="p1m-ui.js?v=6"></script>
+<script src="p1h-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1157,6 +1158,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       { q: 'في الحكاية: مُحَمَّد كان بيلعب مع مين في الْمَلْعَب؟', o: ['مُنِير (باباه)', 'أَخُوه', 'جَدّه'], a: 'مُنِير (باباه)' }
     ]
   });
+  p1u1.push({
+    t: 'حرف الحاء',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ٢٦–٢٨ من ملف الكتاب',
+    goal: 'أتعرف شكل حرف الحاء وحركاته، وأسمع كلمات فيها حاء، وأقرأ قصة حُسَام والحصان والنحل.',
+    steps: [
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف الحاء', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'نشاط الصياد', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
+    ],
+    q: [
+      { q: 'شكل حرف الحاء إيه؟', o: ['زي هلال وليه رأس فوق', 'زي عصاية طويلة', 'زي قارب صغير'], a: 'زي هلال وليه رأس فوق' },
+      { q: 'صوت حرف الحاء إيه؟', o: ['حْ', 'جْ', 'سْ'], a: 'حْ' },
+      { q: 'فين حرف الحاء في كلمة «حِصَان»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف الحاء في كلمة «نَحْلَة»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'فين حرف الحاء في كلمة «مِفْتَاح»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+      { q: 'أنهي كلمة فيها حرف الحاء؟', o: ['قَلَم', 'حُوت', 'بَيْت'], a: 'حُوت' },
+      { q: 'أنهي كلمة مفيهاش حرف الحاء؟', o: ['حِزَام', 'حَقِيبَة', 'مَكْتَب'], a: 'مَكْتَب' },
+      { q: 'كلمة «حُوت» الحركة على الحاء إيه؟', o: ['الضمة (حُ)', 'الفتحة (حَ)', 'الكسرة (حِ)'], a: 'الضمة (حُ)' },
+      { q: 'النشيد بيقول: «حَاءٌ ...» إيه؟', o: ['حِصَانٌ', 'بَيْتٌ', 'مِفْتَاحٌ'], a: 'حِصَانٌ' },
+      { q: 'النشيد: «وَلِمَزَرْعَتِي ..» وبعدها إيه؟', o: ['هَيَّا نَذْهَبْ', 'هَيَّا نَرْكَبْ', 'هَيَّا نَلْعَبْ'], a: 'هَيَّا نَذْهَبْ' }
+    ]
+  });
   BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
@@ -1305,6 +1336,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   function p1UI() {
     const _lt = lesson ? String(lesson.t || '') : '';
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
+    if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
     return (window.BT_P1B && _lt.indexOf('الباء') >= 0) ? window.BT_P1B : window.BT_P1;
   }
 
@@ -1333,6 +1365,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1 && BT_P1.stop) BT_P1.stop();
     if (window.BT_P1B && BT_P1B.stop) BT_P1B.stop();
     if (window.BT_P1M && BT_P1M.stop) BT_P1M.stop();
+    if (window.BT_P1H && BT_P1H.stop) BT_P1H.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
