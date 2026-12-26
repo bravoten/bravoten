@@ -119,6 +119,8 @@
     '.p1fisher{text-align:center;margin-bottom:2px}',
     '.p1fisher img{width:104px;height:auto;display:inline-block}',
     '.p1fishgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:0 auto}',
+    '.p1stage:has(.p1fishgrid){padding-top:2px}',
+    '.p1card:has(.p1fishgrid){min-height:auto;padding-top:14px;padding-bottom:14px}',
     '.p1fz{border:0;padding:0;background:#e8f5fb;border-radius:14px;cursor:pointer;overflow:hidden;aspect-ratio:1.15;display:block}',
     '.p1fz img{width:100%;height:100%;object-fit:contain;display:block}',
     '.p1fz.hit{animation:p1pop .5s forwards}',
