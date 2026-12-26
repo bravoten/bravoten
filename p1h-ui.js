@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '3';
+  var VER = '4';
 
   var SND = {
     cover: 'p1h-s00.mp3', letter: 'p1h-s01.mp3', name: 'p1h-s02.mp3',
@@ -35,7 +35,7 @@
   /* نشاط الصياد (ص٢٣) — إحداثيات نسبة من شريط الصورة نفسه */
   var FISH = [
     { img: 'p1h-f1_hafatha.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
-    { img: 'p1h-f2_jeem.png', ok: 0, lab: 'سمكة عليها حرف الجيم' },
+    { img: 'p1h-f2_jeem.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
     { img: 'p1h-f3_seen.png', ok: 0, lab: 'سمكة عليها حرف السين' },
     { img: 'p1h-f4_ha.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
     { img: 'p1h-f5_ha2.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
