@@ -151,6 +151,7 @@ body.bookmode .card{overflow:visible}
 .p1pages{text-align:center;color:var(--muted);font-size:.85rem;font-weight:800;margin-top:2px}
 </style>
 <script src="letters-ar.js"></script>
+<script src="p1-ui.js"></script>
 </head>
 <body>
 <header><div class="wrap head">
@@ -1070,9 +1071,17 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ١٧–١٩ من ملف الكتاب',
     goal: 'أتعرف شكل حرف الألف وحركاته، وأسمع كلمات فيها ألف، وأقرأ قصة الأسد والأرنب.',
     steps: [
-      { h: 'صفحة ١٧ — شكل الحرف', bookp1: 0, p: 'دي صفحة ١٧ من كتاب الوزارة. دوس على الحرف، وعلى النشيد، وعلى أي كلمة تسمعها.' },
-      { h: 'صفحة ١٨ — الحركات', bookp1: 1, p: 'صفحة ١٨: الحركات القصيرة والسكون. دوس على أي صورة تسمع اسمها.' },
-      { h: 'صفحة ١٩ — القصة', bookp1: 2, p: 'صفحة ١٩: اكتب الحرف، واسمع سؤال القصة، وبعد كده جاوب الأسئلة.' }
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف الألف', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'نشاط الصياد', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
     ],
     q: [
       { q: 'كام شكل لحرف الألف في الدرس؟', o: ['تلاتة: أَ، إِ، ـا', 'اتنين', 'أربعة'], a: 'تلاتة: أَ، إِ، ـا' },
@@ -1232,9 +1241,30 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   }
   const sayOf = (s) => s.say || [s.h, s.p].concat((s.list || []).map((x) => x[1])).concat(s.story || []).filter(Boolean).join('. ');
 
+  function renderP1Step(s) {
+    const total = nSteps;
+    const c = {
+      kind: s.p1, index: step, total: total,
+      nextLabel: step === total - 1 ? T.start : T.next,
+      prevLabel: T.prev,
+      muted: function () { return muted; },
+      fx: { ok: function () { if (typeof sOk === 'function') sOk(); } },
+      go: function (d) {
+        if (d > 0) {
+          if (step < total - 1) { step++; renderStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          else startGame();
+        } else if (step > 0) { step--; renderStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      }
+    };
+    app.innerHTML = BT_P1.render(c);
+    BT_P1.bind(c);
+  }
+
   function renderStep() {
     if (typeof p1Stop === 'function') p1Stop();
+    if (window.BT_P1 && BT_P1.stop) BT_P1.stop();
     const s = lesson.steps[step];
+    if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
     let body = '';
     body += '<div class="mascot-row"><div class="mascot" aria-hidden="true">🧸</div><div class="bubble"><h2>' + esc(s.h) + '</h2>' + (s.p ? '<p>' + esc(s.p) + '</p>' : '') + '<button class="say" id="sayStep">' + T.listen + '</button></div></div>';
@@ -1540,10 +1570,12 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     let h = '<article class="card reward enter"><div class="trophy" aria-hidden="true">🏆</div><h2 style="margin:4px 0">' + esc(pick(T.win)) + '</h2>';
     h += '<div class="stars" id="rs" aria-label="' + stars + ' ' + T.stars + '"><span>⭐</span><span>⭐</span><span>⭐</span></div>';
     h += '<div class="sticker" aria-live="polite"><span class="em">' + esc(st[0]) + '</span><div><small>' + (isNew ? T.got : T.sticker) + '</small><b style="font-size:1.2rem">' + esc(st[1]) + '</b></div></div>';
+    if (cid === 'p1-ar' && window.BT_P1 && BT_P1.home) h += BT_P1.home();
     h += '<div class="actions"><button class="btn go" id="again">' + T.replay + '</button>' + (nu ? '<a class="btn" href="' + nu + '">' + T.nextLesson + '</a>' : '<div class="chip">' + T.allDone + '</div>') + '<a class="btn light" href="' + esc($('backLink').href) + '">' + T.toList + '</a></div></article>';
     app.innerHTML = frame(h);
     document.querySelectorAll('#rs span').forEach((s, i) => { if (i < stars) setTimeout(() => { s.classList.add('on'); sOk(); }, 500 + i * 450); });
     setTimeout(() => { sWin(); confetti(46); }, 300);
+    if (cid === 'p1-ar' && window.BT_P1 && BT_P1.bindHome) BT_P1.bindHome();
     $('again').addEventListener('click', () => { step = 0; renderStep(); window.scrollTo({ top: 0 }); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
