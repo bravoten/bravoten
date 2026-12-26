@@ -74,7 +74,7 @@
     '.p1a-big{height:clamp(280px,56vh,540px);width:auto;display:inline-block}',
     '.p1a-cover{height:clamp(190px,38vh,360px)}',
     '.p1a-name{height:clamp(140px,24vh,210px);margin-bottom:10px}',
-    '.p1a-card{height:auto;width:100%;max-height:min(24vh,175px);object-fit:contain;display:block;margin:0 auto}',
+    '.p1a-card{height:min(21vh,185px);width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}',
     '.p1a-sum{height:clamp(240px,54vh,450px);width:auto;display:block;margin:0 auto 4px}',
     '.p1a-sum+.p1chips{margin:4px 0}',
     '.p1a-sum+.p1chips .p1chip{font-size:.9rem;padding:3px 10px}',
@@ -97,7 +97,7 @@
     '.p1svg .hz{stroke:#1f6f8b;stroke-width:12}',
     '.p1svg circle{fill:#20a78e}',
     '.p1vowels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}',
-    '.p1vcard{border:2px solid #e6e2f5;background:#fff;border-radius:20px;padding:10px 4px;cursor:pointer;min-width:0;overflow:hidden}',
+    '.p1vcard{border:2px solid #e6e2f5;background:#fff;border-radius:20px;padding:12px 4px;cursor:pointer;min-width:0;overflow:hidden;min-height:min(34vh,300px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}',
     '.p1vcard b{display:block;font-family:\'BTNaskh\',serif;font-size:clamp(84px,25vw,158px);line-height:1.55;color:#1f6f8b;padding-top:.1em}',
     '.p1vcard small{color:var(--muted);font-weight:800}',
     '.p1vcard.on{border-color:#20a78e;background:#f1fdf9}',
@@ -135,7 +135,7 @@
     '.p1chant{display:grid;gap:8px;margin:10px 0}',
     '.p1cline{display:none;width:100%;max-width:440px;margin:0 auto;border-radius:10px}',
     '.p1cline.on{display:block}',
-    '.p1card:has(.p1chant){min-height:auto;padding:18px 14px}',
+    '.p1card:has(.p1chant){min-height:min(58vh,520px);display:flex;flex-direction:column;justify-content:center;padding:18px 14px}',
     '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
     '.p1storyimg{width:100%;max-width:520px;max-height:26vh;height:auto;object-fit:contain;border-radius:16px;display:block;margin:0 auto}',
@@ -186,8 +186,8 @@
   function stageName() {
     return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
-      + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div>'
-      + '<p class="p1hint">افتح بقّك وقول: أَ</p></div>';
+      + '<p class="p1hint">افتح بقّك وقول: أَ</p>'
+      + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div></div>';
   }
   function stageDraw() {
     return '<div class="p1stage p1drawstage">'
@@ -203,9 +203,9 @@
   function stageVowels() {
     return '<div class="p1stage">'
       + '<div class="p1vowels">'
-      + '<button class="p1vcard" data-snd="' + SND.va + '"><img class="p1a-card" src="p1-v-fatha.png?v=26" alt="أَ"><small>الفتحة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img class="p1a-card" src="p1-a-damma.png?v=26" alt="أُ"><small>الضمة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img class="p1a-card" src="p1-v-kasra.png?v=26" alt="إِ"><small>الكسرة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.va + '"><img class="p1a-card" src="p1-hk-fatha.png?v=30" alt="أَ"><small>الفتحة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img class="p1a-card" src="p1-hk-damma.png?v=30" alt="أُ"><small>الضمة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img class="p1a-card" src="p1-hk-kasra.png?v=30" alt="إِ"><small>الكسرة</small></button>'
       + '</div>'
       + '<button class="p1btn light" id="p1vsay">🔊 اسمع الشرح</button>'
       + '<p class="p1hint">دوس على كل كارت تسمع الصوت</p><p class="p1fb" id="p1fb"></p></div>';
@@ -243,8 +243,8 @@
 
   function stageChant() {
     return '<div class="p1stage"><div class="p1chant">'
-      + '<img class="p1cline on" src="p1-c1.png?v=29" alt="أَلِفٌ أَرْنَبْ ... عِنْدَ الْمَلْعَبْ">'
-      + '<img class="p1cline" src="p1-c2.png?v=29" alt="مَعَهُ كُرَةٌ ... جَاءَ لِيَلْعَبْ">'
+      + '<img class="p1cline on" src="p1-c1.png?v=31" alt="أَلِفٌ أَرْنَبْ ... عِنْدَ الْمَلْعَبْ">'
+      + '<img class="p1cline" src="p1-c2.png?v=31" alt="مَعَهُ كُرَةٌ ... جَاءَ لِيَلْعَبْ">'
       + '</div><button class="p1btn" id="p1csay">🔊 اسمع وأنشد</button></div>';
   }
 
