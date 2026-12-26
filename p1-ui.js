@@ -74,7 +74,7 @@
     '.p1a-big{height:clamp(280px,56vh,540px);width:auto;display:inline-block}',
     '.p1a-cover{height:clamp(190px,38vh,360px)}',
     '.p1a-name{height:clamp(140px,24vh,210px);margin-bottom:10px}',
-    '.p1a-card{height:min(21vh,185px);width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}',
+    '.p1a-card{height:min(25vh,223px);width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}',
     '.p1a-sum{height:clamp(240px,54vh,450px);width:auto;display:block;margin:0 auto 4px}',
     '.p1a-sum+.p1chips{margin:4px 0}',
     '.p1a-sum+.p1chips .p1chip{font-size:.9rem;padding:3px 10px}',
@@ -97,7 +97,7 @@
     '.p1svg .hz{stroke:#1f6f8b;stroke-width:12}',
     '.p1svg circle{fill:#20a78e}',
     '.p1vowels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}',
-    '.p1vcard{border:2px solid #e6e2f5;background:#fff;border-radius:20px;padding:12px 4px;cursor:pointer;min-width:0;overflow:hidden;min-height:min(34vh,300px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}',
+    '.p1vcard{border:2px solid #e6e2f5;background:#fff;border-radius:20px;padding:12px 4px;cursor:pointer;min-width:0;overflow:hidden;min-height:min(40vh,360px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}',
     '.p1vcard b{display:block;font-family:\'BTNaskh\',serif;font-size:clamp(84px,25vw,158px);line-height:1.55;color:#1f6f8b;padding-top:.1em}',
     '.p1vcard small{color:var(--muted);font-weight:800}',
     '.p1vcard.on{border-color:#20a78e;background:#f1fdf9}',
@@ -203,9 +203,9 @@
   function stageVowels() {
     return '<div class="p1stage">'
       + '<div class="p1vowels">'
-      + '<button class="p1vcard" data-snd="' + SND.va + '"><img class="p1a-card" src="p1-hk-fatha.png?v=30" alt="أَ"><small>الفتحة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img class="p1a-card" src="p1-hk-damma.png?v=30" alt="أُ"><small>الضمة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img class="p1a-card" src="p1-hk-kasra.png?v=30" alt="إِ"><small>الكسرة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.va + '"><img class="p1a-card" src="p1-hk-fatha.png?v=32" alt="أَ"><small>الفتحة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img class="p1a-card" src="p1-hk-damma.png?v=32" alt="أُ"><small>الضمة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img class="p1a-card" src="p1-hk-kasra.png?v=32" alt="إِ"><small>الكسرة</small></button>'
       + '</div>'
       + '<button class="p1btn light" id="p1vsay">🔊 اسمع الشرح</button>'
       + '<p class="p1hint">دوس على كل كارت تسمع الصوت</p><p class="p1fb" id="p1fb"></p></div>';
