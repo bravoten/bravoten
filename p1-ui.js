@@ -5,7 +5,7 @@
   var SND = {
     cover: 'p1-s00.mp3', letter: 'p1-s01.mp3', name: 'p1-s02.mp3',
     draw: 'p1-s03a.mp3', trace: 'p1-s03b.mp3', traced: 'p1-s03c.mp3',
-    vowels: 'p1-s04.mp3', va: 'p1-s04.mp3', vu: 'p1-s04.mp3', vi: 'p1-s04.mp3',
+    vowels: 'p1-s04.mp3', va: 'p1-v-va.mp3', vu: 'p1-v-vu.mp3', vi: 'p1-v-vi.mp3',
     places: 'p1-s05.mp3', words: 'p1-s06.mp3', fish: 'p1-s07.mp3',
     chant: 'p1-w5.mp3', story: 'p1-w4.mp3', summary: 'p1-s10.mp3', home: 'p1-s11.mp3'
   };
@@ -21,14 +21,14 @@
 
   /* سمك نشاط ٢ من صفحة الكتاب: إحداثيات كنسبة من صورة الشريط */
   var FISH = [
-    { l: 33.5, t: 15.7, w: 10.7, h: 26.1, ok: 1, name: 'إِ' },
-    { l: 49.0, t: 26.1, w: 8.3, h: 17.0, ok: 1, name: 'أ' },
-    { l: 62.1, t: 14.4, w: 10.2, h: 26.1, ok: 0, name: 'ب' },
-    { l: 77.7, t: 17.0, w: 7.7, h: 18.2, ok: 1, name: 'أ' },
-    { l: 23.8, t: 45.7, w: 8.2, h: 18.3, ok: 1, name: 'أ' },
-    { l: 37.9, t: 45.7, w: 11.6, h: 18.3, ok: 0, name: 'ص' },
-    { l: 59.7, t: 43.1, w: 10.2, h: 18.3, ok: 0, name: 'ج' },
-    { l: 78.2, t: 43.1, w: 8.2, h: 18.3, ok: 1, name: 'أ' }
+    { l: 33.5, t: 21.6, w: 10.7, h: 34.0, ok: 1, name: 'إِ' },
+    { l: 49.0, t: 35.1, w: 8.3, h: 22.1, ok: 1, name: 'أ' },
+    { l: 62.1, t: 19.9, w: 10.2, h: 34.0, ok: 0, name: 'ب' },
+    { l: 77.7, t: 23.3, w: 7.7, h: 23.7, ok: 1, name: 'أ' },
+    { l: 23.8, t: 60.6, w: 8.2, h: 23.8, ok: 1, name: 'أ' },
+    { l: 37.9, t: 60.6, w: 11.6, h: 23.8, ok: 0, name: 'ص' },
+    { l: 59.7, t: 57.3, w: 10.2, h: 23.8, ok: 0, name: 'ج' },
+    { l: 78.2, t: 57.3, w: 8.2, h: 23.8, ok: 1, name: 'أ' }
   ];
 
   var CHANT = [
@@ -59,6 +59,8 @@
 
   /* ---------- CSS ---------- */
   var CSS = [
+    "@font-face{font-family:'BTAmiri';src:url('amiri-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
+    '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big{font-family:\'BTAmiri\',"Segoe UI",Tahoma,sans-serif}',
     '.p1wrap{max-width:760px;margin:0 auto}',
     '.p1top{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--ink);margin-bottom:6px}',
     '.p1top .p1lesson{font-size:1.02rem}',
@@ -71,7 +73,7 @@
     '.p1nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}',
     '.p1nav .btn{flex:1}',
     '.p1nav .btn[disabled]{opacity:.45}',
-    '.p1bigimg{width:min(160px,44vw);height:auto;display:inline-block}',
+    '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
@@ -92,7 +94,7 @@
     '.p1svg circle{fill:#20a78e}',
     '.p1vowels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}',
     '.p1vcard{border:2px solid #e6e2f5;background:#fff;border-radius:20px;padding:14px 6px;cursor:pointer}',
-    '.p1vcard b{display:block;font-size:clamp(64px,18vw,104px);line-height:1.35;color:#1f6f8b}',
+    '.p1vcard b{display:block;font-family:\'BTAmiri\',serif;font-size:clamp(70px,21vw,130px);line-height:1.55;color:#1f6f8b;padding-top:.1em}',
     '.p1vcard small{color:var(--muted);font-weight:800}',
     '.p1vcard.on{border-color:#20a78e;background:#f1fdf9}',
     '.p1places{display:grid;gap:10px}',
@@ -135,6 +137,12 @@
     '.p1modal.open{display:flex}',
     '.p1modal .p1sheet{background:#fff;border-radius:18px;max-width:min(860px,100%);max-height:92vh;overflow:auto;padding:12px;position:relative}',
     '.p1modal img{width:100%;height:auto;border-radius:12px;margin-bottom:10px;display:block}',
+    '.p1drawbox{position:relative;width:min(280px,64vw);margin:10px auto 0;touch-action:none;-webkit-user-select:none;user-select:none}',
+    '.p1drawbox img{display:block;width:100%;height:auto}',
+    '.p1drawbox .p1dghost{position:absolute;left:0;top:0;opacity:.15;filter:grayscale(1)}',
+    '.p1drawbox .p1dink{position:relative;z-index:1}',
+    '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
+    '.p1drawbox .p1pen.p1glow{animation:p1pulse 1.4s ease-in-out infinite}',
     '.p1modal .p1close{position:sticky;top:0;float:left;border:0;background:#192744;color:#fff;border-radius:12px;padding:8px 12px;font-weight:900;cursor:pointer;z-index:2}'
   ].join('');
   function injectCSS() {
@@ -162,12 +170,11 @@
   }
   function stageDraw() {
     return '<div class="p1stage">'
-      + '<svg class="p1svg" id="p1svg" viewBox="0 0 200 300" aria-label="رسم حرف الألف">'
-      + '<path class="guide" id="p1guide" d="M104 66 L104 252"/>'
-      + '<path class="ink" id="p1ink" d="M104 66 L104 252" style="opacity:0"/>'
-      + '<path class="hz" id="p1hz" d="M90 58 q5 -22 20 -10 q-5 16 -20 10 z" fill="#1f6f8b" stroke="none"/>'
-      + '<circle id="p1dot" cx="104" cy="66" r="9"/>'
-      + '</svg>'
+      + '<div class="p1drawbox" id="p1drawbox">'
+      + '<img class="p1dghost" src="p1-letter-a.webp" alt="">'
+      + '<img class="p1dink" id="p1ink" src="p1-letter-a.webp" alt="حرف الألف">'
+      + '<span class="p1pen" id="p1pen"></span>'
+      + '</div>'
       + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p>'
       + '<div><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button></div>'
       + '<p class="p1fb" id="p1fb"></p></div>';
@@ -205,7 +212,7 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fishbox"><div class="p1sway"><img src="p1-fishing-band.webp" alt="نشاط الصياد من صفحة الكتاب"></div>';
+    var h = '<div class="p1stage"><div class="p1fishbox"><div class="p1sway"><img src="p1-fishing-band2.webp" alt="نشاط الصياد من صفحة الكتاب"></div>';
     FISH.forEach(function (f, i) {
       h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة" style="left:' + f.l + '%;top:' + f.t + '%;width:' + f.w + '%;height:' + f.h + '%"></button>';
     });
@@ -385,53 +392,58 @@
 
   /* ---------- drawing + tracing ---------- */
   function bindDraw(c) {
-    var svg = document.getElementById('p1svg'), ink = document.getElementById('p1ink'),
-        dot = document.getElementById('p1dot'), hint = document.getElementById('p1dhint'),
+    var box = document.getElementById('p1drawbox'), ink = document.getElementById('p1ink'),
+        pen = document.getElementById('p1pen'), hint = document.getElementById('p1dhint'),
         btn = document.getElementById('p1drawbtn');
-    var traced = false, last = 0, drawing = false;
+    var traced = false, last = 0, drawing = false, demo = false;
+
+    function reveal(p) {
+      var a = (p * 100).toFixed(1), b = Math.min(100, p * 100 + 12).toFixed(1);
+      var g = 'linear-gradient(#000 ' + a + '%, rgba(0,0,0,0) ' + b + '%)';
+      ink.style.webkitMaskImage = g; ink.style.maskImage = g;
+      pen.style.top = (p * 100) + '%';
+    }
+    reveal(0);
 
     btn.addEventListener('click', function () {
-      btn.disabled = true;
+      btn.disabled = true; demo = true;
       play(SND.draw);
-      var L = ink.getTotalLength();
-      ink.style.opacity = 1;
-      ink.style.strokeDasharray = L;
-      ink.style.strokeDashoffset = L;
-      ink.style.transition = 'none';
-      // reset then animate
-      void ink.getBoundingClientRect();
-      ink.style.transition = 'stroke-dashoffset 2.2s linear';
-      ink.style.strokeDashoffset = 0;
-      hint.textContent = 'دلوقتي حُطّ صباعك على النقطة الخضراء وامشي على الخطّ';
-      timers.push(setTimeout(function () { play(SND.trace); dot.classList.add('p1glow'); }, 2300));
+      hint.textContent = 'بُصّ على الحرف وهو بيتكتب…';
+      var t0 = null, dur = 2300;
+      requestAnimationFrame(function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        reveal(p);
+        if (p < 1 && demo) { requestAnimationFrame(step); }
+        else if (demo) {
+          demo = false;
+          timers.push(setTimeout(function () {
+            reveal(0); last = 0;
+            hint.textContent = 'دلوقتي دورك: حُطّ صباعك على النقطة الخضراء وامشي على الحرف من فوق لتحت';
+            play(SND.trace); pen.classList.add('p1glow');
+          }, 500));
+        }
+      });
     });
 
-    function pos(e) {
-      var r = svg.getBoundingClientRect();
-      var y = (e.clientY - r.top) / r.height * 300;
-      return Math.max(0, Math.min(1, (y - 66) / (252 - 66)));
+    function prog(e) {
+      var r = box.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
     }
-    function paint(p) {
-      var L = ink.getTotalLength();
-      ink.style.strokeDasharray = L;
-      ink.style.strokeDashoffset = L * (1 - p);
-      dot.setAttribute('cy', 66 + 186 * p);
-    }
-    svg.addEventListener('pointerdown', function (e) {
-      if (btn.disabled === false) return;
+    box.addEventListener('pointerdown', function (e) {
+      if (btn.disabled === false || demo) return;
       drawing = true;
-      svg.setPointerCapture && svg.setPointerCapture(e.pointerId);
-      var p = pos(e);
-      if (p > last) { last = p; paint(p); }
+      box.setPointerCapture && box.setPointerCapture(e.pointerId);
+      var p = prog(e);
+      if (p > last) { last = p; reveal(p); }
     });
-    svg.addEventListener('pointermove', function (e) {
+    box.addEventListener('pointermove', function (e) {
       if (!drawing) return;
-      var p = pos(e);
-      if (p > last) { last = p; paint(p); }
+      var p = prog(e);
+      if (p > last) { last = p; reveal(p); }
       if (last > 0.93 && !traced) {
-        traced = true;
-        paint(1);
-        dot.classList.remove('p1glow');
+        traced = true; reveal(1);
+        pen.classList.remove('p1glow');
         play(SND.traced);
         fb('برافو! ده صوت أَ', true);
         if (c.fx && c.fx.ok) c.fx.ok();
@@ -439,7 +451,7 @@
       }
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
-      svg.addEventListener(ev, function () { drawing = false; });
+      box.addEventListener(ev, function () { drawing = false; });
     });
   }
 
