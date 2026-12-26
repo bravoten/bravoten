@@ -1,0 +1,240 @@
+/* BravoTen — shared theme v1
+   Purpose: make every page an extension of the lesson look (p1-ui.js):
+   white cards, 24px radii, purple/teal soft palette, Amiri letters,
+   child-sized tap targets, calm type. Loaded last in <head> so it wins. */
+
+@font-face{font-family:'BTNaskh';src:url('noto-naskh-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'BTAmiri';src:url('amiri-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --ink:#192744;
+  --muted:#65738a;
+  --line:#eceaf4;
+  --purple:#6654d9;
+  --purple-deep:#5d49ca;
+  --teal:#159b91;
+  --teal-soft:#20a78e;
+  --mint:#e9f8f4;
+  --lilac:#efeaff;
+  --cream:#fffaf3;
+  --card-radius:24px;
+  --card-shadow:0 12px 30px rgba(40,58,104,.07);
+  --tap:54px;
+}
+
+/* ---------- type ---------- */
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'BTNaskh','Segoe UI',Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  font-size:1.04rem;
+  line-height:1.85;
+}
+h1,h2,h3,h4,b,strong,.btn,.nav a,.tile-name,.letter,.glyph,.option,.choice,.lesson-option{
+  font-family:'BTNaskh','Segoe UI',Tahoma,Arial,sans-serif;
+}
+h1,h2,h3{letter-spacing:0;line-height:1.4}
+p,li,.section-desc,.small,.muted{line-height:1.9}
+
+/* ---------- header: one shape everywhere ---------- */
+.site-header,body>header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 22px rgba(25,39,68,.05);
+}
+.header-row,.head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:9px 0;flex-wrap:nowrap;
+}
+.brand{font-size:1.24rem;line-height:1.2;gap:9px}
+.brand-mark{width:44px;height:44px;border-radius:15px;font-size:1.35rem}
+.brand small{font-size:.7rem}
+.back{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:46px;padding:0 16px;border-radius:15px;
+  background:#fff;border:1px solid var(--line);
+  font-weight:900;color:var(--ink);text-decoration:none;
+  box-shadow:0 3px 0 #efecf9;
+}
+.back:hover{background:var(--lilac);border-color:#dcd6f7}
+.nav{gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 13px;border-radius:14px;
+  font-size:.95rem;font-weight:900;white-space:nowrap;
+}
+.nav a:hover{background:var(--mint);color:#127a72}
+.nav .nav-cta{
+  background:linear-gradient(135deg,#7462e8,#5d49ca);
+  color:#fff;box-shadow:0 3px 0 #4635a6;
+}
+.announcement{background:#1b2947;font-size:.85rem}
+.announcement b{color:#ffd47d}
+
+/* ---------- cards: one shape everywhere ---------- */
+.letter-card,.exercise,.panel,.lesson-card,.lesson-stage,.benefit,.stage-card,
+.about,.lesson-modal,.hero-shell,.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--card-radius);
+  box-shadow:var(--card-shadow);
+}
+.stage-card:hover,.benefit:hover{transform:translateY(-3px)}
+.stage-card:before,.stage-card:after{opacity:.5}
+.hero-shell{
+  background:linear-gradient(140deg,#f3eeff 0%,#fffaf3 46%,#e8f8f4 100%);
+  border:1px solid #efeaf9;
+  box-shadow:var(--card-shadow);
+}
+.hero-shell:before{background:#d9d0ff55}
+.hero-shell:after{background:#b8ece355}
+.pill{background:#fff;border:1px solid #e6e0f7;color:var(--purple-deep);font-weight:900}
+.section-kicker{color:var(--teal)}
+
+/* ---------- buttons: child-sized ---------- */
+.btn,.btn-primary,.btn-light,.lesson-option,.option,.choice{
+  min-height:var(--tap);
+  border-radius:16px;
+  font-weight:900;
+  font-size:1.02rem;
+}
+.btn{padding:12px 20px}
+.btn-primary{background:linear-gradient(135deg,#7462e8,#5d49ca);box-shadow:0 4px 0 #4635a6}
+.btn-primary:hover{background:linear-gradient(135deg,#6c59e2,#5443bd)}
+.btn-light{background:#fff;border:1px solid #e6e2f5;color:var(--ink);box-shadow:none}
+.btn-light:hover{background:#f8f6ff;border-color:#d9d2f5}
+.btn:active,.option:active,.choice:active{transform:translateY(2px)}
+
+/* ---------- answer options ---------- */
+.option,.choice,.lesson-option{
+  min-height:58px;
+  border:1px solid #e6e2f5;
+  border-radius:16px;
+  font-size:1.06rem;
+  background:#fff;
+}
+.option:hover:not(:disabled),.choice:hover:not(:disabled),.lesson-option:hover:not(:disabled){
+  border-color:var(--teal);background:#f2fdfa;
+}
+
+/* ---------- letters: Amiri, big ---------- */
+.letter,.glyph,.tile-name{
+  font-family:'BTAmiri',serif;
+  font-weight:700;
+  color:#1789ad;
+}
+.tile-name{font-size:2.35rem;line-height:1.25}
+.letter{color:#1789ad}
+
+/* ---------- lesson page alignment with the index ---------- */
+.p1card{border-radius:var(--card-radius);border:1px solid var(--line);box-shadow:var(--card-shadow)}
+.p1btn{border-radius:16px;min-height:var(--tap);font-size:1.02rem}
+.p1top{font-size:1.02rem}
+
+/* ---------- lists in index pages ---------- */
+.lesson-list .lesson,.lesson-list .lesson-card{min-height:auto}
+.badge,.status{font-weight:900;border-radius:99px}
+
+/* ---------- footer ---------- */
+.footer{background:#fff;border-top:1px solid var(--line);color:var(--ink);margin-top:24px}
+.footer .small,.footer a{color:#4d5b72}
+
+/* ---------- small screens ---------- */
+@media(max-width:800px){
+  .header-row,.head{gap:8px}
+  .nav{overflow-x:auto;justify-content:flex-start;padding-bottom:2px}
+  .nav a{font-size:.92rem;padding:0 11px}
+  .wrap{width:min(1120px,94%)}
+}
+@media(max-width:420px){
+  body{font-size:1.02rem}
+  .brand{font-size:1.12rem}
+  .brand-mark{width:40px;height:40px;border-radius:13px}
+  .hero-shell{padding:18px;border-radius:22px}
+  .tile-name{font-size:2.15rem}
+  .btn{min-height:52px}
+}
+
+/* ---------- v2: calmer chrome, one nav shape ---------- */
+.head,.header-row{min-height:60px}
+.yearnav{display:flex;gap:6px;flex-wrap:wrap}
+.yearnav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
+  border-radius:14px;background:#fff;border:1px solid var(--line);
+  font-weight:900;text-decoration:none;
+}
+.yearnav a[aria-current="page"]{
+  background:linear-gradient(135deg,#7462e8,#5d49ca);color:#fff;border-color:transparent;
+  box-shadow:0 3px 0 #4635a6;
+}
+.heading-sticker{display:none}
+.hero-note,.hero .small{color:var(--muted)}
+.sticker-chip{
+  background:var(--mint);border:1px solid #cdeee6;border-radius:16px;
+}
+.badge,.status{background:var(--lilac);color:#4a3aa8;border:0}
+
+@media(max-width:800px){
+  .announcement{display:none}
+  .nav{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:2px 0 4px}
+  .nav a{flex:0 0 auto}
+  .floating-card,.hero-shell:before,.hero-shell:after{display:none}
+  .hero{padding:16px 0 10px}
+  .hero h1{font-size:clamp(1.9rem,7.6vw,2.5rem)}
+  .stage-grid,.quick-benefits{gap:10px}
+}
+@media(max-width:420px){
+  .head,.header-row{min-height:56px}
+  .back{min-height:44px;padding:0 13px;font-size:.92rem}
+}
+
+/* ---------- header controls ---------- */
+.hud{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;
+  border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:900;
+}
+.mute{
+  width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);
+  font-size:1.1rem;display:grid;place-items:center;
+}
+.brand small{display:block;font-size:.68rem;color:var(--muted);font-weight:800;margin-top:1px}
+@media(max-width:420px){
+  .brand small{display:none}
+  .chip,.mute{min-height:42px;height:42px}
+}
+
+/* ---------- mobile header: two rows, nothing hidden ---------- */
+.brand{min-width:0}
+.brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){
+  .header-row,.head{flex-wrap:wrap;row-gap:8px}
+  .brand{flex:1 1 auto}
+  .nav{flex:1 1 100%;width:100%;display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding-bottom:2px}
+  .nav a{flex:1 1 auto;text-align:center;padding:9px 8px;font-size:.8rem;border-radius:12px}
+  .nav a.nav-cta{flex:1 1 100%}
+}
+
+/* ---------- current page pill ---------- */
+.nav a[aria-current="page"]{
+  background:linear-gradient(180deg,#6b5bd2,#5a4bc0);color:#fff;border-color:transparent;
+  box-shadow:0 6px 14px rgba(107,91,210,.28);
+}
+.nav a[aria-current="page"]:hover{color:#fff}
+
+/* ---------- fix: hero decorative circles must not cut card edges ---------- */
+.hero-shell{overflow:hidden}
+.hero-shell:before{top:16px;right:24%;width:150px;height:150px}
+.hero-shell:after{bottom:16px;left:24%;width:112px;height:112px}
+
+/* ---------- fix: lesson grid, equal cards, no orphan ---------- */
+.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.lesson-list>.lesson{height:100%}
+.lesson-list>.lesson:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:650px){
+  .lesson-list{grid-template-columns:1fr;grid-auto-rows:auto}
+  .lesson-list>.lesson:last-child:nth-child(odd){grid-column:auto}
+}
