@@ -75,6 +75,8 @@
     '.p1nav .btn[disabled]{opacity:.45}',
     '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
+    '.p1a-big{height:clamp(300px,46vh,430px);width:auto;display:inline-block}',
+    '.p1a-card{height:clamp(210px,42vw,330px);width:auto;display:block;margin:0 auto}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
@@ -138,9 +140,9 @@
     '.p1modal.open{display:flex}',
     '.p1modal .p1sheet{background:#fff;border-radius:18px;max-width:min(860px,100%);max-height:92vh;overflow:auto;padding:12px;position:relative}',
     '.p1modal img{width:100%;height:auto;border-radius:12px;margin-bottom:10px;display:block}',
-    '.p1drawbox{position:relative;width:min(520px,90vw);margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}',
-    '.p1drawbox .p1dghost,.p1drawbox .p1dink{display:block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(220px,46vh,460px);line-height:1;color:#1789ad}',
-    '.p1drawbox .p1dghost{position:absolute;left:0;right:0;top:0;color:#cfdae1}',
+    '.p1drawbox{position:relative;display:inline-block;line-height:0;margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}',
+    '.p1drawbox .p1dink{display:block;height:clamp(300px,46vh,430px);width:auto}',
+    '.p1drawbox .p1dghost{position:absolute;left:0;top:0;height:100%;width:100%;opacity:.2}',
     '.p1drawbox .p1dink{position:relative;z-index:1}',
     '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
     '.p1drawbox .p1pen.p1glow{animation:p1pulse 1.4s ease-in-out infinite}',
@@ -156,15 +158,15 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage"><div class="p1bear">🧸</div>'
-      + '<span class="p1bigletter p1glow">أ</span>'
+      + '<img class="p1a-big p1glow" src="p1-a-alif.png" alt="حرف الألف">'
       + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p></div>';
   }
   function stageLetter() {
-    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><span class="p1bigletter">أ</span></button>'
+    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png" alt="حرف الألف"></button>'
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><span class="p1bigletter">أ</span>'
+    return '<div class="p1stage"><img class="p1a-big" src="p1-a-alif.png" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p></div>';
@@ -172,8 +174,8 @@
   function stageDraw() {
     return '<div class="p1stage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<span class="p1dghost" aria-hidden="true">أ</span>'
-      + '<span class="p1dink" id="p1ink">أ</span>'
+      + '<img class="p1dghost" src="p1-a-alif.png" alt="">'
+      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
       + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p>'
@@ -183,9 +185,9 @@
   function stageVowels() {
     return '<div class="p1stage">'
       + '<div class="p1vowels">'
-      + '<button class="p1vcard" data-snd="' + SND.va + '"><b>أَ</b><small>الفتحة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vu + '"><b>أُ</b><small>الضمة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vi + '"><b>إِ</b><small>الكسرة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.va + '"><img class="p1a-card" src="p1-a-fatha.png" alt="أَ"><small>الفتحة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img class="p1a-card" src="p1-a-damma.png" alt="أُ"><small>الضمة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img class="p1a-card" src="p1-a-kasra.png" alt="إِ"><small>الكسرة</small></button>'
       + '</div>'
       + '<button class="p1btn light" id="p1vsay">🔊 اسمع الشرح</button>'
       + '<p class="p1hint">دوس على كل كارت تسمع الصوت</p><p class="p1fb" id="p1fb"></p></div>';
