@@ -21,8 +21,12 @@
 
   /* سمك نشاط ٢ من صفحة الكتاب: إحداثيات كنسبة من صورة الشريط */
   var FISH = [
-    { ok: 1, name: 'إ' }, { ok: 0, name: 'ـل' }, { ok: 0, name: 'ـم' }, { ok: 1, name: 'إ' },
-    { ok: 1, name: 'إ' }, { ok: 0, name: 'ع' }, { ok: 0, name: 'ج' }, { ok: 1, name: 'إ' }
+    { img: 'p1-fish1.webp', ok: 1, name: 'أَ' },
+    { img: 'p1-fish2.webp', ok: 0, name: 'ل' },
+    { img: 'p1-fish3.webp', ok: 0, name: 'ب' },
+    { img: 'p1-fish4.webp', ok: 1, name: 'أَ' },
+    { img: 'p1-fish6.webp', ok: 0, name: 'ص' },
+    { img: 'p1-fish7.webp', ok: 0, name: 'ج' }
   ];
 
 
@@ -69,6 +73,8 @@
     '.p1nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}',
     '.p1nav .btn{flex:1}',
     '.p1nav .btn[disabled]{opacity:.45}',
+    '.p1nav.p1first #p1next{display:none}',
+    '.p1start{font-size:1.15rem;padding:15px 28px;margin-top:14px}',
     '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
     '.p1a-big{height:clamp(240px,56vh,420px);width:auto;display:inline-block}',
@@ -77,7 +83,10 @@
     '.p1a-card{height:min(25vh,223px);width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}',
     '.p1a-sum{height:clamp(240px,54vh,380px);width:auto;display:block;margin:0 auto 4px}',
     '.p1a-sum+.p1chips{margin:4px 0}',
-    '.p1a-sum+.p1chips .p1chip{font-size:.9rem;padding:3px 10px}',
+    '.p1a-sum+.p1chips .p1chip{font-size:1rem;padding:4px 14px}',
+    '.p1hklab{margin:2px 0 4px;font-weight:900;color:#4b3fb0;font-size:.95rem}',
+    '.p1hks{display:flex;gap:10px;justify-content:center;align-items:stretch;margin:0 0 6px}',
+    '.p1hks span{background:#eef1ff;color:#241d63;border-radius:18px;padding:2px 20px;font-weight:900;font-size:2.05rem;line-height:1.5;font-family:\'BTNaskh\',serif}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
@@ -123,21 +132,23 @@
     '.p1fishbox .p1sway{animation:p1sway 6s ease-in-out infinite}',
     '@keyframes p1sway{50%{transform:translateX(6px)}}',
     '.p1fisher{text-align:center;margin-bottom:2px}',
-    '.p1fisher img{width:104px;height:auto;display:inline-block}',
-    '.p1fishgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:0 auto}',
+    '.p1fisher img{width:132px;height:auto;display:inline-block}',
+    '.p1fishgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:356px;margin:0 auto}',
     '.p1stage:has(.p1fishgrid){padding-top:2px}',
-    '.p1card:has(.p1fishgrid){min-height:auto;padding-top:14px;padding-bottom:14px}',
-    '.p1fz{border:0;padding:0;background:#e8f5fb;border-radius:14px;cursor:pointer;overflow:hidden;aspect-ratio:1.15;display:block}',
+    '.p1card-fish,.p1card:has(.p1fishgrid){min-height:auto;padding-top:14px;padding-bottom:14px}',
+    '.p1fz{border:0;padding:0;background:#e8f5fb;border-radius:14px;cursor:pointer;overflow:hidden;aspect-ratio:1.06;display:block}',
     '.p1fz img{width:100%;height:100%;object-fit:contain;display:block}',
     '.p1fz.hit{animation:p1pop .5s forwards}',
     '@keyframes p1pop{60%{transform:scale(1.25)}100%{transform:scale(.2);opacity:0}}',
     '.p1fz.bad{animation:p1shake .4s}',
     '@keyframes p1shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}',
     '.p1chant{display:flex;flex-direction:column;gap:0;margin:0;width:100%}',
+    '.p1card-chant .p1stage{display:flex;flex-direction:column;align-items:center;gap:6px}',
+    '.p1card-chant .p1btn{margin:2px 0 0}',
     '.p1cline{display:block;width:100%;margin:0;text-align:center;font-family:\'BTNaskh\',serif;font-size:clamp(34px,16vw,62px);line-height:1.45;color:#0d2b36;opacity:.4;transition:opacity .25s}',
     '.p1cline.on{opacity:1}',
-    '.p1card:has(.p1chant){min-height:auto;background:#eaf6fa;border-color:#eaf6fa;padding:14px 10px;gap:10px}',
-    '.p1card:has(.p1vowels){min-height:auto;padding-top:10px;padding-bottom:10px}',
+    '.p1card-chant,.p1card:has(.p1chant){min-height:auto;background:#eaf6fa;border-color:#eaf6fa;padding:10px 10px;gap:6px}',
+    '.p1card-vowels,.p1card:has(.p1vowels){min-height:auto;padding-top:10px;padding-bottom:10px}',
     '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
     '.p1storyimg{width:100%;max-width:520px;max-height:min(26vh,200px);height:auto;object-fit:contain;border-radius:16px;display:block;margin:0 auto}',
@@ -178,15 +189,16 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage"><div class="p1bear">🧸</div>'
-      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png" alt="حرف الألف">'
-      + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p></div>';
+      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png?v=36" alt="حرف الألف">'
+      + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p>'
+      + '<button class="p1btn p1start" id="p1start">يلا نبدأ 🚀</button></div>';
   }
   function stageLetter() {
-    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png" alt="حرف الألف"></button>'
+    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png?v=36" alt="حرف الألف"></button>'
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png?v=36" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div></div>';
@@ -194,8 +206,8 @@
   function stageDraw() {
     return '<div class="p1stage p1drawstage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=21" alt="">'
-      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png" alt="حرف الألف">'
+      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=36" alt="">'
+      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png?v=36" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
       + '<div class="p1drawctl"><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button>'
@@ -235,9 +247,9 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp?v=21" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
+    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp?v=36" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
     FISH.forEach(function (f, i) {
-      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="p1-fish' + (i + 1) + '.webp?v=21" alt=""></button>';
+      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="' + f.img + '?v=36" alt=""></button>';
     });
     h += '</div><p class="p1hint">دوس على السمك اللي عليه حرف الأَلِف</p><p class="p1fb" id="p1fb"></p></div>';
     return h;
@@ -251,7 +263,7 @@
   }
 
   function stageStory() {
-    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=23" alt="الأسد والأرنب">'
+    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=36" alt="الأسد والأرنب">'
       + '<button class="p1btn light" id="p1stsay" style="margin-top:12px">🔊 اسمع سؤال القصة</button>'
       + '<p class="p1hint">مين اللي في صورة القصة؟</p>'
       + '<div class="p1opts" id="p1opts">'
@@ -261,8 +273,10 @@
       + '</div><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageSummary() {
-    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png" alt="حرف الألف">'
-      + '<div class="p1chips"><span class="p1chip">صوته: أَ</span><span class="p1chip alt">حركاته: أَ · إِ · أُ</span></div>'
+    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png?v=36" alt="حرف الألف">'
+      + '<div class="p1chips"><span class="p1chip">صوته: أَ</span></div>'
+      + '<p class="p1hklab">حركاته</p>'
+      + '<div class="p1hks"><span>أَ</span><span>أُ</span><span>إِ</span></div>'
       + '<p style="font-weight:900;font-size:1.1rem">لقيته في: أَسَد · أُمّ · إِشَارَة</p>'
       + '<p class="p1hint">يلا نجرّب الأسئلة</p></div>';
   }
@@ -279,8 +293,8 @@
     var h = '<div class="p1wrap">'
       + '<div class="p1top"><span class="p1lesson">حرف الأَلِف</span><span class="p1count">' + toAr(c.index + 1) + ' من ' + toAr(c.total) + '</span></div>'
       + '<div class="p1bar"><span style="width:' + pct + '%"></span></div>'
-      + '<article class="p1card" id="p1card">' + (STAGES[c.kind] ? STAGES[c.kind]() : '') + '</article>'
-      + '<div class="p1nav"><button class="p1btn light" id="p1prev"' + (c.index === 0 ? ' disabled' : '') + '>' + esc(c.prevLabel) + '</button>'
+      + '<article class="p1card p1card-' + (c.kind || '') + '" id="p1card">' + (STAGES[c.kind] ? STAGES[c.kind]() : '') + '</article>'
+      + '<div class="p1nav' + (c.index === 0 ? ' p1first' : '') + '"><button class="p1btn light" id="p1prev"' + (c.index === 0 ? ' disabled' : '') + '>' + esc(c.prevLabel) + '</button>'
       + '<button class="p1btn" id="p1next">' + esc(c.nextLabel) + '</button></div>'
       + '</div>'
       + '<button class="p1book" id="p1book"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" d="M12 6.6C10.4 5.4 8.3 4.8 6 4.8c-1 0-1.9.1-2.7.3v13.6c.8-.2 1.7-.3 2.7-.3 2.3 0 4.4.6 6 1.8 1.6-1.2 3.7-1.8 6-1.8 1 0 1.9.1 2.7.3V5.1c-.8-.2-1.7-.3-2.7-.3-2.3 0-4.4.6-6 1.8z"/><path fill="none" stroke="#fff" stroke-width="1.9" d="M12 6.6v13.6"/></svg>افتح صفحة الكتاب</button>'
@@ -314,6 +328,8 @@
 
     if (kind === 'cover') {
       play(SND.cover);
+      var st = document.getElementById('p1start');
+      if (st) st.addEventListener('click', function () { stopAudio(); c.go(1); });
     }
 
     if (kind === 'letter') {
