@@ -75,8 +75,8 @@
     '.p1nav .btn[disabled]{opacity:.45}',
     '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
-    '.p1a-big{height:clamp(300px,58vh,560px);width:auto;display:inline-block}',
-    '.p1a-card{height:clamp(210px,42vw,330px);width:auto;display:block;margin:0 auto}',
+    '.p1a-big{height:clamp(300px,62vh,580px);width:auto;display:inline-block}',
+    '.p1a-card{height:clamp(230px,44vw,400px);width:auto;display:block;margin:0 auto}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
@@ -143,6 +143,8 @@
     '.p1drawbox{position:relative;display:inline-block;line-height:0;margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}',
     '.p1drawbox .p1dink{display:block;height:clamp(300px,58vh,560px);width:auto}',
     '.p1drawstage{gap:4px}',
+    '.p1drawctl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}',
+    '.p1drawctl .p1hint{margin:0;font-size:.9rem}',
     '.p1drawstage .p1hint{margin:4px 0 0;font-size:.9rem}',
     '.p1drawstage .p1fb{margin-top:2px;min-height:1.2em;font-size:.95rem}',
     '#p1drawbtn{padding:8px 18px;min-height:0;font-size:.98rem}',
@@ -182,8 +184,8 @@
       + '<img class="p1dink" id="p1ink" src="p1-a-alif.png" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
-      + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p>'
-      + '<div><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button></div>'
+      + '<div class="p1drawctl"><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button>'
+      + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p></div>'
       + '<p class="p1fb" id="p1fb"></p></div>';
   }
   function stageVowels() {
