@@ -71,11 +71,11 @@
     '.p1nav .btn[disabled]{opacity:.45}',
     '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
-    '.p1a-big{height:clamp(300px,62vh,580px);width:auto;display:inline-block}',
+    '.p1a-big{height:clamp(280px,56vh,540px);width:auto;display:inline-block}',
     '.p1a-cover{height:clamp(190px,38vh,360px)}',
     '.p1a-name{height:clamp(170px,32vh,300px)}',
     '.p1a-card{height:clamp(230px,44vw,400px);width:auto;display:block;margin:0 auto}',
-    '.p1a-sum{height:clamp(240px,50vh,420px);width:auto;display:block;margin:0 auto 8px}',
+    '.p1a-sum{height:clamp(240px,54vh,450px);width:auto;display:block;margin:0 auto 6px}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
@@ -104,13 +104,13 @@
     '.p1place .p1phead{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-weight:900}',
     '.p1form{font-size:1.9rem;color:#1f6f8b;background:#eaf4f9;border-radius:12px;padding:0 12px}',
     '.p1ex{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}',
-    '.p1ex img{width:78px;height:auto;border-radius:10px}',
+    '.p1ex img{width:62px;height:auto;border-radius:10px}',
     '.p1ex b{font-size:1.3rem}',
     '.p1snd{border:0;background:#eef1ff;color:#4b3fb0;border-radius:10px;padding:6px 10px;font-weight:900;cursor:pointer}',
     '.p1words{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}',
     '@media(min-width:640px){.p1words{grid-template-columns:repeat(3,1fr)}}',
     '.p1wcard{position:relative;border:2px solid #e6e2f5;background:#fff;border-radius:18px;padding:8px;cursor:pointer}',
-    '.p1wcard img{width:100%;height:auto;border-radius:12px;display:block}',
+    '.p1wcard img{width:100%;height:auto;max-height:92px;object-fit:contain;border-radius:12px;display:block}',
     '.p1wcard b{display:block;font-size:1.25rem;margin-top:6px}',
     '.p1wcard.done{border-color:#20a78e;background:#f1fdf9}',
     '.p1wcard .p1tick{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:#20a78e;color:#fff;font-weight:900;display:none;place-items:center}',
@@ -133,7 +133,7 @@
     '.p1chant{display:grid;gap:4px;margin:8px 0}',
     '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
-    '.p1storyimg{width:100%;max-width:520px;height:auto;border-radius:16px;display:block;margin:0 auto}',
+    '.p1storyimg{width:100%;max-width:520px;max-height:30vh;height:auto;object-fit:contain;border-radius:16px;display:block;margin:0 auto}',
     '.p1opts{display:grid;gap:8px;margin-top:12px}',
     '.p1opt{border:2px solid #e6e2f5;background:#fff;border-radius:14px;padding:12px;font-weight:900;font-size:1.05rem;cursor:pointer}',
     '.p1opt.ok{border-color:#20a78e;background:#f1fdf9}',
@@ -146,12 +146,12 @@
     '.p1modal .p1sheet{background:#fff;border-radius:18px;max-width:min(860px,100%);max-height:92vh;overflow:auto;padding:12px;position:relative}',
     '.p1modal img{width:100%;height:auto;border-radius:12px;margin-bottom:10px;display:block}',
     '.p1drawbox{position:relative;display:inline-block;line-height:0;margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}',
-    '.p1drawbox .p1dink{display:block;height:clamp(300px,58vh,560px);width:auto}',
+    '.p1drawbox .p1dink{display:block;height:clamp(300px,56vh,560px);width:auto}',
     '.p1drawstage{gap:4px}',
     '.p1drawctl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}',
     '.p1drawctl .p1hint{margin:0;font-size:.85rem}',
     '.p1drawstage .p1fb:empty{display:none}',
-    '@media (max-width:520px){.p1drawbox .p1dink{height:66vh}.p1drawstage .p1hint{font-size:.8rem}.p1card{padding:14px}}',
+    '@media (max-width:520px){.p1drawbox .p1dink{height:56vh}.p1drawstage .p1hint{font-size:.8rem}.p1card{padding:14px}}',
     '.p1drawstage .p1hint{margin:4px 0 0;font-size:.9rem}',
     '.p1drawstage .p1fb{margin-top:2px;min-height:1.2em;font-size:.95rem}',
     '#p1drawbtn{padding:8px 18px;min-height:0;font-size:.98rem}',
@@ -238,7 +238,7 @@
 
   function stageChant() {
     var h = '<div class="p1stage"><div class="p1chant">';
-    CHANT.forEach(function (l) { h += '<div class="p1line">' + esc(l[0]) + '</div>'; });
+    CHANT.forEach(function (l, i) { h += '<div class="p1line' + (i === 0 ? ' on' : '') + '">' + esc(l[0]) + '</div>'; });
     h += '</div><button class="p1btn" id="p1csay">🔊 اسمع وأنشد</button></div>';
     return h;
   }
