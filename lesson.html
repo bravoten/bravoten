@@ -146,6 +146,9 @@ body.bookmode .card{overflow:visible}
 .bookbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:12px}
 .bookbar .btn{min-width:auto}
 .bookhint{color:var(--muted);font-size:.9rem}
+.bookpage.p1{width:min(1219px,calc(100vw - 24px));margin-inline:calc((100% - min(1219px,calc(100vw - 24px)))/2)}
+.narrline{text-align:center;font-weight:800;font-size:.97rem;line-height:1.75;color:var(--ink);min-height:1.75em;margin-top:8px;padding:0 10px}
+.p1pages{text-align:center;color:var(--muted);font-size:.85rem;font-weight:800;margin-top:2px}
 </style>
 <script src="letters-ar.js"></script>
 </head>
@@ -1001,6 +1004,90 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   ];
 
   BT.courses['kg1-en'] = { lang: 'en', title: 'English — KG1', units: [u1, u2, u3, u4] };
+
+  /* ---------- الصف الأول الابتدائي — اللغة العربية، الترم الأول (منهج ٢٠٢٦/٢٠٢٧) ---------- */
+  BT.p1 = {
+    pages: [
+      {
+        img: 'p1-page17.webp', w: 1219, h: 1741, label: 'صفحة ١٧ من الكتاب — ١ من ٣',
+        alt: 'صفحة ١٧ من كتاب الوزارة — حرف الألف: شكل الحرف، والنشيد، وكلمات فيها ألف',
+        narr: [
+          ['p1-n01.mp3', 'إحنا في درس حرف الأَلِف، صفحة سبعتاشر من كتاب أولى ابتدائي. هنشوف شكل الحرف، ونسمع كلمات فيها أَلِف.'],
+          ['p1-n02.mp3', 'بُصّ على الحرف. ليه تلات أشكال: في أول الكلمة أَ، وفي وسطها إِ، وفي آخرها ا. دوس على كل شكل تسمعه.'],
+          ['p1-n03.mp3', 'دوس على أي كلمة تسمعها. كل الكلمات دي فيها أَلِف.']
+        ],
+        spots: [
+          ['p1-n02.mp3', 'حرف الأَلِف', 36.0, 19.2, 7.6, 11.4],
+          ['p1-w0.mp3', 'أشكال الحرف: أَ، إِ، ـا', 25.6, 46.8, 50.2, 9.8],
+          ['p1-w5.mp3', 'النشيد: أَلِفٌ أَرْنَبٌ', 49.3, 27.8, 35.3, 11.8],
+          ['p1-w1-1.mp3', 'أَسَد', 78.4, 80.2, 10.0, 7.4],
+          ['p1-w1-2.mp3', 'أُمّ', 65.4, 80.2, 10.0, 7.4],
+          ['p1-w1-3.mp3', 'إِشَارَة', 52.4, 80.2, 10.0, 7.4],
+          ['p1-w1-4.mp3', 'قَلَم', 39.4, 80.2, 10.0, 7.4],
+          ['p1-w1-5.mp3', 'قَاس', 26.3, 80.2, 10.0, 7.4],
+          ['p1-w1-6.mp3', 'فَصْل', 13.3, 80.2, 10.0, 7.4]
+        ]
+      },
+      {
+        img: 'p1-page18.webp', w: 1219, h: 1741, label: 'صفحة ١٨ من الكتاب — ٢ من ٣',
+        alt: 'صفحة ١٨ من كتاب الوزارة — الحركات القصيرة والسكون، وكلمات فيها حرف الألف',
+        narr: [
+          ['p1-n04.mp3', 'الحرف بييجي مع الحركات: أَ، إِ، أُ، وساعات بيبقى ساكن أْ. دوس على الصورة واسمع اسم الكلمة.'],
+          ['p1-n05.mp3', 'في النشاط ده هنختار الصوت الصح لكل صورة. دوس على الصورة تسمع اسمها.']
+        ],
+        spots: [
+          ['p1-n04.mp3', 'الحركات: أَ، إِ، أُ، أْ', 28.0, 9.0, 66.5, 9.4],
+          ['p1-w2-1.mp3', 'كَأْس', 32.0, 18.6, 14.5, 8.0],
+          ['p1-w2-2.mp3', 'إِشَارَة', 46.5, 18.6, 13.8, 8.0],
+          ['p1-w2-3.mp3', 'أُمّ', 61.3, 18.6, 14.0, 8.0],
+          ['p1-w2-4.mp3', 'أَسَد', 75.3, 18.6, 15.2, 8.0],
+          ['p1-w2-5.mp3', 'مِقَاصّ', 6.5, 34.0, 14.0, 8.5],
+          ['p1-w2-6.mp3', 'أَرْنَب', 28.5, 33.8, 17.0, 10.0],
+          ['p1-w2-7.mp3', 'فَأْس', 47.5, 34.5, 15.5, 7.8],
+          ['p1-w2-8.mp3', 'أُذُن', 71.5, 33.5, 17.0, 9.5]
+        ]
+      },
+      {
+        img: 'p1-page19.webp', w: 1219, h: 1741, label: 'صفحة ١٩ من الكتاب — ٣ من ٣',
+        alt: 'صفحة ١٩ من كتاب الوزارة — اكتب حرف الألف، وقصة الأسد والأرنب',
+        narr: [
+          ['p1-n06.mp3', 'آخر صفحة: نكتب الحرف، ونسمع القصة، ونقفز لما نسمع كلمة فيها أَلِف.'],
+          ['p1-n07.mp3', 'خلصنا حرف الأَلِف. جرّب الأسئلة اللي تحت.']
+        ],
+        spots: [
+          ['p1-w3-1.mp3', 'فَأْر', 13.0, 11.4, 13.5, 8.6],
+          ['p1-w3-2.mp3', 'إِشَارَة', 35.5, 11.4, 11.0, 9.6],
+          ['p1-w3-3.mp3', 'أُمّ', 56.5, 12.0, 14.0, 9.6],
+          ['p1-w3-4.mp3', 'أَنَانَاس', 78.5, 11.4, 11.5, 9.6],
+          ['p1-w4.mp3', 'القصة: كَيْفَ هَرَبَ الْأَرْنَبُ مِنَ الْأَسَدِ؟', 14.5, 36.5, 72.0, 33.5]
+        ]
+      }
+    ]
+  };
+
+  const p1u1 = [{
+    t: 'حرف الألف',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ١٧–١٩ من ملف الكتاب',
+    goal: 'أتعرف شكل حرف الألف وحركاته، وأسمع كلمات فيها ألف، وأقرأ قصة الأسد والأرنب.',
+    steps: [
+      { h: 'صفحة ١٧ — شكل الحرف', bookp1: 0, p: 'دي صفحة ١٧ من كتاب الوزارة. دوس على الحرف، وعلى النشيد، وعلى أي كلمة تسمعها.' },
+      { h: 'صفحة ١٨ — الحركات', bookp1: 1, p: 'صفحة ١٨: الحركات القصيرة والسكون. دوس على أي صورة تسمع اسمها.' },
+      { h: 'صفحة ١٩ — القصة', bookp1: 2, p: 'صفحة ١٩: اكتب الحرف، واسمع سؤال القصة، وبعد كده جاوب الأسئلة.' }
+    ],
+    q: [
+      { q: 'كام شكل لحرف الألف في الدرس؟', o: ['تلاتة: أَ، إِ، ـا', 'اتنين', 'أربعة'], a: 'تلاتة: أَ، إِ، ـا' },
+      { q: 'فين حرف الألف في كلمة «أَسَد»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف الألف في كلمة «إِشَارَة»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'أنهي كلمة فيها حرف الألف؟', o: ['قَلَم', 'فَصْل', 'أُمّ'], a: 'أُمّ' },
+      { q: 'أنهي كلمة مفيهاش حرف الألف؟', o: ['أَسَد', 'إِشَارَة', 'قَلَم'], a: 'قَلَم' },
+      { q: 'كلمة «أُمّ» الحركة على الألف إيه؟', o: ['الفتحة (أَ)', 'الضمة (أُ)', 'الكسرة (إِ)'], a: 'الضمة (أُ)' },
+      { q: 'كلمة «إِشَارَة» تبدأ بصوت إيه؟', o: ['أَ', 'إِ', 'أُ'], a: 'إِ' },
+      { q: 'شكل الألف اللي في آخر الكلمة إيه؟', o: ['أَ', 'إِ', 'ـا'], a: 'ـا' },
+      { q: 'في القصة: مين بطل الحكاية؟', o: ['الأسد والأرنب', 'القطة والكلب', 'السمكة والعصفور'], a: 'الأسد والأرنب' },
+      { q: 'النشيد بيقول: «أَلِفٌ ...» إيه؟', o: ['أَرْنَب', 'أَسَد', 'قَلَم'], a: 'أَرْنَب' }
+    ]
+  }];
+  BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
 /* BravoTen lesson player: illustrated explanation -> interactive steps -> game questions -> reward */
@@ -1029,7 +1116,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
   document.documentElement.lang = ar ? 'ar' : 'en';
   document.documentElement.dir = ar ? 'rtl' : 'ltr';
   document.title = lesson.t + ' — BravoTen';
-  $('backLink').href = letter ? 'letters.html' : 'kg1.html?c=' + encodeURIComponent(cid) + '&u=' + ui;
+  $('backLink').href = letter ? 'letters.html' : (cid === 'p1-ar' ? 'grade1.html' : 'kg1.html?c=' + encodeURIComponent(cid) + '&u=' + ui);
   if (!ar) app.classList.add('ltr');
 
   const T = ar
@@ -1050,7 +1137,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         hello: 'Let’s learn!', stars: 'stars', sticker: 'sticker', allDone: 'You finished every lesson! 🏆',
       };
   $('backLink').textContent = T.back;
-  const crumbText = letter ? ('حروف العربية · حرف ' + letter.name) : T.crumb(ui, li);
+  const crumbText = letter ? ('حروف العربية · حرف ' + letter.name) : (cid === 'p1-ar' ? 'الصف الأول الابتدائي · درس ' + (li + 1) : T.crumb(ui, li));
 
   /* ---------- storage ---------- */
   const store = {
@@ -1147,11 +1234,12 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
 
   function renderStep() {
     const s = lesson.steps[step];
-    document.body.classList.toggle('bookmode', !!s.book);
+    document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
     let body = '';
     body += '<div class="mascot-row"><div class="mascot" aria-hidden="true">🧸</div><div class="bubble"><h2>' + esc(s.h) + '</h2>' + (s.p ? '<p>' + esc(s.p) + '</p>' : '') + '<button class="say" id="sayStep">' + T.listen + '</button></div></div>';
     if (s.big) body += '<div class="bigbox"><button class="big" id="bigBtn" aria-label="' + esc(s.sub || s.big) + '">' + esc(s.big) + '</button>' + (s.sub ? '<div class="sub">' + esc(s.sub) + '</div>' : '') + '</div>';
     if (s.book) body += bookHTML();
+    if (s.bookp1 != null) body += bookP1HTML(s.bookp1);
     if (s.video) body += '<div class="vidbox"><video class="lvid" controls playsinline preload="metadata" src="' + esc(s.video) + '"></video></div>';
     if (s.forms) body += '<div class="forms">' + s.forms.map((f) => '<div class="form"><b>' + esc(f[1]) + '</b><small>' + esc(f[0]) + '</small></div>').join('') + '</div>';
     if (s.items) {
@@ -1250,8 +1338,86 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     window.addEventListener('pagehide', stopNarr);
   }
 
+  /* ---------- كتاب الصف الأول: ٣ صفحات ---------- */
+  const P1 = BT.p1 || { pages: [] };
+  function bookP1HTML(idx) {
+    const pg = P1.pages[idx];
+    if (!pg) return '';
+    let h = '<div class="bookwrap"><div class="bookpage p1" id="bookPage">';
+    h += '<img src="' + esc(pg.img) + '" width="' + pg.w + '" height="' + pg.h + '" alt="' + esc(pg.alt) + '" decoding="async">';
+    (pg.spots || []).forEach(function (p) {
+      h += '<button class="hs" type="button" aria-label="' + esc(p[1]) + '" data-snd="' + esc(p[0]) + '" data-name="' + esc(p[1]) +
+           '" style="--l:' + p[2] + '%;--t:' + p[3] + '%;--w:' + p[4] + '%;--h:' + p[5] + '%"></button>';
+    });
+    h += '<div class="hsTag" id="hsTag" aria-live="polite"></div></div>';
+    h += '<div class="bookbar"><button class="btn" type="button" id="narrPlay">🔊 نسمع الشرح</button>' +
+         '<button class="btn light" type="button" id="narrStop">✋ وقف</button>' +
+         '<span class="bookhint">دوس على أي صورة تسمع اسمها</span>' +
+         '<span class="bookhint pinch">لو الكتاب صغير عندك، كبّر الصفحة بإصبعين</span></div>';
+    h += '<div class="narrline" id="narrLine" aria-live="polite"></div>';
+    h += '<div class="p1pages">' + esc(pg.label) + '</div>';
+    return h;
+  }
+
+  let p1Audio = null, p1Playing = false;
+  function bindBookP1(idx) {
+    const page = $('bookPage');
+    if (!page) return;
+    const pg = P1.pages[idx] || { narr: [], spots: [] };
+    const queue = pg.narr || [];
+    const hs = Array.prototype.slice.call(document.querySelectorAll('.hs'));
+    const playBtn = $('narrPlay'), stopBtn = $('narrStop'), tag = $('hsTag'), line = $('narrLine');
+    const paint = function () { if (playBtn) playBtn.textContent = p1Playing ? 'الشرح شغّال…' : '🔊 نسمع الشرح'; };
+    const stopNarr = function () {
+      if (p1Audio) { p1Audio.pause(); try { p1Audio.currentTime = 0; } catch (e) {} }
+      p1Playing = false; if (line) line.textContent = ''; paint();
+    };
+    const playAt = function (i) {
+      if (i >= queue.length) { p1Playing = false; if (line) line.textContent = ''; paint(); return; }
+      p1Audio = new Audio(queue[i][0]);
+      p1Audio.preload = 'auto';
+      if (line) line.textContent = queue[i][1];
+      p1Audio.addEventListener('ended', function () { playAt(i + 1); });
+      const pr = p1Audio.play();
+      if (pr && pr.then) pr.then(function () { p1Playing = true; paint(); }).catch(function () { p1Playing = false; paint(); });
+      else { p1Playing = true; paint(); }
+    };
+    const startNarr = function () {
+      if (muted) return;
+      if (p1Playing) { stopNarr(); return; }
+      playAt(0);
+    };
+    if (playBtn) playBtn.addEventListener('click', startNarr);
+    if (stopBtn) stopBtn.addEventListener('click', stopNarr);
+    let tagT = null;
+    const showTag = function (txt, el) {
+      if (!tag) return;
+      const r = el.getBoundingClientRect(), pr = page.getBoundingClientRect();
+      tag.textContent = txt;
+      tag.style.left = ((r.left - pr.left) + r.width / 2) + 'px';
+      tag.style.top = ((r.top - pr.top) + r.height * 0.14) + 'px';
+      tag.classList.add('on');
+      clearTimeout(tagT); tagT = setTimeout(function () { tag.classList.remove('on'); }, 1800);
+    };
+    hs.forEach(function (b) {
+      b.classList.add('glow');
+      b.addEventListener('click', function () {
+        if (p1Playing) stopNarr();
+        b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+        sparkle(b); if (typeof sPop === 'function') sPop();
+        b.classList.remove('glow');
+        const src = b.dataset.snd;
+        if (src && !muted) { try { const a = new Audio(src); a.play().catch(function () {}); } catch (e) {} }
+        if (b.dataset.name) showTag(b.dataset.name, b);
+      });
+    });
+    setTimeout(function () { hs.forEach(function (b) { b.classList.remove('glow'); }); }, 2000);
+    window.addEventListener('pagehide', stopNarr);
+  }
+
   function bindStep(s) {
     if (s.book) bindBook();
+    if (s.bookp1 != null) bindBookP1(s.bookp1);
     $('sayStep').addEventListener('click', () => { sPop(); speak(sayOf(s)); });
     const big = $('bigBtn');
     if (big) big.addEventListener('click', () => { sparkle(big); sPop(); speak(s.say || s.sub || s.big); });
