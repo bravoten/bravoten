@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '2';
+  var VER = '3';
 
   var SND = {
     cover: 'p1h-s00.mp3', letter: 'p1h-s01.mp3', name: 'p1h-s02.mp3',
@@ -34,14 +34,14 @@
 
   /* نشاط الصياد (ص٢٣) — إحداثيات نسبة من شريط الصورة نفسه */
   var FISH = [
-    { img: 'p1h-f1_hafatha.png', ok: 1, lab: 'سمكة عليها حرف الحاء' },
-    { img: 'p1h-f2_waw.png', ok: 0, lab: 'سمكة عليها حرف الواو' },
+    { img: 'p1h-f1_hafatha.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
+    { img: 'p1h-f2_jeem.png', ok: 0, lab: 'سمكة عليها حرف الجيم' },
     { img: 'p1h-f3_seen.png', ok: 0, lab: 'سمكة عليها حرف السين' },
-    { img: 'p1h-f4_ha.png', ok: 1, lab: 'سمكة عليها حرف الحاء' },
-    { img: 'p1h-f5_ha_iso.png', ok: 1, lab: 'سمكة عليها حرف الحاء' },
-    { img: 'p1h-f6_jeem.png', ok: 0, lab: 'سمكة عليها حرف الجيم' },
-    { img: 'p1h-f7_hafatha2.png', ok: 1, lab: 'سمكة عليها حرف الحاء' },
-    { img: 'p1h-f8_jeem2.png', ok: 0, lab: 'سمكة عليها حرف الجيم' }
+    { img: 'p1h-f4_ha.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
+    { img: 'p1h-f5_ha2.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
+    { img: 'p1h-f6_jeem2.png', ok: 0, lab: 'سمكة عليها حرف الجيم' },
+    { img: 'p1h-f7_hafatha2.png', ok: 1, lab: 'سمكة عليها شكل من أشكال حرف الحاء' },
+    { img: 'p1h-f8_jeem3.png', ok: 0, lab: 'سمكة عليها حرف الجيم' }
   ];
 
   /* النشيد من صفحة ٢٣ — توقيت السطرين داخل ملف الصوت */
@@ -134,12 +134,12 @@
     '.p1vcard small{color:var(--muted);font-weight:800}',
     '.p1vcard.on{background:#f1fdf9;box-shadow:inset 0 0 0 2px #20a78e}',
     '.p1places{display:grid;gap:6px}',
-    '.p1place{border:1px solid #eceaf4;border-radius:18px;padding:7px;background:#fbfcff}',
+    '.p1place{border:1px solid #eceaf4;border-radius:18px;padding:7px 7px 12px;background:#fbfcff}',
     '.p1place .p1phead{display:flex;align-items:center;gap:10px;justify-content:flex-end;font-weight:900}',
     '.p1form{font-size:1.55rem;color:#1f6f8b;background:#eaf4f9;border-radius:12px;padding:0 12px}',
     '.p1ex{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}',
     '.p1ex img{width:48px;height:auto;border-radius:10px}',
-    '.p1ex b{font-size:1.3rem}',
+    '.p1ex b{font-size:1.3rem;line-height:1.9;display:inline-block;padding-bottom:3px;white-space:nowrap}',
     '.p1snd{border:0;background:#eef1ff;color:#4b3fb0;border-radius:10px;padding:6px 10px;font-weight:900;cursor:pointer}',
     '.p1words{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}',
     '@media(min-width:640px){.p1words{grid-template-columns:repeat(3,1fr)}}',
