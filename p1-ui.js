@@ -141,7 +141,7 @@
     '.p1drawbox .p1dghost,.p1drawbox .p1dink{display:block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(150px,34vw,230px);line-height:1.25;color:#1789ad}',
     '.p1drawbox .p1dghost{position:absolute;left:0;right:0;top:0;color:#cfdae1}',
     '.p1drawbox .p1dink{position:relative;z-index:1}',
-    '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
+    '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
     '.p1drawbox .p1pen.p1glow{animation:p1pulse 1.4s ease-in-out infinite}',
     '.p1modal .p1close{position:sticky;top:0;float:left;border:0;background:#192744;color:#fff;border-radius:12px;padding:8px 12px;font-weight:900;cursor:pointer;z-index:2}'
   ].join('');
@@ -173,7 +173,7 @@
       + '<div class="p1drawbox" id="p1drawbox">'
       + '<span class="p1dghost" aria-hidden="true">أ</span>'
       + '<span class="p1dink" id="p1ink">أ</span>'
-      + '<span class="p1pen" id="p1pen"></span>'
+      + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
       + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p>'
       + '<div><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button></div>'
@@ -420,7 +420,7 @@
           timers.push(setTimeout(function () {
             reveal(0); last = 0;
             hint.textContent = 'دلوقتي دورك: حُطّ صباعك على النقطة الخضراء وامشي على الحرف من فوق لتحت';
-            play(SND.trace); pen.classList.add('p1glow');
+            play(SND.trace); pen.style.display = 'block'; pen.classList.add('p1glow');
           }, 500));
         }
       });
