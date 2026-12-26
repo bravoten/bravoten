@@ -132,10 +132,11 @@
     '@keyframes p1pop{60%{transform:scale(1.25)}100%{transform:scale(.2);opacity:0}}',
     '.p1fz.bad{animation:p1shake .4s}',
     '@keyframes p1shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}',
-    '.p1chant{display:grid;gap:8px;margin:10px 0}',
-    '.p1cline{display:none;width:100%;max-width:440px;margin:0 auto;border-radius:10px}',
-    '.p1cline.on{display:block}',
-    '.p1card:has(.p1chant){min-height:min(58vh,520px);display:flex;flex-direction:column;justify-content:center;padding:18px 14px}',
+    '.p1chant{display:flex;flex-direction:column;gap:0;margin:0;width:100%}',
+    '.p1cline{display:block;width:100%;margin:0;text-align:center;font-family:\'BTNaskh\',serif;font-size:clamp(34px,11.8vw,54px);line-height:1.95;color:#0d2b36;opacity:.4;transition:opacity .25s}',
+    '.p1cline.on{opacity:1}',
+    '.p1card:has(.p1chant){min-height:auto;background:#eaf6fa;border-color:#eaf6fa;padding:14px 10px;gap:10px}',
+    '.p1card:has(.p1vowels){min-height:auto;padding-top:10px;padding-bottom:10px}',
     '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
     '.p1storyimg{width:100%;max-width:520px;max-height:26vh;height:auto;object-fit:contain;border-radius:16px;display:block;margin:0 auto}',
@@ -243,8 +244,8 @@
 
   function stageChant() {
     return '<div class="p1stage"><div class="p1chant">'
-      + '<img class="p1cline on" src="p1-c1.png?v=31" alt="أَلِفٌ أَرْنَبْ ... عِنْدَ الْمَلْعَبْ">'
-      + '<img class="p1cline" src="p1-c2.png?v=31" alt="مَعَهُ كُرَةٌ ... جَاءَ لِيَلْعَبْ">'
+      + '<p class="p1cline on">أَلِفٌ أَرْنَبٌ .. عِنْدَ الْمَلْعَبْ</p>'
+      + '<p class="p1cline">مَعَهُ كُرَةٌ .. جَاءَ يَلْعَبُ</p>'
       + '</div><button class="p1btn" id="p1csay">🔊 اسمع وأنشد</button></div>';
   }
 
