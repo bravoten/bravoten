@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '5';
+  var VER = '6';
 
   var SND = {
     cover: 'p1k-s00.mp3', letter: 'p1k-s01.mp3', name: 'p1k-s02.mp3',
@@ -410,9 +410,9 @@
             done = true;
             document.getElementById('p1jout').innerHTML =
               '<img class="p1a-sum" src="' + q('p1kh-w-akh.webp') + '" alt="أَخ">'
-              + '<div class="p1chips"><span class="p1chip">أَخ</span><span class="p1chip alt">ا + خ</span></div>';
+              + '<div class="p1chips"><span class="p1chip">أَخ</span><span class="p1chip alt">أ + خ</span></div>';
             play(SND.jadd);
-            fb('برافو! ا + خ = أَخ', true);
+            fb('برافو! أ + خ = أَخ', true);
             markDone();
           } else {
             fb('حلو — دوس على القطعة التانية', true);
