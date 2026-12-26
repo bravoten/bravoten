@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'p1b-s00.mp3', letter: 'p1b-s01.mp3', name: 'p1b-s02.mp3',
@@ -203,7 +203,12 @@
     '.p1hks4 .p1hkp img{height:120px;width:auto;max-width:100%}',
     '.p1drawboxh .p1dink{height:auto;width:clamp(240px,72vw,320px)}',
     '.p1drawboxh .p1penh{top:50%;left:100%;margin:-11px 0 0 -11px}',
-    '.p1drawstage .p1drawboxh{line-height:0}'
+    '.p1drawstage .p1drawboxh{line-height:0}',
+    '.p1bigbtn .p1a-big{height:auto;width:min(300px,78vw);max-height:52vh}',
+    '.p1a-cover{height:auto;width:min(260px,68vw)}',
+    '.p1a-name{height:auto;width:min(170px,45vw);margin-bottom:10px}',
+    '.p1a-sum{height:auto;width:min(200px,52vw);display:block;margin:0 auto 4px}',
+    '.p1drawboxh .p1dink{width:min(280px,74vw);height:auto}'
   ]).join('');
 
   function injectCSS() {
