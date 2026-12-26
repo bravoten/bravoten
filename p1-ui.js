@@ -74,6 +74,7 @@
     '.p1nav .btn{flex:1}',
     '.p1nav .btn[disabled]{opacity:.45}',
     '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
+    '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
@@ -155,15 +156,15 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage"><div class="p1bear">🧸</div>'
-      + '<img class="p1bigimg p1glow" src="p1-letter-alef.webp" alt="حرف الألف">'
+      + '<span class="p1bigletter p1glow">أ</span>'
       + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p></div>';
   }
   function stageLetter() {
-    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1bigimg" src="p1-letter-alef.webp" alt="حرف الألف"></button>'
+    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><span class="p1bigletter">أ</span></button>'
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><img class="p1bigimg" src="p1-letter-alef.webp" alt="حرف الألف">'
+    return '<div class="p1stage"><span class="p1bigletter">أ</span>'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p></div>';
