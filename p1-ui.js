@@ -243,8 +243,8 @@
 
   function stageChant() {
     return '<div class="p1stage"><div class="p1chant">'
-      + '<img class="p1cline on" src="p1-c1.png?v=26" alt="أَلِفٌ أَرْنَبْ ... عِنْدَ الْمَلْعَبْ">'
-      + '<img class="p1cline" src="p1-c2.png?v=26" alt="مَعَهُ كُرَةٌ ... جَاءَ لِيَلْعَبْ">'
+      + '<img class="p1cline on" src="p1-c1.png?v=29" alt="أَلِفٌ أَرْنَبْ ... عِنْدَ الْمَلْعَبْ">'
+      + '<img class="p1cline" src="p1-c2.png?v=29" alt="مَعَهُ كُرَةٌ ... جَاءَ لِيَلْعَبْ">'
       + '</div><button class="p1btn" id="p1csay">🔊 اسمع وأنشد</button></div>';
   }
 
