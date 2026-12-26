@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '4';
+  var VER = '5';
 
   var SND = {
     cover: 'p1b-s00.mp3', letter: 'p1b-s01.mp3', name: 'p1b-s02.mp3',
@@ -30,7 +30,9 @@
     { img: 'p1b-fish5.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
     { img: 'p1b-fish3.png', ok: 0, lab: 'سمكة عليها حرف السين' },
     { img: 'p1b-fish6.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
-    { img: 'p1b-fish8.png', ok: 0, lab: 'سمكة عليها حرف الجيم' }
+    { img: 'p1b-fish8.png', ok: 0, lab: 'سمكة عليها حرف الجيم' },
+    { img: 'p1b-fish2.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
+    { img: 'p1b-fish1.png', ok: 0, lab: 'سمكة عليها حرف اللام' }
   ];
 
   /* النشيد من صفحة ٢٠ — توقيت السطرين داخل ملف الصوت */
@@ -190,7 +192,8 @@
   .concat([
     '@font-face{font-family:BTNaskh;src:url("Amiri-Bold-ar.woff2") format("woff2");font-weight:400;font-display:swap}',
     '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big,.p1cline,.p1bigletter{font-weight:400}',
-    '.p1fishgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:360px;margin:8px auto 0}',
+    '.p1fishgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:300px;margin:8px auto 0}',
+    '@media(min-width:640px){.p1fishgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px}}',
     '.p1fishgrid .p1fspot{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:2px solid #e3eef7;background:#fff;border-radius:16px;padding:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
     '.p1fishgrid .p1fspot img{width:100%;height:100%;object-fit:contain;display:block;border-radius:10px}',
     '.p1fspot.on{box-shadow:inset 0 0 0 4px #20a78e;background:#20a78e26}',
