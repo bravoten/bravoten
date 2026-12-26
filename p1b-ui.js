@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '5';
+  var VER = '6';
 
   var SND = {
     cover: 'p1b-s00.mp3', letter: 'p1b-s01.mp3', name: 'p1b-s02.mp3',
@@ -27,12 +27,12 @@
   var FISH = [
     { img: 'p1b-fish4.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
     { img: 'p1b-fish7.png', ok: 0, lab: 'سمكة عليها حرف العين' },
-    { img: 'p1b-fish5.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
     { img: 'p1b-fish3.png', ok: 0, lab: 'سمكة عليها حرف السين' },
+    { img: 'p1b-fish5.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
     { img: 'p1b-fish6.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
     { img: 'p1b-fish8.png', ok: 0, lab: 'سمكة عليها حرف الجيم' },
-    { img: 'p1b-fish2.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
-    { img: 'p1b-fish1.png', ok: 0, lab: 'سمكة عليها حرف اللام' }
+    { img: 'p1b-fish1.png', ok: 0, lab: 'سمكة عليها حرف اللام' },
+    { img: 'p1b-fish2.png', ok: 1, lab: 'سمكة عليها حرف الباء' }
   ];
 
   /* النشيد من صفحة ٢٠ — توقيت السطرين داخل ملف الصوت */
