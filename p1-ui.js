@@ -73,8 +73,8 @@
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
     '.p1a-big{height:clamp(280px,56vh,540px);width:auto;display:inline-block}',
     '.p1a-cover{height:clamp(190px,38vh,360px)}',
-    '.p1a-name{height:clamp(170px,32vh,300px)}',
-    '.p1a-card{height:clamp(230px,44vw,400px);width:auto;display:block;margin:0 auto}',
+    '.p1a-name{height:clamp(140px,24vh,210px);margin-bottom:10px}',
+    '.p1a-card{height:clamp(150px,26vh,230px);width:auto;display:block;margin:0 auto}',
     '.p1a-sum{height:clamp(240px,54vh,450px);width:auto;display:block;margin:0 auto 4px}',
     '.p1a-sum+.p1chips{margin:4px 0}',
     '.p1a-sum+.p1chips .p1chip{font-size:.9rem;padding:3px 10px}',
@@ -132,7 +132,10 @@
     '@keyframes p1pop{60%{transform:scale(1.25)}100%{transform:scale(.2);opacity:0}}',
     '.p1fz.bad{animation:p1shake .4s}',
     '@keyframes p1shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}',
-    '.p1chant{display:grid;gap:4px;margin:8px 0}',
+    '.p1chant{display:grid;gap:8px;margin:10px 0}',
+    '.p1cline{display:none;width:100%;max-width:440px;margin:0 auto;border-radius:10px}',
+    '.p1cline.on{display:block}',
+    '.p1card:has(.p1chant){min-height:auto;padding:18px 14px}',
     '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
     '.p1storyimg{width:100%;max-width:520px;max-height:26vh;height:auto;object-fit:contain;border-radius:16px;display:block;margin:0 auto}',
@@ -200,9 +203,9 @@
   function stageVowels() {
     return '<div class="p1stage">'
       + '<div class="p1vowels">'
-      + '<button class="p1vcard" data-snd="' + SND.va + '"><img class="p1a-card" src="p1-a-fatha.png" alt="أَ"><small>الفتحة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img class="p1a-card" src="p1-a-damma.png" alt="أُ"><small>الضمة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img class="p1a-card" src="p1-a-kasra.png" alt="إِ"><small>الكسرة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.va + '"><img class="p1a-card" src="p1-v-fatha.png?v=26" alt="أَ"><small>الفتحة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img class="p1a-card" src="p1-a-damma.png?v=26" alt="أُ"><small>الضمة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img class="p1a-card" src="p1-v-kasra.png?v=26" alt="إِ"><small>الكسرة</small></button>'
       + '</div>'
       + '<button class="p1btn light" id="p1vsay">🔊 اسمع الشرح</button>'
       + '<p class="p1hint">دوس على كل كارت تسمع الصوت</p><p class="p1fb" id="p1fb"></p></div>';
@@ -239,11 +242,12 @@
   }
 
   function stageChant() {
-    var h = '<div class="p1stage"><div class="p1chant">';
-    CHANT.forEach(function (l, i) { h += '<div class="p1line' + (i === 0 ? ' on' : '') + '">' + esc(l[0]) + '</div>'; });
-    h += '</div><button class="p1btn" id="p1csay">🔊 اسمع وأنشد</button></div>';
-    return h;
+    return '<div class="p1stage"><div class="p1chant">'
+      + '<img class="p1cline on" src="p1-c1.png?v=26" alt="أَلِفٌ أَرْنَبْ ... عِنْدَ الْمَلْعَبْ">'
+      + '<img class="p1cline" src="p1-c2.png?v=26" alt="مَعَهُ كُرَةٌ ... جَاءَ لِيَلْعَبْ">'
+      + '</div><button class="p1btn" id="p1csay">🔊 اسمع وأنشد</button></div>';
   }
+
   function stageStory() {
     return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=23" alt="الأسد والأرنب">'
       + '<button class="p1btn light" id="p1stsay" style="margin-top:12px">🔊 اسمع سؤال القصة</button>'
@@ -369,18 +373,19 @@
     if (kind === 'fish') { bindFish(c); }
 
     if (kind === 'chant') {
-      var lines = [].slice.call(document.querySelectorAll('.p1line'));
+      var lines = [].slice.call(document.querySelectorAll('.p1cline'));
       var btn = document.getElementById('p1csay');
       btn.addEventListener('click', function () {
-        var a = play(SND.chant);
+        play(SND.chant);
+        var t = [0.40, 5.04];
         lines.forEach(function (l) { l.classList.remove('on'); });
-        if (!a) { lines.forEach(function (l) { l.classList.add('on'); }); markDone(); return; }
-        CHANT.forEach(function (l, i) {
+        lines[0].classList.add('on');
+        t.forEach(function (sec, i) {
           timers.push(setTimeout(function () {
             lines.forEach(function (x) { x.classList.remove('on'); });
             if (lines[i]) lines[i].classList.add('on');
-            if (i === CHANT.length - 1) markDone();
-          }, l[1] * 1000));
+            if (i === t.length - 1) markDone();
+          }, sec * 1000));
         });
       });
     }
