@@ -85,8 +85,8 @@
     '.p1a-sum+.p1chips{margin:4px 0}',
     '.p1a-sum+.p1chips .p1chip{font-size:1rem;padding:4px 14px}',
     '.p1hklab{margin:2px 0 4px;font-weight:900;color:#4b3fb0;font-size:.95rem}',
-    '.p1hks{display:flex;gap:8px;justify-content:center;align-items:stretch;margin:0 0 6px}',
-    '.p1hkp{flex:1 1 0;min-width:0;min-height:196px;background:#eef1ff;border-radius:22px;display:flex;align-items:center;justify-content:center;padding:4px 2px}',
+    '.p1hks{display:flex;gap:14px;justify-content:center;align-items:center;margin:0 0 6px}',
+    '.p1hkp{flex:1 1 0;min-width:0;background:#eef1ff;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:5px 2px}',
     '.p1hkp img{display:block;width:auto}',
     '.p1hkp.f img{height:152px}',
     '.p1hkp.d img{height:176px}',
@@ -156,7 +156,7 @@
     '.p1card-vowels,.p1card:has(.p1vowels){min-height:auto;padding-top:10px;padding-bottom:10px}',
     '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
-    '.p1storyimg{width:100%;max-width:520px;max-height:min(34vh,300px);height:auto;object-fit:contain;border-radius:0;display:block;margin:0 auto}',
+    '.p1storyimg{width:100%;max-width:520px;max-height:min(30vh,270px);height:auto;object-fit:contain;border-radius:0;display:block;margin:0 auto}',
     '.p1q{font-weight:900;font-size:1.15rem;color:#14324a;margin:10px 0 0}',
     '.p1opts{display:grid;gap:8px;margin-top:12px}',
     '.p1opt{border:2px solid #e6e2f5;background:#fff;border-radius:14px;padding:12px;font-weight:900;font-size:1.05rem;cursor:pointer}',
@@ -195,16 +195,16 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage p1coverstage"><div class="p1bear">🧸</div>'
-      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png?v=38" alt="حرف الألف">'
+      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png?v=39" alt="حرف الألف">'
       + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p>'
       + '<button class="p1btn p1start" id="p1start">يلا نبدأ 🚀</button></div>';
   }
   function stageLetter() {
-    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png?v=38" alt="حرف الألف"></button>'
+    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png?v=39" alt="حرف الألف"></button>'
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png?v=38" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png?v=39" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div></div>';
@@ -212,8 +212,8 @@
   function stageDraw() {
     return '<div class="p1stage p1drawstage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=38" alt="">'
-      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png?v=38" alt="حرف الألف">'
+      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=39" alt="">'
+      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png?v=39" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
       + '<div class="p1drawctl"><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button>'
@@ -253,9 +253,9 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp?v=38" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
+    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp?v=39" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
     FISH.forEach(function (f, i) {
-      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="' + f.img + '?v=38" alt=""></button>';
+      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="' + f.img + '?v=39" alt=""></button>';
     });
     h += '</div><p class="p1hint">دوس على السمك اللي عليه حرف الأَلِف</p><p class="p1fb" id="p1fb"></p></div>';
     return h;
@@ -269,7 +269,7 @@
   }
 
   function stageStory() {
-    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=38" alt="الأسد والأرنب">'
+    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=39" alt="الأسد والأرنب">'
       + '<p class="p1q">مين اللي في صورة القصة؟</p>'
       + '<button class="p1btn light" id="p1stsay" style="margin-top:8px">🔊 اسمع سؤال القصة</button>'
       + '<div class="p1opts" id="p1opts">'
@@ -279,12 +279,12 @@
       + '</div><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageSummary() {
-    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png?v=38" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png?v=39" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">صوته: أَ</span></div>'
       + '<p class="p1hklab">حركاته</p>'
-      + '<div class="p1hks"><div class="p1hkp f"><img src="p1-hk2-fatha.png?v=38" alt="أَ"></div>'
-      + '<div class="p1hkp d"><img src="p1-hk2-damma.png?v=38" alt="أُ"></div>'
-      + '<div class="p1hkp k"><img src="p1-hk2-kasra.png?v=38" alt="إِ"></div></div>'
+      + '<div class="p1hks"><div class="p1hkp f"><img src="p1-hk2-fatha.png?v=39" alt="أَ"></div>'
+      + '<div class="p1hkp d"><img src="p1-hk2-damma.png?v=39" alt="أُ"></div>'
+      + '<div class="p1hkp k"><img src="p1-hk2-kasra.png?v=39" alt="إِ"></div></div>'
       + '<p style="font-weight:900;font-size:1.1rem">لقيته في: أَسَد · أُمّ · إِشَارَة</p>'
       + '<p class="p1hint">يلا نجرّب الأسئلة</p></div>';
   }
