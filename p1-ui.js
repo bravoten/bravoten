@@ -146,7 +146,7 @@
     '.p1drawctl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}',
     '.p1drawctl .p1hint{margin:0;font-size:.85rem}',
     '.p1drawstage .p1fb:empty{display:none}',
-    '@media (max-width:520px){.p1drawbox .p1dink{height:66vh}.p1drawstage .p1hint{font-size:.8rem}}',
+    '@media (max-width:520px){.p1drawbox .p1dink{height:66vh}.p1drawstage .p1hint{font-size:.8rem}.p1card{padding:14px}}',
     '.p1drawstage .p1hint{margin:4px 0 0;font-size:.9rem}',
     '.p1drawstage .p1fb{margin-top:2px;min-height:1.2em;font-size:.95rem}',
     '#p1drawbtn{padding:8px 18px;min-height:0;font-size:.98rem}',
@@ -430,7 +430,7 @@
           demo = false;
           timers.push(setTimeout(function () {
             reveal(0); last = 0;
-            hint.textContent = 'دلوقتي دورك: حُطّ صباعك على النقطة الخضراء وامشي على الحرف من فوق لتحت';
+            hint.textContent = 'دورك: امشي على الحرف من فوق لتحت';
             play(SND.trace); pen.style.display = 'block'; pen.classList.add('p1glow');
           }, 500));
         }
