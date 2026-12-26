@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '2';
+  var VER = '3';
 
   var SND = {
     cover: 'p1b-s00.mp3', letter: 'p1b-s01.mp3', name: 'p1b-s02.mp3',
@@ -25,14 +25,13 @@
 
   /* نشاط الصياد (ص٢٠) — إحداثيات نسبة من شريط الصورة نفسه */
   var FISH = [
-    { ok: 0, name: 'أ', x: 36.2, y: 3.0, w: 12.4, h: 32.5 },
-    { ok: 1, name: 'بِ', x: 50.4, y: 14.0, w: 8.8, h: 31.0 },
-    { ok: 0, name: 'س', x: 61.8, y: 3.0, w: 10.1, h: 34.0 },
-    { ok: 1, name: 'بَ', x: 74.3, y: 3.0, w: 9.8, h: 32.5 },
-    { ok: 1, name: 'بَ', x: 29.8, y: 45.0, w: 8.3, h: 43.5 },
-    { ok: 1, name: 'بِ', x: 42.2, y: 46.5, w: 10.8, h: 45.0 },
-    { ok: 0, name: 'و', x: 60.8, y: 42.0, w: 8.6, h: 40.0 },
-    { ok: 0, name: 'د', x: 74.8, y: 49.5, w: 8.5, h: 42.0 }
+    { img: 'p1b-fish1.png', ok: 0, lab: 'سمكة عليها حرف اللام' },
+    { img: 'p1b-fish3.png', ok: 0, lab: 'سمكة عليها حرف السين' },
+    { img: 'p1b-fish4.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
+    { img: 'p1b-fish5.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
+    { img: 'p1b-fish6.png', ok: 1, lab: 'سمكة عليها حرف الباء' },
+    { img: 'p1b-fish7.png', ok: 0, lab: 'سمكة عليها حرف العين' },
+    { img: 'p1b-fish8.png', ok: 0, lab: 'سمكة عليها حرف الجيم' }
   ];
 
   /* النشيد من صفحة ٢٠ — توقيت السطرين داخل ملف الصوت */
@@ -62,7 +61,7 @@
 
   /* ---------- CSS ---------- */
   var CSS = [
-    "@font-face{font-family:'BTNaskh';src:url('noto-naskh-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
+    "@font-face{font-family:'BTNaskh';src:url('Amiri-Bold-ar.woff2') format('woff2');font-weight:400;font-display:swap}",
     "@font-face{font-family:'BTAmiri';src:url('amiri-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
     '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif}',
     '.p1wrap{max-width:760px;margin:0 auto}',
@@ -190,25 +189,32 @@
     '.p1modal .p1close{position:sticky;top:0;float:left;border:0;background:#192744;color:#fff;border-radius:12px;padding:8px 12px;font-weight:900;cursor:pointer;z-index:2}'
   ]
   .concat([
-    '.p1fmap{position:relative;border-radius:18px;overflow:hidden;background:#eef8fd}',
-    '.p1fmap>img{width:100%;height:auto;display:block}',
-    '.p1fspot{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent}',
+    '@font-face{font-family:BTNaskh;src:url("Amiri-Bold-ar.woff2") format("woff2");font-weight:400;font-display:swap}',
+    '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big,.p1cline,.p1bigletter{font-weight:400}',
+    '.p1fishgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:340px;margin:8px auto 0}',
+    '@media(min-width:640px){.p1fishgrid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px}}',
+    '.p1fishgrid .p1fspot{position:relative;border:2px solid #e3eef7;background:#fff;border-radius:16px;padding:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '.p1fishgrid .p1fspot img{width:100%;height:auto;display:block;border-radius:10px}',
     '.p1fspot.on{box-shadow:inset 0 0 0 4px #20a78e;background:#20a78e26}',
-    '.p1fspot.on::after{content:"✓";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;font-weight:900;color:#0f7a63}',
+    '.p1fspot.on::after{content:"✓";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:30px;font-weight:900;color:#0f7a63;text-shadow:0 0 8px #fff}',
     '.p1fspot.bad{animation:p1shake .4s}',
-    '.p1v4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}',
-    '.p1v4 .p1vcard{padding:8px 2px;gap:5px;border-radius:16px}',
-    '.p1v4 .p1vcard img{width:100%;height:auto;display:block;border-radius:10px}',
-    '.p1v4 .p1vcard small{font-size:.72rem}',
-    '.p1hks4 .p1hkp img{height:120px;width:auto;max-width:100%}',
-    '.p1drawboxh .p1dink{height:auto;width:clamp(240px,72vw,320px)}',
-    '.p1drawboxh .p1penh{top:50%;left:100%;margin:-11px 0 0 -11px}',
-    '.p1drawstage .p1drawboxh{line-height:0}',
-    '.p1bigbtn .p1a-big{height:auto;width:min(300px,78vw);max-height:52vh}',
-    '.p1a-cover{height:auto;width:min(260px,68vw)}',
+    '.p1v4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}',
+    '@media(min-width:640px){.p1v4{grid-template-columns:repeat(4,minmax(0,1fr))}}',
+    '.p1v4 .p1vcard{padding:12px 6px;gap:6px;border-radius:18px;background:#fff;border:1px solid #e6eef6;min-height:186px;justify-content:center;overflow:visible}',
+    '.p1v4 .p1vcard img{width:auto;max-width:100%;display:block;border-radius:0}',
+    '.p1v4 .p1vcard small{font-size:.8rem;font-weight:800}',
+    '.p1hks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:320px;margin:10px auto}',
+    '@media(min-width:640px){.p1hks{grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px}}',
+    '.p1hkp{display:flex;align-items:center;justify-content:center;min-height:150px;background:#fff;border:1px solid #e6eef6;border-radius:16px;padding:8px}',
+    '.p1hkp img{width:auto;max-width:100%;display:block}',
+    '.p1bigbtn .p1a-big{height:auto;width:min(280px,74vw);max-height:46vh;object-fit:contain}',
+    '.p1a-big{object-fit:contain}',
+    '.p1a-cover{height:auto;width:min(250px,66vw)}',
     '.p1a-name{height:auto;width:min(170px,45vw);margin-bottom:10px}',
-    '.p1a-sum{height:auto;width:min(200px,52vw);display:block;margin:0 auto 4px}',
-    '.p1drawboxh .p1dink{width:min(280px,74vw);height:auto}'
+    '.p1a-sum{height:auto;width:min(150px,40vw);display:block;margin:0 auto 4px}',
+    '.p1drawboxh .p1dink{width:min(280px,74vw);height:auto}',
+    '.p1drawboxh .p1penh{top:50%;left:100%;margin:-11px 0 0 -11px}',
+    '.p1drawstage .p1drawboxh{line-height:0}'
   ]).join('');
 
   function injectCSS() {
@@ -250,10 +256,10 @@
   function stageVowels() {
     return '<div class="p1stage">'
       + '<div class="p1v4">'
-      + '<button class="p1vcard" data-snd="' + SND.va + '"><img src="' + q('p1b-hk-ba.webp') + '" alt="بَ"><small>الفتحة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img src="' + q('p1b-hk-bu.webp') + '" alt="بُ"><small>الضمة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img src="' + q('p1b-hk-bi.webp') + '" alt="بِ"><small>الكسرة</small></button>'
-      + '<button class="p1vcard" data-snd="' + SND.vs + '"><img src="' + q('p1b-hk-sukun.webp') + '" alt="بْ"><small>السكون</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.va + '"><img src="' + q('p1b-hk-ba.png') + '" alt="بَ" style="height:127px"><small>الفتحة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vu + '"><img src="' + q('p1b-hk-bu.png') + '" alt="بُ" style="height:144px"><small>الضمة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vi + '"><img src="' + q('p1b-hk-bi.png') + '" alt="بِ" style="height:95px"><small>الكسرة</small></button>'
+      + '<button class="p1vcard" data-snd="' + SND.vs + '"><img src="' + q('p1b-hk-sukun.png') + '" alt="بْ" style="height:127px"><small>السكون</small></button>'
       + '</div>'
       + '<button class="p1btn light" id="p1vsay">🔊 اسمع الشرح</button>'
       + '<p class="p1hint">دوس على كل كارت تسمع الصوت</p><p class="p1fb" id="p1fb"></p></div>';
@@ -266,7 +272,7 @@
       + '<div class="p1place"><div class="p1phead"><span class="p1form">ـبْـ</span><span>في وسط الكلمة</span></div>'
       + '<div class="p1ex"><img src="' + q('p1b-w-habl.webp') + '" alt="حبل"><b>حَبْل</b><button class="p1snd" data-snd="p1b-n04.mp3">🔊</button></div></div>'
       + '<div class="p1place"><div class="p1phead"><span class="p1form">ـب</span><span>في آخر الكلمة</span></div>'
-      + '<div class="p1ex"><b>كِتَاب</b><button class="p1snd" data-snd="p1b-n05.mp3">🔊</button></div></div>'
+      + '<div class="p1ex"><img src="' + q('p1b-w-kitab.webp') + '" alt="كتاب"><b>كِتَاب</b><button class="p1snd" data-snd="p1b-n05.mp3">🔊</button></div></div>'
       + '</div>'
       + '<button class="p1btn light" id="p1psay" style="margin-top:12px">🔊 اسمع الشرح</button></div>';
   }
@@ -280,10 +286,10 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fmap"><img src="' + q('p1b-fish2.webp') + '" alt="نشاط الصياد من صفحة الكتاب">';
+    var h = '<div class="p1stage"><div class="p1fishgrid">';
     FISH.forEach(function (f, i) {
-      h += '<button class="p1fspot" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + esc(f.name) + '"'
-        + ' style="left:' + f.x + '%;top:' + f.y + '%;width:' + f.w + '%;height:' + f.h + '%"></button>';
+      h += '<button class="p1fspot" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="' + f.lab + '">'
+        + '<img src="' + q(f.img) + '" alt="" loading="lazy"></button>';
     });
     h += '</div><p class="p1hint">دوس على السمك اللي عليه حَرْف الْبَاء</p><p class="p1fb" id="p1fb"></p></div>';
     return h;
@@ -310,11 +316,11 @@
     return '<div class="p1stage"><img class="p1a-sum" src="' + q('p1b-letter.webp') + '" alt="حرف الباء">'
       + '<div class="p1chips"><span class="p1chip">صوته: بْ</span></div>'
       + '<p class="p1hklab">حركاته</p>'
-      + '<div class="p1hks p1hks4">'
-      + '<div class="p1hkp f"><img src="' + q('p1b-hk-ba.webp') + '" alt="بَ"></div>'
-      + '<div class="p1hkp d"><img src="' + q('p1b-hk-bu.webp') + '" alt="بُ"></div>'
-      + '<div class="p1hkp k"><img src="' + q('p1b-hk-bi.webp') + '" alt="بِ"></div>'
-      + '<div class="p1hkp s"><img src="' + q('p1b-hk-sukun.webp') + '" alt="بْ"></div></div>'
+      + '<div class="p1hks">'
+      + '<div class="p1hkp f"><img src="' + q('p1b-hk-ba.png') + '" alt="بَ" style="height:108px"></div>'
+      + '<div class="p1hkp d"><img src="' + q('p1b-hk-bu.png') + '" alt="بُ" style="height:122px"></div>'
+      + '<div class="p1hkp k"><img src="' + q('p1b-hk-bi.png') + '" alt="بِ" style="height:80px"></div>'
+      + '<div class="p1hkp s"><img src="' + q('p1b-hk-sukun.png') + '" alt="بْ" style="height:108px"></div></div>'
       + '<p style="font-weight:900;font-size:1.1rem">لقيته في: بِنْت · حَبْل · كِتَاب</p>'
       + '<p class="p1hint">يلا نجرّب الأسئلة</p></div>';
   }
