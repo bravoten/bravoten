@@ -55,6 +55,7 @@
   /* ---------- CSS ---------- */
   var CSS = [
     "@font-face{font-family:'BTNaskh';src:url('noto-naskh-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
+    "@font-face{font-family:'BTAmiri';src:url('amiri-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
     '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif}',
     '.p1wrap{max-width:760px;margin:0 auto}',
     '.p1top{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--ink);margin-bottom:6px}',
@@ -71,14 +72,16 @@
     '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
     '.p1a-big{height:clamp(300px,62vh,580px);width:auto;display:inline-block}',
+    '.p1a-cover{height:clamp(190px,38vh,360px)}',
+    '.p1a-name{height:clamp(170px,32vh,300px)}',
     '.p1a-card{height:clamp(230px,44vw,400px);width:auto;display:block;margin:0 auto}',
-    '.p1a-sum{height:clamp(150px,26vh,240px);width:auto;display:block;margin:0 auto 8px}',
+    '.p1a-sum{height:clamp(240px,50vh,420px);width:auto;display:block;margin:0 auto 8px}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
     '.p1glow{animation:p1pulse 1.6s ease-in-out infinite}',
     '@keyframes p1pulse{50%{transform:scale(1.06)}}',
-    '.p1bear{font-size:clamp(64px,20vw,110px);line-height:1}',
+    '.p1bear{font-size:clamp(54px,16vw,92px);line-height:1}',
     '.p1chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}',
     '.p1chip{background:#e6f7f2;color:#0f7a63;border-radius:999px;padding:9px 18px;font-weight:900;font-size:1.15rem}',
     '.p1chip.alt{background:#eef1ff;color:#4b3fb0}',
@@ -127,9 +130,9 @@
     '@keyframes p1pop{60%{transform:scale(1.25)}100%{transform:scale(.2);opacity:0}}',
     '.p1fz.bad{animation:p1shake .4s}',
     '@keyframes p1shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}',
-    '.p1chant{display:grid;gap:12px;margin:14px 0}',
-    '.p1line{font-size:clamp(22px,6vw,34px);font-weight:700;color:#8a94a6;transition:.2s;line-height:1.6}',
-    '.p1line.on{color:#1f6f8b;transform:scale(1.04)}',
+    '.p1chant{display:grid;gap:4px;margin:8px 0}',
+    '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
+    '.p1line.on{display:block;color:#14324a}',
     '.p1storyimg{width:100%;max-width:520px;height:auto;border-radius:16px;display:block;margin:0 auto}',
     '.p1opts{display:grid;gap:8px;margin-top:12px}',
     '.p1opt{border:2px solid #e6e2f5;background:#fff;border-radius:14px;padding:12px;font-weight:900;font-size:1.05rem;cursor:pointer}',
@@ -137,7 +140,7 @@
     '.p1opt.no{border-color:#ffb4b4;background:#fff5f5}',
     '.p1fb{min-height:1.6em;font-weight:900;margin-top:8px}',
     '.p1fb.good{color:#15845d}.p1fb.bad{color:#a45c00}',
-    '.p1book{position:static;display:block;margin:16px auto 28px;z-index:30;border:0;border-radius:999px;background:#192744;color:#fff;font-weight:900;padding:12px 16px;box-shadow:0 8px 22px #19274433;cursor:pointer}',
+    '.p1book{position:static;display:block;margin:8px auto 10px;z-index:30;border:0;border-radius:999px;background:#192744;color:#fff;font-weight:900;padding:12px 16px;box-shadow:0 8px 22px #19274433;cursor:pointer}',
     '.p1modal{position:fixed;inset:0;z-index:40;background:#0e1526cc;display:none;align-items:center;justify-content:center;padding:12px}',
     '.p1modal.open{display:flex}',
     '.p1modal .p1sheet{background:#fff;border-radius:18px;max-width:min(860px,100%);max-height:92vh;overflow:auto;padding:12px;position:relative}',
@@ -168,7 +171,7 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage"><div class="p1bear">🧸</div>'
-      + '<img class="p1a-big p1glow" src="p1-a-alif.png" alt="حرف الألف">'
+      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png" alt="حرف الألف">'
       + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p></div>';
   }
   function stageLetter() {
@@ -176,7 +179,7 @@
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><img class="p1a-big" src="p1-a-alif.png" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p></div>';
@@ -206,12 +209,12 @@
     return '<div class="p1stage">'
       + '<div class="p1places">'
       + '<div class="p1place"><div class="p1phead"><span class="p1form">أَ</span><span>في أول الكلمة</span></div>'
-      + '<div class="p1ex"><img src="p1-word-asad.webp" alt="أسد"><b>أَسَد</b><button class="p1snd" data-snd="p1-w2-4.mp3">🔊</button></div>'
-      + '<div class="p1ex"><img src="p1-word-umm.webp" alt="أم"><b>أُمّ</b><button class="p1snd" data-snd="p1-w2-3.mp3">🔊</button></div></div>'
+      + '<div class="p1ex"><img src="p1-word-asad.webp?v=23" alt="أسد"><b>أَسَد</b><button class="p1snd" data-snd="p1-w2-4.mp3">🔊</button></div>'
+      + '<div class="p1ex"><img src="p1-word-umm.webp?v=23" alt="أم"><b>أُمّ</b><button class="p1snd" data-snd="p1-w2-3.mp3">🔊</button></div></div>'
       + '<div class="p1place"><div class="p1phead"><span class="p1form">إِ</span><span>في أول الكلمة (كسرة)</span></div>'
-      + '<div class="p1ex"><img src="p1-word-ishara.webp" alt="إشارة"><b>إِشَارَة</b><button class="p1snd" data-snd="p1-w2-2.mp3">🔊</button></div></div>'
-      + '<div class="p1place"><div class="p1phead"><span class="p1form">ـا</span><span>في وسط الكلمة</span></div>'
-      + '<div class="p1ex"><b style="font-size:1.5rem">قَاس</b><button class="p1snd" data-snd="p1-w1-5.mp3">🔊</button></div></div>'
+      + '<div class="p1ex"><img src="p1-word-ishara.webp?v=23" alt="إشارة"><b>إِشَارَة</b><button class="p1snd" data-snd="p1-w2-2.mp3">🔊</button></div></div>'
+      + '<div class="p1place"><div class="p1phead"><span class="p1form">ـأ</span><span>في وسط الكلمة</span></div>'
+      + '<div class="p1ex"><img src="p1-word-kas.webp?v=23" alt="كأس"><b>كَأْس</b><button class="p1snd" data-snd="p1-w2-1.mp3">🔊</button></div></div>'
       + '</div>'
       + '<button class="p1btn light" id="p1psay" style="margin-top:12px">🔊 اسمع الشرح</button></div>';
   }
@@ -219,7 +222,7 @@
     var h = '<div class="p1stage"><div class="p1words">';
     WORDS.forEach(function (w, i) {
       h += '<button class="p1wcard" data-i="' + i + '" data-snd="' + w.snd + '"><span class="p1tick">✓</span>'
-        + '<img src="' + w.img + '" alt="' + esc(w.w) + '" loading="lazy"><b>' + esc(w.w) + '</b></button>';
+        + '<img src="' + w.img + '?v=23" alt="' + esc(w.w) + '" loading="lazy"><b>' + esc(w.w) + '</b></button>';
     });
     h += '</div><p class="p1hint">دوس على كل كلمة تسمعها</p><p class="p1fb" id="p1fb"></p></div>';
     return h;
@@ -240,7 +243,7 @@
     return h;
   }
   function stageStory() {
-    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp" alt="الأسد والأرنب">'
+    return '<div class="p1stage"><img class="p1storyimg" src="p1-story.webp?v=23" alt="الأسد والأرنب">'
       + '<button class="p1btn light" id="p1stsay" style="margin-top:12px">🔊 اسمع سؤال القصة</button>'
       + '<p class="p1hint">مين اللي في صورة القصة؟</p>'
       + '<div class="p1opts" id="p1opts">'
