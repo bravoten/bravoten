@@ -138,8 +138,8 @@
     '.p1modal .p1sheet{background:#fff;border-radius:18px;max-width:min(860px,100%);max-height:92vh;overflow:auto;padding:12px;position:relative}',
     '.p1modal img{width:100%;height:auto;border-radius:12px;margin-bottom:10px;display:block}',
     '.p1drawbox{position:relative;width:min(430px,84vw);margin:10px auto 0;touch-action:none;-webkit-user-select:none;user-select:none}',
-    '.p1drawbox .p1dghost,.p1drawbox .p1dink{display:block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(200px,52vw,320px);line-height:1.05;color:#1789ad}',
-    '.p1drawbox .p1dghost{position:absolute;left:0;top:0;color:#c9d6dd}',
+    '.p1drawbox .p1dghost,.p1drawbox .p1dink{display:block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(150px,34vw,230px);line-height:1.25;color:#1789ad}',
+    '.p1drawbox .p1dghost{position:absolute;left:0;right:0;top:0;color:#cfdae1}',
     '.p1drawbox .p1dink{position:relative;z-index:1}',
     '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
     '.p1drawbox .p1pen.p1glow{animation:p1pulse 1.4s ease-in-out infinite}',
@@ -259,7 +259,7 @@
       + '<div class="p1nav"><button class="p1btn light" id="p1prev"' + (c.index === 0 ? ' disabled' : '') + '>' + esc(c.prevLabel) + '</button>'
       + '<button class="p1btn" id="p1next">' + esc(c.nextLabel) + '</button></div>'
       + '</div>'
-      + '<button class="p1book" id="p1book"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path fill="#fff" d="M12 5.2C10.3 4 8.1 3.4 5.6 3.4c-.9 0-1.7.1-2.4.3v14.6c.7-.2 1.5-.3 2.4-.3 2.5 0 4.7.6 6.4 1.8 1.7-1.2 3.9-1.8 6.4-1.8.9 0 1.7.1 2.4.3V3.7c-.7-.2-1.5-.3-2.4-.3-2.5 0-4.7.6-6.4 1.8zm0 2.3c1.2-.9 2.9-1.4 4.8-1.4h.9v11.4h-.9c-1.9 0-3.6.5-4.8 1.4V7.5z"/></svg>افتح صفحة الكتاب</button>'
+      + '<button class="p1book" id="p1book"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" d="M12 6.6C10.4 5.4 8.3 4.8 6 4.8c-1 0-1.9.1-2.7.3v13.6c.8-.2 1.7-.3 2.7-.3 2.3 0 4.4.6 6 1.8 1.6-1.2 3.7-1.8 6-1.8 1 0 1.9.1 2.7.3V5.1c-.8-.2-1.7-.3-2.7-.3-2.3 0-4.4.6-6 1.8z"/><path fill="none" stroke="#fff" stroke-width="1.9" d="M12 6.6v13.6"/></svg>افتح صفحة الكتاب</button>'
       + '<div class="p1modal" id="p1modal"><div class="p1sheet"><button class="p1close" id="p1close">✕ إغلاق</button>'
       + '<img src="p1-page17.webp" alt="صفحة ١٧ من كتاب الوزارة"><img src="p1-page18.webp" alt="صفحة ١٨ من كتاب الوزارة"><img src="p1-page19.webp" alt="صفحة ١٩ من كتاب الوزارة">'
       + '</div></div>';
