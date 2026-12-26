@@ -59,13 +59,13 @@
 
   /* ---------- CSS ---------- */
   var CSS = [
-    "@font-face{font-family:'BTAmiri';src:url('amiri-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
-    '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big{font-family:\'BTAmiri\',"Segoe UI",Tahoma,sans-serif}',
+    "@font-face{font-family:'BTNaskh';src:url('noto-naskh-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
+    '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif}',
     '.p1wrap{max-width:760px;margin:0 auto}',
     '.p1top{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--ink);margin-bottom:6px}',
     '.p1top .p1lesson{font-size:1.02rem}',
     '.p1top .p1count{color:var(--muted);font-size:.9rem}',
-    '.p1bar{height:9px;border-radius:99px;background:#eceaf4;overflow:hidden;margin-bottom:14px}',
+    '.p1bar{height:10px;border-radius:99px;background:#dcd8ea;overflow:hidden;margin-bottom:14px;direction:ltr}',
     '.p1bar span{display:block;height:100%;background:linear-gradient(90deg,#20a78e,#7ad9c4);transition:width .3s}',
     '.p1card{background:#fff;border:1px solid #eceaf4;border-radius:24px;box-shadow:0 12px 30px #283a680d;padding:18px;min-height:58vh;display:flex;flex-direction:column;justify-content:center}',
     '.p1stage{text-align:center}',
@@ -94,7 +94,7 @@
     '.p1svg circle{fill:#20a78e}',
     '.p1vowels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}',
     '.p1vcard{border:2px solid #e6e2f5;background:#fff;border-radius:20px;padding:14px 6px;cursor:pointer}',
-    '.p1vcard b{display:block;font-family:\'BTAmiri\',serif;font-size:clamp(84px,25vw,158px);line-height:1.55;color:#1f6f8b;padding-top:.1em}',
+    '.p1vcard b{display:block;font-family:\'BTNaskh\',serif;font-size:clamp(84px,25vw,158px);line-height:1.55;color:#1f6f8b;padding-top:.1em}',
     '.p1vcard small{color:var(--muted);font-weight:800}',
     '.p1vcard.on{border-color:#20a78e;background:#f1fdf9}',
     '.p1places{display:grid;gap:10px}',
@@ -113,7 +113,7 @@
     '.p1wcard.done{border-color:#20a78e;background:#f1fdf9}',
     '.p1wcard .p1tick{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:#20a78e;color:#fff;font-weight:900;display:none;place-items:center}',
     '.p1wcard.done .p1tick{display:grid}',
-    '.p1fishbox{position:relative;border-radius:18px;overflow:hidden;background:#eef8fd;margin:0 -8px}',
+    '.p1fishbox{position:relative;border-radius:18px;overflow:hidden;background:#eef8fd}',
     '.p1fishbox img{width:100%;height:auto;display:block}',
     '.p1fishbox .p1sway{animation:p1sway 6s ease-in-out infinite}',
     '@keyframes p1sway{50%{transform:translateX(6px)}}',
@@ -138,8 +138,8 @@
     '.p1modal .p1sheet{background:#fff;border-radius:18px;max-width:min(860px,100%);max-height:92vh;overflow:auto;padding:12px;position:relative}',
     '.p1modal img{width:100%;height:auto;border-radius:12px;margin-bottom:10px;display:block}',
     '.p1drawbox{position:relative;width:min(430px,84vw);margin:10px auto 0;touch-action:none;-webkit-user-select:none;user-select:none}',
-    '.p1drawbox img{display:block;width:100%;height:auto}',
-    '.p1drawbox .p1dghost{position:absolute;left:0;top:0;opacity:.22;filter:grayscale(1)}',
+    '.p1drawbox .p1dghost,.p1drawbox .p1dink{display:block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(200px,52vw,320px);line-height:1.05;color:#1789ad}',
+    '.p1drawbox .p1dghost{position:absolute;left:0;top:0;color:#c9d6dd}',
     '.p1drawbox .p1dink{position:relative;z-index:1}',
     '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
     '.p1drawbox .p1pen.p1glow{animation:p1pulse 1.4s ease-in-out infinite}',
@@ -171,8 +171,8 @@
   function stageDraw() {
     return '<div class="p1stage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<img class="p1dghost" src="p1-letter-a.webp" alt="">'
-      + '<img class="p1dink" id="p1ink" src="p1-letter-a.webp" alt="حرف الألف">'
+      + '<span class="p1dghost" aria-hidden="true">أ</span>'
+      + '<span class="p1dink" id="p1ink">أ</span>'
       + '<span class="p1pen" id="p1pen"></span>'
       + '</div>'
       + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p>'
@@ -251,7 +251,7 @@
 
   function render(c) {
     cfg = c; injectCSS();
-    var pct = Math.round((c.index / Math.max(1, c.total)) * 100);
+    var pct = Math.round(((c.index + 1) / Math.max(1, c.total)) * 100);
     var h = '<div class="p1wrap">'
       + '<div class="p1top"><span class="p1lesson">حرف الأَلِف</span><span class="p1count">' + toAr(c.index + 1) + ' من ' + toAr(c.total) + '</span></div>'
       + '<div class="p1bar"><span style="width:' + pct + '%"></span></div>'
@@ -259,7 +259,7 @@
       + '<div class="p1nav"><button class="p1btn light" id="p1prev"' + (c.index === 0 ? ' disabled' : '') + '>' + esc(c.prevLabel) + '</button>'
       + '<button class="p1btn" id="p1next">' + esc(c.nextLabel) + '</button></div>'
       + '</div>'
-      + '<button class="p1book" id="p1book">📖 افتح صفحة الكتاب</button>'
+      + '<button class="p1book" id="p1book"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path fill="#fff" d="M12 5.2C10.3 4 8.1 3.4 5.6 3.4c-.9 0-1.7.1-2.4.3v14.6c.7-.2 1.5-.3 2.4-.3 2.5 0 4.7.6 6.4 1.8 1.7-1.2 3.9-1.8 6.4-1.8.9 0 1.7.1 2.4.3V3.7c-.7-.2-1.5-.3-2.4-.3-2.5 0-4.7.6-6.4 1.8zm0 2.3c1.2-.9 2.9-1.4 4.8-1.4h.9v11.4h-.9c-1.9 0-3.6.5-4.8 1.4V7.5z"/></svg>افتح صفحة الكتاب</button>'
       + '<div class="p1modal" id="p1modal"><div class="p1sheet"><button class="p1close" id="p1close">✕ إغلاق</button>'
       + '<img src="p1-page17.webp" alt="صفحة ١٧ من كتاب الوزارة"><img src="p1-page18.webp" alt="صفحة ١٨ من كتاب الوزارة"><img src="p1-page19.webp" alt="صفحة ١٩ من كتاب الوزارة">'
       + '</div></div>';
