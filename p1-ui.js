@@ -184,7 +184,7 @@
   function stageDraw() {
     return '<div class="p1stage p1drawstage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<img class="p1dghost" src="p1-a-alif-ghost.png" alt="">'
+      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=21" alt="">'
       + '<img class="p1dink" id="p1ink" src="p1-a-alif.png" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
@@ -225,9 +225,9 @@
     return h;
   }
   function stageFish() {
-    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
+    var h = '<div class="p1stage"><div class="p1fisher"><img src="p1-fisherman.webp?v=21" alt="نشاط الصياد من صفحة الكتاب"></div><div class="p1fishgrid">';
     FISH.forEach(function (f, i) {
-      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="p1-fish' + (i + 1) + '.webp" alt=""></button>';
+      h += '<button class="p1fz" data-i="' + i + '" data-ok="' + f.ok + '" aria-label="سمكة عليها ' + f.name + '"><img src="p1-fish' + (i + 1) + '.webp?v=21" alt=""></button>';
     });
     h += '</div><p class="p1hint">دوس على السمك اللي عليه حرف الأَلِف</p><p class="p1fb" id="p1fb"></p></div>';
     return h;
