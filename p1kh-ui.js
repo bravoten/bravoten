@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'p1k-s00.mp3', letter: 'p1k-s01.mp3', name: 'p1k-s02.mp3',
@@ -25,7 +25,7 @@
 
   /* قصة حرف الخاء — نص كتاب الوزارة ص١٤٨ كما هو */
   var STORY = 'كَانَتْ خَدِيجَةُ تُطْعِمُ خَرُوفَهَا، فَوَضَعَتْ لَهُ قِطْعَةً صَغِيرَةً مِنَ اللَّحْمِ، لَكِنَّهُ لَمْ يَأْكُلْهَا. فَوَضَعَتْ لَهُ خَسًّا وَقَالَتْ: «يَا خَرُوفِي، الْخَسُّ لَذِيذٌ، جَرِّبْهُ» أَكَلَ الْخَرُوفُ الْخَسَّ وَبَدَأَ يَهْزُّ رَأْسَهُ بِسَعَادَةٍ، فَضَحِكَتْ خَدِيجَةُ وَقَالَتْ: «الْخَسُّ لَذِيذٌ وَمُفِيدٌ أَيْضًا».';
-  var STORY_Q = 'لِمَاذَا قَالَتْ خَدِيجَةُ: «الْخَسُّ لَذِيذٌ وَمُفِيدٌ»؟';
+  var STORY_Q = 'لِمَاذَا هَزَّ الْخَرُوفُ رَأْسَهُ بِسَعَادَةٍ؟';
   var STORY_OPTS = [
     { t: 'لِأَنَّ الْخَسَّ لَذِيذٌ وَمُفِيدٌ', ok: 1 },
     { t: 'لِأَنَّهُ أَكَلَ اللَّحْمَ', ok: 0 },
@@ -47,7 +47,7 @@
   /* النشيد من صفحة ٣٢ — توقيت السطرين داخل ملف الصوت */
   var CHANT = [
     ['خَاءُ خَرُوفٍ .. بِصَوْتِهِ مَعْرُوفُ', 0.30],
-    ['أَرْجُلُهُ أَرْبَعَةٌ .. وَثَوْبُهُ مِنْ صُوفِ', 4.20]
+    ['أَرْجُلُهُ أَرْبَعَةٌ .. وَثَوْبُهُ مِنْ صُوفِ', 5.07]
   ];
 
   var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -258,6 +258,10 @@
     '.p1pc img{width:100%;height:auto;display:block;transition:transform .25s,opacity .25s}',
     '.p1pc.on{opacity:.4;transform:scale(.88)}',
     '.p1jout .p1a-sum{width:min(150px,40vw);margin-top:2px}',
+    '.p1fishgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;max-width:100%!important;margin:6px auto 0!important}',
+    '.p1fishgrid .p1fspot{padding:3px!important;border-radius:10px!important}',
+    '.p1fishgrid .p1fspot.on::after{font-size:20px!important}',
+    '.p1card-fish .p1hint{font-size:.8rem;margin-top:6px}'
   ]).concat([".p1words7{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:640px){.p1words7{grid-template-columns:repeat(4,minmax(0,1fr))}}"]).join('');
 
   function injectCSS() {
@@ -310,7 +314,7 @@
   function stagePlaces() {
     return '<div class="p1stage">'
       + '<div class="p1places">'
-      + '<div class="p1place"><div class="p1phead"><span class="p1form">خَ</span><span>في أول الكلمة</span></div>'
+      + '<div class="p1place"><div class="p1phead"><span class="p1form">خُ</span><span>في أول الكلمة</span></div>'
       + '<div class="p1ex"><img src="' + q('p1kh-w-khubz.webp') + '" alt="خبز"><b>خُبْز</b><button class="p1snd" data-snd="p1k-n01.mp3">🔊</button></div></div>'
       + '<div class="p1place"><div class="p1phead"><span class="p1form">ـخْـ</span><span>في وسط الكلمة</span></div>'
       + '<div class="p1ex"><b>أَخْضَر</b><button class="p1snd" data-snd="p1k-n03.mp3">🔊</button></div></div>'
