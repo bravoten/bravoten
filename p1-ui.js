@@ -97,7 +97,8 @@
     '.p1svg .hz{stroke:#1f6f8b;stroke-width:12}',
     '.p1svg circle{fill:#20a78e}',
     '.p1vowels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}',
-    '.p1vcard{border:0;background:transparent;border-radius:20px;padding:12px 4px;cursor:pointer;min-width:0;overflow:hidden;min-height:min(40vh,360px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}',
+    '.p1vcard{border:0;background:transparent;border-radius:20px;padding:12px 4px;cursor:pointer;min-width:0;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}',
+    '.p1stage .p1fb:empty{display:none}',
     '.p1vcard b{display:block;font-family:\'BTNaskh\',serif;font-size:clamp(84px,25vw,158px);line-height:1.55;color:#1f6f8b;padding-top:.1em}',
     '.p1vcard small{color:var(--muted);font-weight:800}',
     '.p1vcard.on{background:#f1fdf9;box-shadow:inset 0 0 0 2px #20a78e}',
@@ -133,7 +134,7 @@
     '.p1fz.bad{animation:p1shake .4s}',
     '@keyframes p1shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}',
     '.p1chant{display:flex;flex-direction:column;gap:0;margin:0;width:100%}',
-    '.p1cline{display:block;width:100%;margin:0;text-align:center;font-family:\'BTNaskh\',serif;font-size:clamp(34px,11.8vw,54px);line-height:1.95;color:#0d2b36;opacity:.4;transition:opacity .25s}',
+    '.p1cline{display:block;width:100%;margin:0;text-align:center;font-family:\'BTNaskh\',serif;font-size:clamp(34px,16vw,62px);line-height:1.45;color:#0d2b36;opacity:.4;transition:opacity .25s}',
     '.p1cline.on{opacity:1}',
     '.p1card:has(.p1chant){min-height:auto;background:#eaf6fa;border-color:#eaf6fa;padding:14px 10px;gap:10px}',
     '.p1card:has(.p1vowels){min-height:auto;padding-top:10px;padding-bottom:10px}',
@@ -244,8 +245,8 @@
 
   function stageChant() {
     return '<div class="p1stage"><div class="p1chant">'
-      + '<p class="p1cline on">أَلِفٌ أَرْنَبٌ .. عِنْدَ الْمَلْعَبْ</p>'
-      + '<p class="p1cline">مَعَهُ كُرَةٌ .. جَاءَ يَلْعَبُ</p>'
+      + '<p class="p1cline on">أَلِفٌ أَرْنَبٌ ..<br>عِنْدَ الْمَلْعَبْ</p>'
+      + '<p class="p1cline">مَعَهُ كُرَةٌ ..<br>جَاءَ يَلْعَبُ</p>'
       + '</div><button class="p1btn" id="p1csay">🔊 اسمع وأنشد</button></div>';
   }
 
