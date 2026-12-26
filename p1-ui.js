@@ -71,6 +71,8 @@
     '.p1nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}',
     '.p1nav .btn{flex:1}',
     '.p1nav .btn[disabled]{opacity:.45}',
+    '.p1bigimg{width:min(160px,44vw);height:auto;display:inline-block}',
+    '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big:active{transform:scale(.97)}',
     '.p1glow{animation:p1pulse 1.6s ease-in-out infinite}',
@@ -83,14 +85,14 @@
     '.p1btn.light{background:#fff;border:1px solid #e6e2f5;color:var(--ink);box-shadow:none}',
     '.p1btn:active{transform:translateY(2px)}',
     '.p1svg{width:min(240px,62vw);height:auto;display:block;margin:6px auto 0;touch-action:none}',
-    '.p1svg path{fill:none;stroke:#1f6f8b;stroke-width:16;stroke-linecap:round}',
-    '.p1svg .guide{stroke:#d7e6ee;stroke-width:16}',
-    '.p1svg .ink{stroke:#20a78e;stroke-width:16}',
-    '.p1svg .hz{stroke:#1f6f8b;stroke-width:11}',
+    '.p1svg path{fill:none;stroke:#1f6f8b;stroke-width:26;stroke-linecap:round}',
+    '.p1svg .guide{stroke:#d7e6ee;stroke-width:26}',
+    '.p1svg .ink{stroke:#20a78e;stroke-width:26}',
+    '.p1svg .hz{stroke:#1f6f8b;stroke-width:12}',
     '.p1svg circle{fill:#20a78e}',
     '.p1vowels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}',
     '.p1vcard{border:2px solid #e6e2f5;background:#fff;border-radius:20px;padding:14px 6px;cursor:pointer}',
-    '.p1vcard b{display:block;font-size:clamp(44px,13vw,70px);line-height:1.1;color:#1f6f8b}',
+    '.p1vcard b{display:block;font-size:clamp(64px,18vw,104px);line-height:1.35;color:#1f6f8b}',
     '.p1vcard small{color:var(--muted);font-weight:800}',
     '.p1vcard.on{border-color:#20a78e;background:#f1fdf9}',
     '.p1places{display:grid;gap:10px}',
@@ -145,15 +147,15 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage"><div class="p1bear">🧸</div>'
-      + '<div class="p1big p1glow" style="cursor:default">أ</div>'
+      + '<img class="p1bigimg p1glow" src="p1-letter-alef.webp" alt="حرف الألف">'
       + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p></div>';
   }
   function stageLetter() {
-    return '<div class="p1stage"><button class="p1big p1glow" id="p1letter" aria-label="حرف الألف">أ</button>'
+    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1bigimg" src="p1-letter-alef.webp" alt="حرف الألف"></button>'
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><div class="p1big" style="cursor:default">أ</div>'
+    return '<div class="p1stage"><img class="p1bigimg" src="p1-letter-alef.webp" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p></div>';
@@ -163,7 +165,7 @@
       + '<svg class="p1svg" id="p1svg" viewBox="0 0 200 300" aria-label="رسم حرف الألف">'
       + '<path class="guide" id="p1guide" d="M104 66 L104 252"/>'
       + '<path class="ink" id="p1ink" d="M104 66 L104 252" style="opacity:0"/>'
-      + '<path class="hz" id="p1hz" d="M86 48 Q100 30 114 48"/>'
+      + '<path class="hz" id="p1hz" d="M88 50 q8 -16 18 -4 q-7 12 -18 4"/>'
       + '<circle id="p1dot" cx="104" cy="66" r="9"/>'
       + '</svg>'
       + '<p class="p1hint" id="p1dhint">دوس «ارسم معايا» تشوف الحرف بيتكتب</p>'
@@ -228,6 +230,7 @@
   }
   function stageSummary() {
     return '<div class="p1stage"><div class="p1bear">🧸</div>'
+      + '<img class="p1bigimg" src="p1-letter-alef.webp" alt="حرف الألف" style="width:min(110px,32vw)">'
       + '<div class="p1chips"><span class="p1chip">شكله: أ</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<p style="font-weight:900;font-size:1.1rem">لقيته في: أَسَد · أُمّ · إِشَارَة</p>'
       + '<p class="p1hint">يلا نجرّب الأسئلة</p></div>';
