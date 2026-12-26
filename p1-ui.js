@@ -75,7 +75,7 @@
     '.p1nav .btn[disabled]{opacity:.45}',
     '.p1bigimg{width:min(300px,72vw);height:auto;display:inline-block}',
     '.p1bigletter{display:inline-block;font-family:\'BTNaskh\',serif;font-weight:700;font-size:clamp(170px,42vw,270px);line-height:1.15;color:#1789ad}',
-    '.p1a-big{height:clamp(300px,46vh,430px);width:auto;display:inline-block}',
+    '.p1a-big{height:clamp(300px,58vh,560px);width:auto;display:inline-block}',
     '.p1a-card{height:clamp(210px,42vw,330px);width:auto;display:block;margin:0 auto}',
     '.p1bigbtn{background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
     '.p1big{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(120px,42vw,260px);line-height:1;font-weight:700;color:#1f6f8b;background:none;border:0;padding:0;cursor:pointer;display:inline-block}',
@@ -141,7 +141,11 @@
     '.p1modal .p1sheet{background:#fff;border-radius:18px;max-width:min(860px,100%);max-height:92vh;overflow:auto;padding:12px;position:relative}',
     '.p1modal img{width:100%;height:auto;border-radius:12px;margin-bottom:10px;display:block}',
     '.p1drawbox{position:relative;display:inline-block;line-height:0;margin:0 auto;touch-action:none;-webkit-user-select:none;user-select:none}',
-    '.p1drawbox .p1dink{display:block;height:clamp(300px,46vh,430px);width:auto}',
+    '.p1drawbox .p1dink{display:block;height:clamp(300px,58vh,560px);width:auto}',
+    '.p1drawstage{gap:4px}',
+    '.p1drawstage .p1hint{margin:4px 0 0;font-size:.9rem}',
+    '.p1drawstage .p1fb{margin-top:2px;min-height:1.2em;font-size:.95rem}',
+    '#p1drawbtn{padding:8px 18px;min-height:0;font-size:.98rem}',
     '.p1drawbox .p1dghost{position:absolute;left:0;top:0;height:100%;width:100%;opacity:.2}',
     '.p1drawbox .p1dink{position:relative;z-index:1}',
     '.p1drawbox .p1pen{position:absolute;left:50%;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#20a78e;box-shadow:0 0 0 6px #20a78e33;z-index:2;pointer-events:none}',
@@ -172,7 +176,7 @@
       + '<p class="p1hint">افتح بقّك وقول: أَ</p></div>';
   }
   function stageDraw() {
-    return '<div class="p1stage">'
+    return '<div class="p1stage p1drawstage">'
       + '<div class="p1drawbox" id="p1drawbox">'
       + '<img class="p1dghost" src="p1-a-alif.png" alt="">'
       + '<img class="p1dink" id="p1ink" src="p1-a-alif.png" alt="حرف الألف">'
