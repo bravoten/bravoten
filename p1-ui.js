@@ -196,16 +196,16 @@
   /* ---------- stage builders ---------- */
   function stageCover() {
     return '<div class="p1stage p1coverstage"><div class="p1bear">🧸</div>'
-      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png?v=42" alt="حرف الألف">'
+      + '<img class="p1a-big p1a-cover p1glow" src="p1-a-alif.png?v=43" alt="حرف الألف">'
       + '<p class="p1hint">دوس على «يلا نبدأ» وخلّينا نتعلّم حرف الأَلِف</p>'
       + '<button class="p1btn p1start" id="p1start">يلا نبدأ 🚀</button></div>';
   }
   function stageLetter() {
-    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png?v=42" alt="حرف الألف"></button>'
+    return '<div class="p1stage"><button class="p1bigbtn p1glow" id="p1letter" aria-label="حرف الألف"><img class="p1a-big" src="p1-a-alif.png?v=43" alt="حرف الألف"></button>'
       + '<p class="p1hint">دوس على الحرف تسمعه</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageName() {
-    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png?v=42" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-big p1a-name" src="p1-a-alif.png?v=43" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">اسمه: أَلِف</span><span class="p1chip alt">صوته: أَ</span></div>'
       + '<p class="p1hint">افتح بقّك وقول: أَ</p>'
       + '<div><button class="p1btn" id="p1say">🔊 اسمع</button><button class="p1btn light" id="p1said">قلتها ✓</button></div></div>';
@@ -213,8 +213,8 @@
   function stageDraw() {
     return '<div class="p1stage p1drawstage">'
       + '<div class="p1drawbox" id="p1drawbox">'
-      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=42" alt="">'
-      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png?v=42" alt="حرف الألف">'
+      + '<img class="p1dghost" src="p1-a-alif-ghost.png?v=43" alt="">'
+      + '<img class="p1dink" id="p1ink" src="p1-a-alif.png?v=43" alt="حرف الألف">'
       + '<span class="p1pen" id="p1pen" style="display:none"></span>'
       + '</div>'
       + '<div class="p1drawctl"><button class="p1btn" id="p1drawbtn">✏️ ارسم معايا</button>'
@@ -280,7 +280,7 @@
       + '</div><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageSummary() {
-    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png?v=42" alt="حرف الألف">'
+    return '<div class="p1stage"><img class="p1a-sum" src="p1-a-alif.png?v=43" alt="حرف الألف">'
       + '<div class="p1chips"><span class="p1chip">صوته: أَ</span></div>'
       + '<p class="p1hklab">حركاته</p>'
       + '<div class="p1hks"><div class="p1hkp f"><img src="p1-hk2-fatha.png?v=42" alt="أَ"></div>'
