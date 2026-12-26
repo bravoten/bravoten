@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '4';
+  var VER = '5';
 
   var SND = {
     cover: 'p1h-s00.mp3', letter: 'p1h-s01.mp3', name: 'p1h-s02.mp3',
@@ -71,7 +71,7 @@
 
   /* ---------- CSS ---------- */
   var CSS = [
-    "@font-face{font-family:'BTNaskh';src:url('Amiri-Bold-ar.woff2') format('woff2');font-weight:400;font-display:swap}",
+    "@font-face{font-family:'BTNaskh';src:url('noto-naskh-bold.woff2') format('woff2');font-weight:400;font-display:swap}",
     "@font-face{font-family:'BTAmiri';src:url('amiri-bold.woff2') format('woff2');font-weight:700;font-display:swap}",
     '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif}',
     '.p1wrap{max-width:760px;margin:0 auto}',
@@ -173,7 +173,7 @@
     '.p1card-chant .p1chant{gap:14px;padding:6px 2px}',
     '.p1card-chant .p1cline{font-size:clamp(17px,5.2vw,26px);line-height:2.1;margin:0;letter-spacing:0}',
     '.p1card-vowels,.p1card:has(.p1vowels){min-height:auto;padding-top:10px;padding-bottom:10px}',
-    '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
+    '.p1line{display:none;font-family:\'BTNaskh\',\'BTAmiri\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
     '.p1storyimg{width:100%;max-width:520px;max-height:min(30vh,270px);height:auto;object-fit:contain;border-radius:0;display:block;margin:0 auto}',
     '.p1q{font-weight:900;font-size:1.15rem;color:#14324a;margin:10px 0 0}',
@@ -209,7 +209,7 @@
     '.p1card-story .p1storyimg{max-height:min(26vh,225px)}',
     '.p1card-story .p1opt{font-size:.98rem;padding:10px}',
     '.p1card-story .p1q{font-size:1.05rem;margin-top:12px}',
-    '@font-face{font-family:BTNaskh;src:url("Amiri-Bold-ar.woff2") format("woff2");font-weight:400;font-display:swap}',
+    '@font-face{font-family:BTNaskh;src:url("noto-naskh-bold.woff2") format("woff2");font-weight:400;font-display:swap}',
     '.p1vcard b,.p1wcard b,.p1line,.p1form,.p1ex b,.p1chip,.p1big,.p1cline,.p1bigletter{font-weight:400}',
     '.p1fishgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:300px;margin:8px auto 0}',
     '@media(min-width:640px){.p1fishgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px}}',
