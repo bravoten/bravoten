@@ -159,7 +159,8 @@ body.bookmode .card{overflow:visible}
 <script src="p1j-ui.js?v=2"></script>
 <script src="p1d-ui.js?v=2"></script>
 <script src="p1kh-ui.js?v=6"></script>
-<script src="p1t-ui.js?v=1"></script>
+<script src="p1t-ui.js?v=2"></script>
+<script src="p1s-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1312,6 +1313,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       { q: 'في القصة: التمساح طلب إيه؟', o: ['التَّاج', 'التُّوت', 'الْمَاء'], a: 'التَّاج' }
     ]
   });
+  p1u1.push({
+    t: 'حرف السين',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ٥٣–٥٦ من ملف الكتاب',
+    goal: 'أتعرف شكل حرف السين وحركاته، وأسمع كلمات فيها سين، وأقرأ قصة سارة والرسومات.',
+    steps: [
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف السين', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'لعبة الدواير', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
+    ],
+    q: [
+      { q: 'اسم حرف السين إيه؟', o: ['سِين', 'شِين', 'صَاد'], a: 'سِين' },
+      { q: 'صوت حرف السين إيه؟', o: ['سْ', 'شْ', 'صْ'], a: 'سْ' },
+      { q: 'فين حرف السين في كلمة «سَمَكَة»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف السين في كلمة «كُرْسِي»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'فين حرف السين في كلمة «رَأْس»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+      { q: 'أنهي كلمة فيها حرف السين؟', o: ['سُلَحْفَاة', 'قَمَر', 'بَاب'], a: 'سُلَحْفَاة' },
+      { q: 'أنهي كلمة مفيهاش حرف السين؟', o: ['أُخْتِي', 'لِسَان', 'جَلَسَ'], a: 'أُخْتِي' },
+      { q: 'كلمة «سُلَحْفَاة» الحركة على السين إيه؟', o: ['الضمة (سُ)', 'الفتحة (سَ)', 'الكسرة (سِ)'], a: 'الضمة (سُ)' },
+      { q: 'النشيد بيقول: «سِينْ ...» إيه؟', o: ['سَمَكَةٌ', 'سُلَحْفَاةٌ', 'سِتَارَةٌ'], a: 'سَمَكَةٌ' },
+      { q: 'في الحكاية: سارة رسمت إيه الأول؟', o: ['بُسْتَان', 'سَمَكَة', 'سُلَحْفَاة'], a: 'بُسْتَان' }
+    ]
+  });
   BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
@@ -1465,6 +1496,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (_lt.indexOf('الدال') >= 0 && window.BT_P1D) return window.BT_P1D;
     if (_lt.indexOf('الخاء') >= 0 && window.BT_P1KH) return window.BT_P1KH;
     if (_lt.indexOf('التاء') >= 0 && window.BT_P1T) return window.BT_P1T;
+    if (_lt.indexOf('السين') >= 0 && window.BT_P1S) return window.BT_P1S;
     return (window.BT_P1B && _lt.indexOf('الباء') >= 0) ? window.BT_P1B : window.BT_P1;
   }
 
@@ -1498,6 +1530,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1D && BT_P1D.stop) BT_P1D.stop();
     if (window.BT_P1KH && BT_P1KH.stop) BT_P1KH.stop();
     if (window.BT_P1T && BT_P1T.stop) BT_P1T.stop();
+    if (window.BT_P1S && BT_P1S.stop) BT_P1S.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
