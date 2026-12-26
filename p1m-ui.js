@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '5';
+  var VER = '6';
 
   var SND = {
     cover: 'p1m-s00.mp3', letter: 'p1m-s01.mp3', name: 'p1m-s02.mp3',
@@ -278,6 +278,8 @@
       + '<div class="p1ex"><img src="' + q('p1m-w-malab.webp') + '" alt="ملعب"><b>مَلْعَب</b><button class="p1snd" data-snd="p1m-n05.mp3">🔊</button></div></div>'
       + '<div class="p1place"><div class="p1phead"><span class="p1form">ـمْـ</span><span>في وسط الكلمة</span></div>'
       + '<div class="p1ex"><img src="' + q('p1m-w-shams.webp') + '" alt="شمس"><b>شَمْس</b><button class="p1snd" data-snd="p1m-n01.mp3">🔊</button></div></div>'
+      + '<div class="p1place"><div class="p1phead"><span class="p1form">ـم</span><span>في آخر الكلمة</span></div>'
+      + '<div class="p1ex"><img src="' + q('p1m-w-omm.webp') + '" alt="أم"><b>أُمّ</b><button class="p1snd" data-snd="p1m-n04.mp3">🔊</button></div></div>'
       + '</div>'
       + '<button class="p1btn light" id="p1psay" style="margin-top:12px">🔊 اسمع الشرح</button></div>';
   }  function stageWords() {
