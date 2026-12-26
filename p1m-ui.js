@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '2';
+  var VER = '3';
 
   var SND = {
     cover: 'p1m-s00.mp3', letter: 'p1m-s01.mp3', name: 'p1m-s02.mp3',
@@ -37,8 +37,8 @@
 
   /* النشيد من صفحة ٢٣ — توقيت السطرين داخل ملف الصوت */
   var CHANT = [
-    ['مِيمٌ مَوْزَةٌ ..<br>مَا أَحْلَاهَا', 0.50],
-    ['قَبْلَ الْأَكْلِ ..<br>قَشِّرْنَاهَا', 4.40]
+    ['مِيمٌ مَوْزَةٌ .. مَا أَحْلَاهَا', 0.50],
+    ['قَبْلَ الْأَكْلِ .. قَشِّرْنَاهَا', 4.40]
   ];
 
   var AR = '٠١٢٣٤٥٦٧٨٩';
@@ -161,6 +161,8 @@
     '.p1cline{display:block;width:100%;margin:0;text-align:center;font-family:\'BTNaskh\',serif;font-size:clamp(34px,16vw,62px);line-height:1.45;color:#0d2b36;opacity:.4;transition:opacity .25s}',
     '.p1cline.on{opacity:1}',
     '.p1card-chant,.p1card:has(.p1chant){min-height:auto;background:#eaf6fa;border-color:#eaf6fa;padding:10px 10px;gap:6px}',
+    '.p1card-chant .p1chant{gap:14px;padding:6px 2px}',
+    '.p1card-chant .p1cline{font-size:clamp(17px,5.2vw,26px);line-height:2.1;margin:0;letter-spacing:0}',
     '.p1card-vowels,.p1card:has(.p1vowels){min-height:auto;padding-top:10px;padding-bottom:10px}',
     '.p1line{display:none;font-family:\'BTAmiri\',\'BTNaskh\',serif;font-size:clamp(34px,10vw,56px);font-weight:700;color:#8a94a6;transition:.2s;line-height:2.05;padding:4px 0}',
     '.p1line.on{display:block;color:#14324a}',
@@ -276,8 +278,6 @@
       + '<div class="p1ex"><img src="' + q('p1m-w-malab.webp') + '" alt="ملعب"><b>مَلْعَب</b><button class="p1snd" data-snd="p1m-n05.mp3">🔊</button></div></div>'
       + '<div class="p1place"><div class="p1phead"><span class="p1form">ـمْـ</span><span>في وسط الكلمة</span></div>'
       + '<div class="p1ex"><img src="' + q('p1m-w-shams.webp') + '" alt="شمس"><b>شَمْس</b><button class="p1snd" data-snd="p1m-n01.mp3">🔊</button></div></div>'
-      + '<div class="p1place"><div class="p1phead"><span class="p1form">ـم</span><span>في آخر الكلمة</span></div>'
-      + '<div class="p1ex"><img src="' + q('p1m-w-omm.webp') + '" alt="أم"><b>أُمّ</b><button class="p1snd" data-snd="p1m-n04.mp3">🔊</button></div></div>'
       + '</div>'
       + '<button class="p1btn light" id="p1psay" style="margin-top:12px">🔊 اسمع الشرح</button></div>';
   }  function stageWords() {
