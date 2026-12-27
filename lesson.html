@@ -162,6 +162,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1t-ui.js?v=2"></script>
 <script src="p1s-ui.js?v=2"></script>
 <script src="p1sh-ui.js?v=3"></script>
+<script src="p1w-ui.js?v=3"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1374,6 +1375,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       { q: 'في الحكاية: شَهْد ركبت إيه؟', o: ['الْمَرْكَب الشِّرَاعِي', 'الْقِطَار', 'الدَّرَّاجَة'], a: 'الْمَرْكَب الشِّرَاعِي' }
     ]
   });
+  p1u1.push({
+    t: 'حرف الواو',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ٩٧–١٠٠',
+    goal: 'أتعرف شكل حرف الواو وحركاته، وأسمع كلمات فيها واو، وأقرأ قصة ولاء والحوض.',
+    steps: [
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف الواو', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'لعبة الدواير', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
+    ],
+    q: [
+      { q: 'اسم حرف الواو إيه؟', o: ['وَاو', 'رَاء', 'زَاي'], a: 'وَاو' },
+      { q: 'صوت حرف الواو إيه؟', o: ['وْ', 'رْ', 'زْ'], a: 'وْ' },
+      { q: 'فين حرف الواو في كلمة «وَرْد»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف الواو في كلمة «حَوْض»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'فين حرف الواو في كلمة «دَلْو»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+      { q: 'أنهي كلمة فيها حرف الواو؟', o: ['وِسَادَة', 'شَمْس', 'قَمَر'], a: 'وِسَادَة' },
+      { q: 'أنهي كلمة مفيهاش حرف الواو؟', o: ['وَلَد', 'شَمْس', 'حَوْض'], a: 'شَمْس' },
+      { q: 'كلمة «وُرُود» الحركة على الواو إيه؟', o: ['الضمة (وُ)', 'الفتحة (وَ)', 'الكسرة (وِ)'], a: 'الضمة (وُ)' },
+      { q: 'النشيد بيقول: «وَاوٌ ...» إيه؟', o: ['وَرْدَةٌ', 'نَجْمٌ', 'بَحْرٌ'], a: 'وَرْدَةٌ' },
+      { q: 'في الحكاية: وَلَاء غسلت إيه؟', o: ['وَجْهَهَا وَأَسْنَانَهَا', 'إِيدِيهَا وَرِجْلِيهَا', 'شَعْرَهَا'], a: 'وَجْهَهَا وَأَسْنَانَهَا' }
+    ]
+  });
   BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
@@ -1529,6 +1560,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (_lt.indexOf('التاء') >= 0 && window.BT_P1T) return window.BT_P1T;
     if (_lt.indexOf('السين') >= 0 && window.BT_P1S) return window.BT_P1S;
     if (_lt.indexOf('الشين') >= 0 && window.BT_P1SH) return window.BT_P1SH;
+    if (_lt.indexOf('الواو') >= 0 && window.BT_P1W) return window.BT_P1W;
     return (window.BT_P1B && _lt.indexOf('الباء') >= 0) ? window.BT_P1B : window.BT_P1;
   }
 
@@ -1564,6 +1596,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1T && BT_P1T.stop) BT_P1T.stop();
     if (window.BT_P1S && BT_P1S.stop) BT_P1S.stop();
     if (window.BT_P1SH && BT_P1SH.stop) BT_P1SH.stop();
+    if (window.BT_P1W && BT_P1W.stop) BT_P1W.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
