@@ -163,6 +163,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1s-ui.js?v=2"></script>
 <script src="p1sh-ui.js?v=3"></script>
 <script src="p1w-ui.js?v=3"></script>
+<script src="p1r-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1405,6 +1406,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       { q: 'في الحكاية: وَلَاء غسلت إيه؟', o: ['وَجْهَهَا وَأَسْنَانَهَا', 'إِيدِيهَا وَرِجْلِيهَا', 'شَعْرَهَا'], a: 'وَجْهَهَا وَأَسْنَانَهَا' }
     ]
   });
+  p1u1.push({
+    t: 'حرف الراء',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ٦٠–٦٣',
+    goal: 'أتعرف شكل حرف الراء وحركاته، وأسمع كلمات فيها راء، وأقرأ قصة طارق والرمان.',
+    steps: [
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف الراء', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'لعبة الدواير', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
+    ],
+    q: [
+      { q: 'اسم حرف الراء إيه؟', o: ['رَاء', 'وَاو', 'زَاي'], a: 'رَاء' },
+      { q: 'صوت حرف الراء إيه؟', o: ['رْ', 'وْ', 'زْ'], a: 'رْ' },
+      { q: 'فين حرف الراء في كلمة «رُمَّان»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف الراء في كلمة «كُرْسِيّ»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'فين حرف الراء في كلمة «بَدْر»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+      { q: 'أنهي كلمة فيها حرف الراء؟', o: ['أَرْنَب', 'أُمّ', 'ثُعْبَان'], a: 'أَرْنَب' },
+      { q: 'أنهي كلمة مفيهاش حرف الراء؟', o: ['أُمّ', 'رُمَّان', 'شَجَرَة'], a: 'أُمّ' },
+      { q: 'كلمة «كُرْسِيّ» الحركة على الراء إيه؟', o: ['السكون (رْ)', 'الفتحة (رَ)', 'الكسرة (رِ)'], a: 'السكون (رْ)' },
+      { q: 'النشيد بيقول: «رَأَوْا ...» إيه؟', o: ['رُمَّانٌ', 'نَجْمٌ', 'بَحْرٌ'], a: 'رُمَّانٌ' },
+      { q: 'في الحكاية: طارق رأى إيه في الحديقة؟', o: ['ثِمَارَ الرُّمَّانِ', 'أَرْنَبًا', 'حَجَرًا'], a: 'ثِمَارَ الرُّمَّانِ' }
+    ]
+  });
   BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
@@ -1561,6 +1592,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (_lt.indexOf('السين') >= 0 && window.BT_P1S) return window.BT_P1S;
     if (_lt.indexOf('الشين') >= 0 && window.BT_P1SH) return window.BT_P1SH;
     if (_lt.indexOf('الواو') >= 0 && window.BT_P1W) return window.BT_P1W;
+    if (_lt.indexOf('الراء') >= 0 && window.BT_P1R) return window.BT_P1R;
     return (window.BT_P1B && _lt.indexOf('الباء') >= 0) ? window.BT_P1B : window.BT_P1;
   }
 
@@ -1597,6 +1629,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1S && BT_P1S.stop) BT_P1S.stop();
     if (window.BT_P1SH && BT_P1SH.stop) BT_P1SH.stop();
     if (window.BT_P1W && BT_P1W.stop) BT_P1W.stop();
+    if (window.BT_P1R && BT_P1R.stop) BT_P1R.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
