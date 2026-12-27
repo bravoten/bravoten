@@ -150,6 +150,18 @@ body.bookmode .card{overflow:visible}
 .narrline{text-align:center;font-weight:800;font-size:.97rem;line-height:1.75;color:var(--ink);min-height:1.75em;margin-top:8px;padding:0 10px}
 .p1pages{text-align:center;color:var(--muted);font-size:.85rem;font-weight:800;margin-top:2px}
 .p1wstrip{display:block;width:100%;max-width:100%;height:auto;margin:0 auto 12px;border-radius:12px}
+@media (max-height:900px){
+  .track{height:46px;margin:0 6px 8px}
+  .track .rail{inset:21px 26px auto 26px}
+  .track .rocket{font-size:1.7rem;top:3px}
+  .track .flag{font-size:1.55rem;top:6px}
+  .qno{margin:0 4px 3px}
+  .qtext{line-height:1.42}
+  .card{padding:14px}
+  .bubble{padding:10px 12px}
+  .opts{gap:8px;margin-top:9px}
+  .opt{min-height:52px;padding:8px 12px;font-size:clamp(1.1rem,4.6vw,1.4rem)}
+}
 </style>
 <script src="letters-ar.js"></script>
 <script src="p1-ui.js?v=43"></script>
@@ -164,6 +176,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1sh-ui.js?v=3"></script>
 <script src="p1w-ui.js?v=3"></script>
 <script src="p1r-ui.js?v=2"></script>
+<script src="kg1a-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -498,7 +511,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'أيّ شيء يمكن أن أحبه؟', o: ['⚽ الكرة', '🧱 المكعبات', 'كلاهما'], a: 'كلاهما' },
       ],
     },
-    L('الألف'),
+    {
+      t: 'حرف الألف',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٣٣–٣٥',
+      goal: 'أتعرف شكل حرف الألف وصوته، وألاقي الكلمات اللي فيها ألف، وأرسمه.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'حرف الألف', p1: 'letter' },
+        { h: 'اسم الحرف وصوته', p1: 'name' },
+        { h: 'نرسم الحرف', p1: 'draw' },
+        { h: 'أشكال الحرف في الكلمات', p1: 'shapes' },
+        { h: 'نلوّن', p1: 'colour' },
+        { h: 'كلمات الدرس', p1: 'words' },
+        { h: 'لعبة المتاهة', p1: 'maze' },
+        { h: 'لعبة الظلال', p1: 'shadows' },
+        { h: 'شهادة الأنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'اسم حرف الأَلِف إيه؟', o: ['أَلِف', 'بَاء', 'مِيم'], a: 'أَلِف' },
+        { q: 'صوت حرف الأَلِف إيه؟', o: ['أَ', 'بْ', 'مْ'], a: 'أَ' },
+        { q: 'أنهي صورة مش بتبدأ بحَرْف الأَلِف؟', o: ['سَمَكَة', 'أَسَد', 'أَنَانَاس'], a: 'سَمَكَة' },
+        { q: 'فين الأَلِف في كلمة «فَأْس»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+        { q: 'فين الأَلِف في كلمة «أُذُن»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+        { q: 'كام صورة في المتاهة فيها حَرْف الأَلِف؟', o: ['٣', '٢', '١'], a: '٣' },
+        { q: 'لعبة الظلال كانت عن أنهي حيوانين؟', o: ['أَرْنَب وأَسَد', 'سَمَكَة وإِشَارَة مُرُور', 'فَأْس وأُذُن'], a: 'أَرْنَب وأَسَد' },
+        { q: 'الأَلِف بيتكتب إزاي؟', o: ['خط طويل من فوق لتحت', 'دايرة', 'قوس']  , a: 'خط طويل من فوق لتحت' },
+        { q: 'في النشاط المنزلي: أنهي حاجة في الوش بتبدأ بحَرْف الأَلِف؟', o: ['أَنْف', 'عَيْن', 'فَم'], a: 'أَنْف' },
+        { q: 'كام شكل للأَلِف في نشاط ٦؟', o: ['تلاتة', 'واحد', 'خمسة'], a: 'تلاتة' }
+      ]
+    },
     {
       t: 'أمي وأبي',
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 36 من ملف الكتاب',
@@ -1583,6 +1625,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
 
   function p1UI() {
     const _lt = lesson ? String(lesson.t || '') : '';
+    if (cid === 'kg1-ar' && window.BT_KG1A && _lt.indexOf('الألف') >= 0) return window.BT_KG1A;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -1630,6 +1673,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1SH && BT_P1SH.stop) BT_P1SH.stop();
     if (window.BT_P1W && BT_P1W.stop) BT_P1W.stop();
     if (window.BT_P1R && BT_P1R.stop) BT_P1R.stop();
+    if (window.BT_KG1A && BT_KG1A.stop) BT_KG1A.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
@@ -1937,12 +1981,12 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     let h = '<article class="card reward enter"><div class="trophy" aria-hidden="true">🏆</div><h2 style="margin:4px 0">' + esc(pick(T.win)) + '</h2>';
     h += '<div class="stars" id="rs" aria-label="' + stars + ' ' + T.stars + '"><span>⭐</span><span>⭐</span><span>⭐</span></div>';
     h += '<div class="sticker" aria-live="polite"><span class="em">' + esc(st[0]) + '</span><div><small>' + (isNew ? T.got : T.sticker) + '</small><b style="font-size:1.2rem">' + esc(st[1]) + '</b></div></div>';
-    if (cid === 'p1-ar' && window.BT_P1 && BT_P1.home) h += p1UI().home();
+    if (cid === 'p1-ar' && window.BT_P1 && BT_P1.home && p1UI() && typeof p1UI().home === 'function') h += p1UI().home();
     h += '<div class="actions"><button class="btn go" id="again">' + T.replay + '</button>' + (nu ? '<a class="btn" href="' + nu + '">' + T.nextLesson + '</a>' : '<div class="chip">' + T.allDone + '</div>') + '<a class="btn light" href="' + esc($('backLink').href) + '">' + T.toList + '</a></div></article>';
     app.innerHTML = frame(h);
     document.querySelectorAll('#rs span').forEach((s, i) => { if (i < stars) setTimeout(() => { s.classList.add('on'); sOk(); }, 500 + i * 450); });
     setTimeout(() => { sWin(); confetti(46); }, 300);
-    if (cid === 'p1-ar' && window.BT_P1 && BT_P1.bindHome) p1UI().bindHome();
+    if (cid === 'p1-ar' && window.BT_P1 && BT_P1.bindHome && p1UI() && typeof p1UI().bindHome === 'function') p1UI().bindHome();
     $('again').addEventListener('click', () => { step = 0; renderStep(); window.scrollTo({ top: 0 }); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
