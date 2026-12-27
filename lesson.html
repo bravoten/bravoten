@@ -560,6 +560,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     },
     {
       t: 'حرف الباء',
+      crumb: 'KG1 · الوحدة الثانية: أنا وأسرتي · حرف الباء',
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٣٨–٤٠',
       goal: 'أتعرف شكل حرف الباء وصوته، وألاقي الكلمات اللي فيها باء، وأرسمه.',
       steps: [
@@ -1558,7 +1559,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         hello: 'Let’s learn!', stars: 'stars', sticker: 'sticker', allDone: 'You finished every lesson! 🏆',
       };
   $('backLink').textContent = T.back;
-  const crumbText = letter ? ('حروف العربية · حرف ' + letter.name) : (cid === 'p1-ar' ? 'الصف الأول الابتدائي · درس ' + (li + 1) : T.crumb(ui, li));
+  const crumbText = lesson.crumb ? lesson.crumb : (letter ? ('حروف العربية · حرف ' + letter.name) : (cid === 'p1-ar' ? 'الصف الأول الابتدائي · درس ' + (li + 1) : T.crumb(ui, li)));
 
   /* ---------- storage ---------- */
   const store = {
