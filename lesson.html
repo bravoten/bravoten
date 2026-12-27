@@ -161,6 +161,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1kh-ui.js?v=6"></script>
 <script src="p1t-ui.js?v=2"></script>
 <script src="p1s-ui.js?v=2"></script>
+<script src="p1sh-ui.js?v=2"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1343,6 +1344,36 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       { q: 'في الحكاية: سارة رسمت إيه الأول؟', o: ['بُسْتَان', 'سَمَكَة', 'سُلَحْفَاة'], a: 'بُسْتَان' }
     ]
   });
+  p1u1.push({
+    t: 'حرف الشين',
+    src: '📗 من كتاب الوزارة — اللغة العربية · الصف الأول الابتدائي · الترم الأول · صفحة ٩٣–٩٦',
+    goal: 'أتعرف شكل حرف الشين وحركاته، وأسمع كلمات فيها شين، وأقرأ قصة شهد والمركب الشراعي.',
+    steps: [
+      { h: 'يلا نبدأ', p1: 'cover' },
+      { h: 'حرف الشين', p1: 'letter' },
+      { h: 'اسم الحرف وصوته', p1: 'name' },
+      { h: 'نرسم الحرف', p1: 'draw' },
+      { h: 'الحركات', p1: 'vowels' },
+      { h: 'مواضع الحرف', p1: 'places' },
+      { h: 'كلمات الدرس', p1: 'words' },
+      { h: 'لعبة الدواير', p1: 'fish' },
+      { h: 'النشيد', p1: 'chant' },
+      { h: 'القصة', p1: 'story' },
+      { h: 'الخلاصة', p1: 'summary' }
+    ],
+    q: [
+      { q: 'اسم حرف الشين إيه؟', o: ['شِين', 'سِين', 'صَاد'], a: 'شِين' },
+      { q: 'صوت حرف الشين إيه؟', o: ['شْ', 'سْ', 'صْ'], a: 'شْ' },
+      { q: 'فين حرف الشين في كلمة «شَمْس»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+      { q: 'فين حرف الشين في كلمة «مُشْط»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+      { q: 'فين حرف الشين في كلمة «دِشْ»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+      { q: 'أنهي كلمة فيها حرف الشين؟', o: ['شَمْع', 'مَوْز', 'بَاب'], a: 'شَمْع' },
+      { q: 'أنهي كلمة مفيهاش حرف الشين؟', o: ['مَوْز', 'عُشْب', 'شِرَاع'], a: 'مَوْز' },
+      { q: 'كلمة «شَمْع» الحركة على الشين إيه؟', o: ['الفتحة (شَ)', 'الكسرة (شِ)', 'الضمة (شُ)'], a: 'الفتحة (شَ)' },
+      { q: 'النشيد بيقول: «شِينْ ...» إيه؟', o: ['شَمْسٌ', 'بَحْرٌ', 'نَجْمٌ'], a: 'شَمْسٌ' },
+      { q: 'في الحكاية: شَهْد ركبت إيه؟', o: ['الْمَرْكَب الشِّرَاعِي', 'الْقِطَار', 'الدَّرَّاجَة'], a: 'الْمَرْكَب الشِّرَاعِي' }
+    ]
+  });
   BT.courses['p1-ar'] = { lang: 'ar', title: 'اللغة العربية — الصف الأول الابتدائي', units: [p1u1] };
 })();
 
@@ -1497,6 +1528,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (_lt.indexOf('الخاء') >= 0 && window.BT_P1KH) return window.BT_P1KH;
     if (_lt.indexOf('التاء') >= 0 && window.BT_P1T) return window.BT_P1T;
     if (_lt.indexOf('السين') >= 0 && window.BT_P1S) return window.BT_P1S;
+    if (_lt.indexOf('الشين') >= 0 && window.BT_P1SH) return window.BT_P1SH;
     return (window.BT_P1B && _lt.indexOf('الباء') >= 0) ? window.BT_P1B : window.BT_P1;
   }
 
@@ -1531,6 +1563,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1KH && BT_P1KH.stop) BT_P1KH.stop();
     if (window.BT_P1T && BT_P1T.stop) BT_P1T.stop();
     if (window.BT_P1S && BT_P1S.stop) BT_P1S.stop();
+    if (window.BT_P1SH && BT_P1SH.stop) BT_P1SH.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
