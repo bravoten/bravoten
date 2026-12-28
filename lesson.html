@@ -184,6 +184,7 @@ body.bookmode .card{overflow:visible}
 <script src="kg1d-ui.js?v=2"></script>
 <script src="kg1k-ui.js?v=3"></script>
 <script src="kg1t-ui.js?v=1"></script>
+<script src="lam-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -780,6 +781,37 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'كام شكل لحَرْف التَّاء في نشاط ٤؟', o: ['أربعة', 'شكلين', 'واحد'], a: 'أربعة' },
         { q: 'أنهي كلمة فيها حَرْف التَّاء؟', o: ['بَاب', 'قَلَم', 'تُوت'], a: 'تُوت' },
         { q: 'في النشاط المنزلي: بنصنع شجرة إيه؟', o: ['التُّفَّاح', 'الزُّهور', 'النَّخْل'], a: 'التُّفَّاح' }
+      ]
+    },
+    {
+      t: 'حرف اللَّام',
+      crumb: 'KG1 · الوحدة الثالثة: الطبيعة من حولي · حرف اللَّام',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٧٦–٧٨',
+      goal: 'أتعرف شكل حرف اللَّام وصوته، وألاقي الكلمات اللي فيها لام، وأرسمه.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'حرف اللَّام', p1: 'letter' },
+        { h: 'اسم الحرف وصوته', p1: 'name' },
+        { h: 'نرسم الحرف', p1: 'draw' },
+        { h: 'أشكال الحرف في الكلمات', p1: 'shapes' },
+        { h: 'نلوّن', p1: 'colour' },
+        { h: 'كلمات الدرس', p1: 'words' },
+        { h: 'لعبة الوصل', p1: 'maze' },
+        { h: 'لعبة من أنا؟', p1: 'hunt' },
+        { h: 'شهادة الإنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'اسم حَرْف اللَّام إيه؟', o: ['لَام', 'مِيم', 'نُون'], a: 'لَام' },
+        { q: 'صوت حَرْف اللَّام إيه؟', o: ['مْ', 'لْ', 'نْ'], a: 'لْ' },
+        { q: 'فين اللَّام في كلمة «جَبَل»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+        { q: 'فين اللَّام في كلمة «بُرْتُقَال»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+        { q: 'فين اللَّام في كلمة «لَوْز»؟', o: ['وسط الكلمة', 'آخر الكلمة', 'أول الكلمة'], a: 'أول الكلمة' },
+        { q: 'كام صورة في نشاط ١ فيها حَرْف اللَّام؟', o: ['٣', '٢', '٤'], a: '٣' },
+        { q: 'كام شكل لحَرْف اللَّام في نشاط ٢؟', o: ['أربعة', 'شكلين', 'واحد'], a: 'أربعة' },
+        { q: 'في لعبة «مَنْ أَنَا؟»: الأكل اللي بيبدأ بحَرْف اللَّام هو…', o: ['تُفَّاح', 'لَيْمُون', 'ثَلْج'], a: 'لَيْمُون' },
+        { q: 'النشاط المنزلي: بنزيّن اللوحة بإيه؟', o: ['الزُّهور', 'الأَقْلام', 'النُّجُوم والسُّحُب'], a: 'النُّجُوم والسُّحُب' },
+        { q: 'في النشاط المنزلي: بنرسم إيه في المكان الصح من اللوحة؟', o: ['الشَّمْس والقَمَر', 'النَّخْل', 'السَّيَّارة'], a: 'الشَّمْس والقَمَر' }
       ]
     },
     {
@@ -1857,6 +1889,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1D && _lt.indexOf('الدَّال') >= 0) return window.BT_KG1D;
     if (cid === 'kg1-ar' && window.BT_KG1K && _lt.indexOf('الخَاء') >= 0) return window.BT_KG1K;
     if (cid === 'kg1-ar' && window.BT_KG1T && _lt.indexOf('التَّاء') >= 0) return window.BT_KG1T;
+    if (cid === 'kg1-ar' && window.BT_KG1L && _lt.indexOf('اللَّام') >= 0) return window.BT_KG1L;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -1912,6 +1945,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_KG1D && BT_KG1D.stop) BT_KG1D.stop();
     if (window.BT_KG1K && BT_KG1K.stop) BT_KG1K.stop();
     if (window.BT_KG1T && BT_KG1T.stop) BT_KG1T.stop();
+    if (window.BT_KG1L && BT_KG1L.stop) BT_KG1L.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
