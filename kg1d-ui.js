@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'kg1d-s00.mp3', letter: 'kg1d-s01.mp3', name: 'kg1d-s02.mp3',
