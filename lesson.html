@@ -186,6 +186,7 @@ body.bookmode .card{overflow:visible}
 <script src="kg1t-ui.js?v=1"></script>
 <script src="lam-ui.js?v=2"></script>
 <script src="seen-ui.js?v=1"></script>
+<script src="noon-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -844,6 +845,37 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'في لعبة «مَنْ أَنَا؟»: الصورة اللي فيها حَرْف السِّين هي…', o: ['أَرْنَب', 'سَيَّارَة', 'تُفَّاح'], a: 'سَيَّارَة' },
         { q: 'في نشاط ٣: أنهي صورة مفيهاش حَرْف السِّين؟', o: ['أَرْنَب', 'سَاعَة', 'سَمَكَة'], a: 'أَرْنَب' },
         { q: 'النشاط المنزلي: بنعمل بطاقة إيه؟', o: ['حَرْف اللَّام', 'حَرْف السِّين', 'حَرْف المِيم'], a: 'حَرْف السِّين' }
+      ]
+    },
+    {
+      t: 'حرف النُّون',
+      crumb: 'KG1 · الوحدة الثالثة: الطبيعة من حولي · حرف النُّون',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٨٦–٨٨',
+      goal: 'أتعرف شكل حرف النُّون وصوته، وألاقي الكلمات اللي فيها نون، وأرسمه.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'حرف النُّون', p1: 'letter' },
+        { h: 'اسم الحرف وصوته', p1: 'name' },
+        { h: 'نرسم الحرف', p1: 'draw' },
+        { h: 'أشكال الحرف في الكلمات', p1: 'shapes' },
+        { h: 'نلوّن', p1: 'colour' },
+        { h: 'كلمات الدرس', p1: 'words' },
+        { h: 'لعبة الوصل', p1: 'maze' },
+        { h: 'لعبة البحث في الغابة', p1: 'hunt' },
+        { h: 'شهادة الإنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'اسم حَرْف النُّون إيه؟', o: ['لَام', 'نُون', 'سِين'], a: 'نُون' },
+        { q: 'صوت حَرْف النُّون إيه؟', o: ['نْ', 'مْ', 'بْ'], a: 'نْ' },
+        { q: 'فين النُّون في كلمة «عِنَب»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+        { q: 'فين النُّون في كلمة «نَجْمَة»؟', o: ['آخر الكلمة', 'وسط الكلمة', 'أول الكلمة'], a: 'أول الكلمة' },
+        { q: 'فين النُّون في كلمة «تِين»؟', o: ['وسط الكلمة', 'آخر الكلمة', 'أول الكلمة'], a: 'آخر الكلمة' },
+        { q: 'كام صورة في نشاط ٢ ص٨٧ فيها حَرْف النُّون؟', o: ['٢', '٣', '٤'], a: '٣' },
+        { q: 'كام شكل لحَرْف النُّون في نشاط ٣؟', o: ['أربعة', 'شكلين', 'واحد'], a: 'أربعة' },
+        { q: 'أنهي صورة مفيهاش حَرْف النُّون؟', o: ['نَعَامَة', 'جَمَل', 'نَسْر'], a: 'جَمَل' },
+        { q: 'النشاط المنزلي: بنعمل إيه؟', o: ['سَفِينَة', 'بَيْت', 'نَخْلَة'], a: 'نَخْلَة' },
+        { q: 'الحرف النُّون فيه كام نقطة؟', o: ['نقطة واحدة', 'نقطتين', 'ولا نقطة'], a: 'نقطة واحدة' }
       ]
     },
     {
@@ -1923,6 +1955,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1T && _lt.indexOf('التَّاء') >= 0) return window.BT_KG1T;
     if (cid === 'kg1-ar' && window.BT_KG1L && _lt.indexOf('اللَّام') >= 0) return window.BT_KG1L;
     if (cid === 'kg1-ar' && window.BT_KG1S && _lt.indexOf('السِّين') >= 0) return window.BT_KG1S;
+    if (cid === 'kg1-ar' && window.BT_KG1N && _lt.indexOf('النُّون') >= 0) return window.BT_KG1N;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -1980,6 +2013,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_KG1T && BT_KG1T.stop) BT_KG1T.stop();
     if (window.BT_KG1L && BT_KG1L.stop) BT_KG1L.stop();
     if (window.BT_KG1S && BT_KG1S.stop) BT_KG1S.stop();
+    if (window.BT_KG1N && BT_KG1N.stop) BT_KG1N.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
