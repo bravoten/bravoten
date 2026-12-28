@@ -330,6 +330,11 @@
     ".p1colrow5 .p1pick b{font-size:.8rem}",
     ".p1hunt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:330px;margin:2px auto 0}",
     "body.kg1h .p1hunt{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:340px;margin:10px auto 0}",
+    ".p1shapegrid{direction:ltr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:334px;margin:0 auto}",
+    ".p1shapecard{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;background:#fff;border:2px solid #d9e8f0;border-radius:16px;padding:5px 5px 4px}",
+    ".p1shapecard img{width:100%;height:auto;display:block;border-radius:10px;background:#fff}",
+    ".p1shwrow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center}",
+    ".p1shw{border:0;background:#eef7f4;color:#0f7a63;font-family:'BTNaskh',\"Segoe UI\",Tahoma,sans-serif;font-size:1.02rem;line-height:1.15;padding:3px 10px;border-radius:12px;cursor:pointer;white-space:nowrap}",
     "body.kg1h .p1tile img{height:min(30vh,232px);width:100%;object-fit:contain;border-radius:18px}",
     ".p1tile{padding:0;border:0;background:none;cursor:pointer;line-height:0}",
     ".p1tile img{width:100%;height:auto;display:block;border-radius:14px;border:3px solid transparent}",
@@ -376,12 +381,21 @@
       + '<p class="p1fb" id="p1fb"></p></div>';
   }
   function stageShapes() {
-    var h = '<div class="p1stage"><img src="' + q('kg1h-a4.webp') + '" alt="أشكال حرف الحَاء في حبوب ولحم وتفاح ويفتح" style="width:100%;max-height:min(26vh,220px);object-fit:contain;border-radius:12px">'
-      + '<div class="p1chips" style="gap:6px;margin-top:5px">';
-    [['حُبُوب', SND.n05], ['لَحْم', SND.n06], ['تُفَّاح', SND.n07], ['يَفْتَح', SND.n08]].forEach(function (x) {
-      h += '<button class="p1chip p1sndbtn" data-snd="' + x[1] + '">' + x[0] + '</button>';
+    var CARDS = [
+      ['kg1h-sh1.webp', 'الحَرْف لوحده', [['حَرْف الحَاء', SND.name]]],
+      ['kg1h-sh2.webp', 'أول الكلمة', [['حُبُوب', SND.n05]]],
+      ['kg1h-sh3.webp', 'وسط الكلمة', [['لَحْم', SND.n06]]],
+      ['kg1h-sh4.webp', 'آخر الكلمة', [['تُفَّاح', SND.n07], ['يَفْتَح', SND.n08]]]
+    ];
+    var h = '<div class="p1stage p1shapestage"><div class="p1shapegrid">';
+    CARDS.forEach(function (c) {
+      h += '<div class="p1shapecard"><img src="' + q(c[0]) + '" alt="شكل حرف الحَاء ' + c[1] + '"><div class="p1shwrow">';
+      c[2].forEach(function (w) {
+        h += '<button class="p1shw p1sndbtn" data-snd="' + w[1] + '">' + w[0] + '</button>';
+      });
+      h += '</div></div>';
     });
-    h += '</div><button class="p1btn light" id="p1ssay" style="margin-top:6px">🔊 اسمع الشرح</button>'
+    h += '</div><button class="p1btn light" id="p1ssay" style="margin-top:8px">🔊 اسمع الشرح</button>'
       + '<p class="p1fb" id="p1fb"></p></div>';
     return h;
   }
