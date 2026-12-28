@@ -179,6 +179,7 @@ body.bookmode .card{overflow:visible}
 <script src="kg1a-ui.js?v=1"></script>
 <script src="kg1b-ui.js?v=1"></script>
 <script src="kg1m-ui.js?v=1"></script>
+<script src="kg1h-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -620,6 +621,37 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'كام صورة في المتاهة فيها حَرْف المِيم؟', o: ['٢', '٣', '١'], a: '٢' },
         { q: 'كام شكل لحَرْف المِيم في نشاط ٤؟', o: ['تلاتة', 'أربعة', 'واحد'], a: 'أربعة' },
         { q: 'أنهي كلمة فيها حَرْف المِيم؟', o: ['أُمّ', 'بَاب', 'أَرْنَب'], a: 'أُمّ' }
+      ]
+    },
+    {
+      t: 'حرف الحَاء',
+      crumb: 'KG1 · الوحدة الثانية: أنا وأسرتي · حرف الحَاء',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٤٨–٥٠',
+      goal: 'أتعرف شكل حرف الحَاء وصوته، وألاقي الكلمات اللي فيها حاء، وأرسمه.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'حرف الحَاء', p1: 'letter' },
+        { h: 'اسم الحرف وصوته', p1: 'name' },
+        { h: 'نرسم الحرف', p1: 'draw' },
+        { h: 'أشكال الحرف في الكلمات', p1: 'shapes' },
+        { h: 'نلوّن', p1: 'colour' },
+        { h: 'كلمات الدرس', p1: 'words' },
+        { h: 'لعبة المتاهة', p1: 'maze' },
+        { h: 'لعبة التخمين', p1: 'hunt' },
+        { h: 'شهادة الأنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'اسم حَرْف الحَاء إيه؟', o: ['حَاء', 'مِيم', 'بَاء'], a: 'حَاء' },
+        { q: 'صوت حَرْف الحَاء إيه؟', o: ['مْ', 'حْ', 'بْ'], a: 'حْ' },
+        { q: 'فين الحَاء في كلمة «تُفَّاح»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+        { q: 'فين الحَاء في كلمة «لَحْم»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+        { q: 'فين الحَاء في كلمة «حُبُوب»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+        { q: 'أنهي حيوان اسمه يبدأ بحَرْف الحَاء؟', o: ['بَقَرَة', 'حِصان', 'أَرْنَب'], a: 'حِصان' },
+        { q: 'كام صورة في المتاهة فيها حَرْف الحَاء؟', o: ['٣', '٢', '١'], a: '٣' },
+        { q: 'كام شكل لحَرْف الحَاء في نشاط ٤؟', o: ['تلاتة', 'أربعة', 'واحد'], a: 'أربعة' },
+        { q: 'أنهي كلمة فيها حَرْف الحَاء؟', o: ['بَاب', 'قَلَم', 'حِذاء'], a: 'حِذاء' },
+        { q: 'في النشاط المنزلي: أنهي حاجة ترسمها تبدأ بحَرْف الحَاء؟', o: ['تُفَّاحَة', 'بَطَّة', 'حَمَامَة'], a: 'حَمَامَة' }
       ]
     },
     {
@@ -1692,6 +1724,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1A && _lt.indexOf('الألف') >= 0) return window.BT_KG1A;
     if (cid === 'kg1-ar' && window.BT_KG1B && _lt.indexOf('الباء') >= 0) return window.BT_KG1B;
     if (cid === 'kg1-ar' && window.BT_KG1M && _lt.indexOf('المِيم') >= 0) return window.BT_KG1M;
+    if (cid === 'kg1-ar' && window.BT_KG1H && _lt.indexOf('الحَاء') >= 0) return window.BT_KG1H;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -1742,6 +1775,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_KG1A && BT_KG1A.stop) BT_KG1A.stop();
     if (window.BT_KG1B && BT_KG1B.stop) BT_KG1B.stop();
     if (window.BT_KG1M && BT_KG1M.stop) BT_KG1M.stop();
+    if (window.BT_KG1H && BT_KG1H.stop) BT_KG1H.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
