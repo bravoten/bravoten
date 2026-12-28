@@ -330,7 +330,7 @@
     ".p1colrow5 .p1pick b{font-size:.8rem}",
     ".p1hunt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:330px;margin:2px auto 0}",
     "body.kg1h .p1hunt{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:340px;margin:10px auto 0}",
-    ".p1shapegrid{direction:ltr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:334px;margin:0 auto}",
+    ".p1shapegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:334px;margin:0 auto}",
     ".p1shapecard{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;background:#fff;border:2px solid #d9e8f0;border-radius:16px;padding:5px 5px 4px}",
     ".p1shapecard img{width:100%;height:auto;display:block;border-radius:10px;background:#fff}",
     ".p1shwrow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center}",
@@ -382,10 +382,10 @@
   }
   function stageShapes() {
     var CARDS = [
-      ['kg1h-sh1.webp', 'الحَرْف لوحده', [['حَرْف الحَاء', SND.name]]],
-      ['kg1h-sh2.webp', 'أول الكلمة', [['حُبُوب', SND.n05]]],
-      ['kg1h-sh3.webp', 'وسط الكلمة', [['لَحْم', SND.n06]]],
-      ['kg1h-sh4.webp', 'آخر الكلمة', [['تُفَّاح', SND.n07], ['يَفْتَح', SND.n08]]]
+      ['kg1h-sh4.webp', 'الحَرْف لوحده', [['حَرْف الحَاء', SND.name]]],
+      ['kg1h-sh3.webp', 'أول الكلمة', [['حُبُوب', SND.n05]]],
+      ['kg1h-sh1.webp', 'وسط الكلمة', [['لَحْم', SND.n06]]],
+      ['kg1h-sh2.webp', 'آخر الكلمة', [['تُفَّاح', SND.n07], ['يَفْتَح', SND.n08]]]
     ];
     var h = '<div class="p1stage p1shapestage"><div class="p1shapegrid">';
     CARDS.forEach(function (c) {
