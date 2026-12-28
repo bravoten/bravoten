@@ -178,6 +178,7 @@ body.bookmode .card{overflow:visible}
 <script src="p1r-ui.js?v=2"></script>
 <script src="kg1a-ui.js?v=1"></script>
 <script src="kg1b-ui.js?v=1"></script>
+<script src="kg1m-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -588,6 +589,37 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'البَاء بيتكتب إزاي؟', o: ['دايرة مقفولة', 'قوس مفتوح ونقطة تحته', 'خط طويل مستقيم'], a: 'قوس مفتوح ونقطة تحته' },
         { q: 'في النشاط المنزلي: أنهي حاجة في البيت تبدأ بحَرْف البَاء؟', o: ['كُرْسِي', 'سَرِير', 'بَاب'], a: 'بَاب' },
         { q: 'كام شكل لحَرْف البَاء في نشاط ٣؟', o: ['أربعة', 'تلاتة', 'واحد'], a: 'أربعة' }
+      ]
+    },
+    {
+      t: 'حرف المِيم',
+      crumb: 'KG1 · الوحدة الثانية: أنا وأسرتي · حرف المِيم',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٤٣–٤٥',
+      goal: 'أتعرف شكل حرف المِيم وصوته، وألاقي الكلمات اللي فيها ميم، وأرسمه.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'حرف المِيم', p1: 'letter' },
+        { h: 'اسم الحرف وصوته', p1: 'name' },
+        { h: 'نرسم الحرف', p1: 'draw' },
+        { h: 'أشكال الحرف في الكلمات', p1: 'shapes' },
+        { h: 'نلوّن', p1: 'colour' },
+        { h: 'كلمات الدرس', p1: 'words' },
+        { h: 'لعبة المتاهة', p1: 'maze' },
+        { h: 'لعبة التخمين', p1: 'hunt' },
+        { h: 'شهادة الأنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'اسم حَرْف المِيم إيه؟', o: ['مِيم', 'بَاء', 'أَلِف'], a: 'مِيم' },
+        { q: 'صوت حَرْف المِيم إيه؟', o: ['بْ', 'مْ', 'أَ'], a: 'مْ' },
+        { q: 'أداة تَنْقُص بها الوَرَق تبدأ بحَرْف المِيم؟', o: ['قَلَم', 'مِقَصّ', 'كِتَاب'], a: 'مِقَصّ' },
+        { q: 'فين المِيم في كلمة «قَلَم»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+        { q: 'فين المِيم في كلمة «تَمْر»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+        { q: 'فين المِيم في كلمة «مِفْتَاح»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+        { q: 'الفاكهة الصفرا اللي اسمها يبدأ بحَرْف المِيم؟', o: ['تُفَّاحَة', 'فَرَاوِلَة', 'مَوْز'], a: 'مَوْز' },
+        { q: 'كام صورة في المتاهة فيها حَرْف المِيم؟', o: ['٢', '٣', '١'], a: '٢' },
+        { q: 'كام شكل لحَرْف المِيم في نشاط ٤؟', o: ['تلاتة', 'أربعة', 'واحد'], a: 'أربعة' },
+        { q: 'أنهي كلمة فيها حَرْف المِيم؟', o: ['أُمّ', 'بَاب', 'أَرْنَب'], a: 'أُمّ' }
       ]
     },
     {
@@ -1659,6 +1691,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     const _lt = lesson ? String(lesson.t || '') : '';
     if (cid === 'kg1-ar' && window.BT_KG1A && _lt.indexOf('الألف') >= 0) return window.BT_KG1A;
     if (cid === 'kg1-ar' && window.BT_KG1B && _lt.indexOf('الباء') >= 0) return window.BT_KG1B;
+    if (cid === 'kg1-ar' && window.BT_KG1M && _lt.indexOf('المِيم') >= 0) return window.BT_KG1M;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -1708,6 +1741,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_P1R && BT_P1R.stop) BT_P1R.stop();
     if (window.BT_KG1A && BT_KG1A.stop) BT_KG1A.stop();
     if (window.BT_KG1B && BT_KG1B.stop) BT_KG1B.stop();
+    if (window.BT_KG1M && BT_KG1M.stop) BT_KG1M.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
