@@ -369,7 +369,7 @@ var CSS = [
   ]).join('');
   var EXTRA = [
     'body.lam .p1words.p1wrow{grid-template-columns:1fr!important;gap:11px;max-width:330px;margin:0 auto}',
-    'body.lam .p1wrow .p1wcard{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:8px 14px;border-width:2px}',
+    'body.lam .p1wrow .p1wcard{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:9px 16px;border-width:2px}',
     'body.lam .p1wrow .p1wcard img{height:min(12.5vh,100px)!important;width:auto!important;max-width:38%!important;max-height:none!important;object-fit:contain;margin:0;border-radius:10px}',
     'body.lam .p1wrow .p1wcard b{font-size:1.5rem;margin:0;line-height:1.3}',
     'body.lam .p1wrow .p1wcard .p1tick{top:auto;bottom:5px;left:5px;width:24px;height:24px;font-size:.9rem}',
