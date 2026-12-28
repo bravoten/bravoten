@@ -181,6 +181,7 @@ body.bookmode .card{overflow:visible}
 <script src="kg1m-ui.js?v=1"></script>
 <script src="kg1h-ui.js?v=3"></script>
 <script src="kg1g-ui.js?v=1"></script>
+<script src="kg1d-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -684,6 +685,37 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'كام شكل لحَرْف الجِيم في نشاط ٤؟', o: ['تلاتة', 'أربعة', 'واحد'], a: 'أربعة' },
         { q: 'أنهي كلمة فيها حَرْف الجِيم؟', o: ['بَاب', 'قَلَم', 'جَرَس'], a: 'جَرَس' },
         { q: 'في النشاط المنزلي: إيه اللي تعمله وتقدّمه لجَدّك وجَدّتك؟', o: ['مِيدَالْيَة', 'كُورَة', 'حَقِيبَة'], a: 'مِيدَالْيَة' }
+      ]
+    },
+    {
+      t: 'حرف الدَّال',
+      crumb: 'KG1 · الوحدة الثانية: أنا وأسرتي · حرف الدَّال',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٥٧–٥٩',
+      goal: 'أتعرف شكل حرف الدَّال وصوته، وألاقي الكلمات اللي فيها دال، وأرسمه.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'حرف الدَّال', p1: 'letter' },
+        { h: 'اسم الحرف وصوته', p1: 'name' },
+        { h: 'نرسم الحرف', p1: 'draw' },
+        { h: 'أشكال الحرف في الكلمات', p1: 'shapes' },
+        { h: 'نلوّن', p1: 'colour' },
+        { h: 'كلمات الدرس', p1: 'words' },
+        { h: 'لعبة المتاهة', p1: 'maze' },
+        { h: 'لعبة التخمين', p1: 'hunt' },
+        { h: 'شهادة الأنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'اسم حَرْف الدَّال إيه؟', o: ['دَال', 'رَاء', 'ذَال'], a: 'دَال' },
+        { q: 'صوت حَرْف الدَّال إيه؟', o: ['رْ', 'دْ', 'زْ'], a: 'دْ' },
+        { q: 'فين الدَّال في كلمة «وَرْد»؟', o: ['آخر الكلمة', 'أول الكلمة', 'وسط الكلمة'], a: 'آخر الكلمة' },
+        { q: 'فين الدَّال في كلمة «مَدْرَسَة»؟', o: ['وسط الكلمة', 'أول الكلمة', 'آخر الكلمة'], a: 'وسط الكلمة' },
+        { q: 'فين الدَّال في كلمة «دَلْو»؟', o: ['أول الكلمة', 'وسط الكلمة', 'آخر الكلمة'], a: 'أول الكلمة' },
+        { q: 'أنهي حيوان اسمه يبدأ بحَرْف الدَّال؟', o: ['قِطَّة', 'دِيك', 'أَرْنَب'], a: 'دِيك' },
+        { q: 'كام صورة في المتاهة فيها حَرْف الدَّال؟', o: ['٢', '٣', '١'], a: '٣' },
+        { q: 'كام شكل لحَرْف الدَّال في نشاط ٤؟', o: ['شكلين', 'أربعة', 'واحد'], a: 'شكلين' },
+        { q: 'أنهي كلمة فيها حَرْف الدَّال؟', o: ['بَاب', 'قَلَم', 'زُبْد'], a: 'زُبْد' },
+        { q: 'في النشاط المنزلي: بنشكّل حَرْف الدَّال بإيه؟', o: ['العِجين أو الصَّلصال', 'الرَّمْل', 'المَيّه'], a: 'العِجين أو الصَّلصال' }
       ]
     },
     {
@@ -1758,6 +1790,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1M && _lt.indexOf('المِيم') >= 0) return window.BT_KG1M;
     if (cid === 'kg1-ar' && window.BT_KG1H && _lt.indexOf('الحَاء') >= 0) return window.BT_KG1H;
     if (cid === 'kg1-ar' && window.BT_KG1G && _lt.indexOf('الجِيم') >= 0) return window.BT_KG1G;
+    if (cid === 'kg1-ar' && window.BT_KG1D && _lt.indexOf('الدَّال') >= 0) return window.BT_KG1D;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -1810,6 +1843,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_KG1M && BT_KG1M.stop) BT_KG1M.stop();
     if (window.BT_KG1H && BT_KG1H.stop) BT_KG1H.stop();
     if (window.BT_KG1G && BT_KG1G.stop) BT_KG1G.stop();
+    if (window.BT_KG1D && BT_KG1D.stop) BT_KG1D.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
