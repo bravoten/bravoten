@@ -187,6 +187,7 @@ body.bookmode .card{overflow:visible}
 <script src="lam-ui.js?v=2"></script>
 <script src="seen-ui.js?v=1"></script>
 <script src="noon-ui.js?v=1"></script>
+<script src="zhr-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -876,6 +877,37 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'أنهي صورة مفيهاش حَرْف النُّون؟', o: ['نَعَامَة', 'جَمَل', 'نَسْر'], a: 'جَمَل' },
         { q: 'النشاط المنزلي: بنعمل إيه؟', o: ['سَفِينَة', 'بَيْت', 'نَخْلَة'], a: 'نَخْلَة' },
         { q: 'الحرف النُّون فيه كام نقطة؟', o: ['نقطة واحدة', 'نقطتين', 'ولا نقطة'], a: 'نقطة واحدة' }
+      ]
+    },
+    {
+      t: 'الزُّهُور وَالأَلْوَان',
+      crumb: 'KG1 · الوحدة الثالثة: الطبيعة من حولي · الزُّهُور وَالأَلْوَان',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٦٤–٦٥',
+      goal: 'أتعرف الزهور الجميلة وألوانها.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'إيه هنتعلم', p1: 'learn' },
+        { h: 'الزهور', p1: 'flowers' },
+        { h: 'الألوان', p1: 'colours' },
+        { h: 'نلوّن الزهور', p1: 'colourin' },
+        { h: 'لعبة الوصل', p1: 'game' },
+        { h: 'أهمية الزهور', p1: 'importance' },
+        { h: 'أرسم حول الزهرة', p1: 'draw' },
+        { h: 'زهرية من خامات البيئة', p1: 'craft' },
+        { h: 'شهادة الإنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'الدرس اسمه إيه؟', o: ['الزُّهُور وَالأَلْوَان', 'زَهْرِيَّة', 'لَوْن'], a: 'الزُّهُور وَالأَلْوَان' },
+        { q: 'لون الوَرْدَة إيه؟', o: ['أَحْمَر', 'أَصْفَر', 'أَزْرَق'], a: 'أَحْمَر' },
+        { q: 'لون عَبَّاد الشَّمْس إيه؟', o: ['أَزْرَق', 'أَصْفَر', 'أَحْمَر'], a: 'أَصْفَر' },
+        { q: 'لون اللَّوْتِس إيه؟', o: ['أَحْمَر', 'أَزْرَق', 'أَصْفَر'], a: 'أَزْرَق' },
+        { q: 'الزُّهُور بِنْحُطُّهَا فِين؟', o: ['فِي البَيْت', 'فِي الشَّارِع', 'فِي الحَمَّام'], a: 'فِي البَيْت' },
+        { q: 'رِيحَة الزُّهُور إيه؟', o: ['حِلْوَة', 'مَالْحَة', 'مَفِيش رِيحَة'], a: 'حِلْوَة' },
+        { q: 'فِي نَشَاط ٤ بِنْرْسُم حَوالِين إيه؟', o: ['الزَّهْرَة', 'الأَصِيص', 'البَاب'], a: 'الزَّهْرَة' },
+        { q: 'الوَرْد وعَبَّاد الشَّمْس واللَّوْتِس نِسَمِّيهُم إيه؟', o: ['زُهُور', 'زَهْرَة', 'لَوْن'], a: 'زُهُور' },
+        { q: 'الزَّهْرِيَّة بِنْحُطّ فِيهَا إيه؟', o: ['الزُّهُور', 'المَاء بس', 'الوَرَق'], a: 'الزُّهُور' },
+        { q: 'فِي نَشَاط ٥ بِنْعَمِل زَهْرِيَّة مِن إيه؟', o: ['خَامَات البِيئَة', 'وَرَق فَقَط', 'بَلَاسْتِيك جَدِيد'], a: 'خَامَات البِيئَة' }
       ]
     },
     {
@@ -1956,6 +1988,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1L && _lt.indexOf('اللَّام') >= 0) return window.BT_KG1L;
     if (cid === 'kg1-ar' && window.BT_KG1S && _lt.indexOf('السِّين') >= 0) return window.BT_KG1S;
     if (cid === 'kg1-ar' && window.BT_KG1N && _lt.indexOf('النُّون') >= 0) return window.BT_KG1N;
+    if (cid === 'kg1-ar' && window.BT_ZHR && _lt.indexOf('الزُّهُور وَالأَلْوَان') >= 0) return window.BT_ZHR;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -2014,6 +2047,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_KG1L && BT_KG1L.stop) BT_KG1L.stop();
     if (window.BT_KG1S && BT_KG1S.stop) BT_KG1S.stop();
     if (window.BT_KG1N && BT_KG1N.stop) BT_KG1N.stop();
+    if (window.BT_ZHR && BT_ZHR.stop) BT_ZHR.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
