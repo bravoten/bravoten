@@ -188,6 +188,7 @@ body.bookmode .card{overflow:visible}
 <script src="seen-ui.js?v=1"></script>
 <script src="noon-ui.js?v=1"></script>
 <script src="zhr-ui.js?v=1"></script>
+<script src="ash-ui.js?v=5"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -908,6 +909,37 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
         { q: 'الوَرْد وعَبَّاد الشَّمْس واللَّوْتِس نِسَمِّيهُم إيه؟', o: ['زُهُور', 'زَهْرَة', 'لَوْن'], a: 'زُهُور' },
         { q: 'الزَّهْرِيَّة بِنْحُطّ فِيهَا إيه؟', o: ['الزُّهُور', 'المَاء بس', 'الوَرَق'], a: 'الزُّهُور' },
         { q: 'فِي نَشَاط ٥ بِنْعَمِل زَهْرِيَّة مِن إيه؟', o: ['خَامَات البِيئَة', 'وَرَق فَقَط', 'بَلَاسْتِيك جَدِيد'], a: 'خَامَات البِيئَة' }
+      ]
+    },
+    {
+      t: 'أَشْجَار خَضْرَاء',
+      crumb: 'KG1 · الوحدة الثالثة: الطبيعة من حولي · أَشْجَار خَضْرَاء',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٦٩–٧٠',
+      goal: 'أتعرف أنواع الأشجار وأجزاءها وألوّنها.',
+      steps: [
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'إيه هنتعلم', p1: 'learn' },
+        { h: 'أنواع الأشجار', p1: 'trees' },
+        { h: 'أي شجرة دي؟', p1: 'ask' },
+        { h: 'الألوان', p1: 'colours' },
+        { h: 'ألوّن شجرة البرتقال', p1: 'colourin' },
+        { h: 'أجزاء الشجرة', p1: 'parts' },
+        { h: 'أنا تعلمت', p1: 'act4' },
+        { h: 'نشاط منزلي', p1: 'home' },
+        { h: 'شهادة الإنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
+      ],
+      q: [
+        { q: 'الدرس اسمه إيه؟', o: ['أَشْجَار خَضْرَاء', 'الزُّهُور وَالأَلْوَان', 'أَخِي وأُخْتِي'], a: 'أَشْجَار خَضْرَاء' },
+        { q: 'فِي نَشَاط ١ عِرِفْنَا كَام نَوْع شَجَر؟', o: ['تَلَاتَة', 'اِتْنِين', 'أَرْبَعَة'], a: 'تَلَاتَة' },
+        { q: 'الشَّجَرَة اللي عَلِيهَا مَوْز اِسْمهَا إيه؟', o: ['نَخْلَة', 'شَجَرَة مَوْز', 'شَجَرَة تُفَّاح'], a: 'شَجَرَة مَوْز' },
+        { q: 'فِي نَشَاط ٢ بِنْلَوِّن شَجَرَة إيه؟', o: ['البُرْتُقَال', 'المَوْز', 'النَّخْل'], a: 'البُرْتُقَال' },
+        { q: 'لَوْن الوَرَق إيه؟', o: ['بُنِّي', 'أَخْضَر', 'بُرْتُقَالِي'], a: 'أَخْضَر' },
+        { q: 'لَوْن الجَذْع إيه؟', o: ['بُنِّي', 'أَخْضَر', 'أَزْرَق'], a: 'بُنِّي' },
+        { q: 'لَوْن البُرْتُقَال إيه؟', o: ['أَحْمَر', 'أَخْضَر', 'بُرْتُقَالِي'], a: 'بُرْتُقَالِي' },
+        { q: 'فِي نَشَاط ٣ بِنْوَصِّل إيه؟', o: ['أَجْزَاء الشَّجَرَة بِمَكَانِهَا', 'الأَلْوَان بَعْضها', 'الأَسْمَاء بَعْضها'], a: 'أَجْزَاء الشَّجَرَة بِمَكَانِهَا' },
+        { q: 'فِي نَشَاط ٤ بِنْلَوِّن إيه؟', o: ['النَّجِيلَة', 'الشَّجَرَة', 'الوَرْدَة'], a: 'الشَّجَرَة' },
+        { q: 'النَّشَاط المَنْزِلِي: بِنْطَبِع إيه؟', o: ['أَوْرَاق النَّبَات', 'الأَشْجَار', 'الزُّهُور'], a: 'أَوْرَاق النَّبَات' }
       ]
     },
     {
@@ -1989,6 +2021,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1S && _lt.indexOf('السِّين') >= 0) return window.BT_KG1S;
     if (cid === 'kg1-ar' && window.BT_KG1N && _lt.indexOf('النُّون') >= 0) return window.BT_KG1N;
     if (cid === 'kg1-ar' && window.BT_ZHR && _lt.indexOf('الزُّهُور وَالأَلْوَان') >= 0) return window.BT_ZHR;
+    if (cid === 'kg1-ar' && window.BT_ASH && _lt.indexOf('أَشْجَار خَضْرَاء') >= 0) return window.BT_ASH;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
@@ -2048,6 +2081,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_KG1S && BT_KG1S.stop) BT_KG1S.stop();
     if (window.BT_KG1N && BT_KG1N.stop) BT_KG1N.stop();
     if (window.BT_ZHR && BT_ZHR.stop) BT_ZHR.stop();
+    if (window.BT_ASH && BT_ASH.stop) BT_ASH.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
