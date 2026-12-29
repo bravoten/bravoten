@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '13';
+  var VER = '14';
 
   var SND = {
     cover: 'zhr-s01.mp3', learn: 'zhr-s02.mp3', flowers: 'zhr-s03.mp3',

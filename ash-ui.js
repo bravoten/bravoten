@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '5';
+  var VER = '6';
 
   var SND = {
     cover: 'ash-s01.mp3', learn: 'ash-s02.mp3', trees: 'ash-s03.mp3', ask: 'ash-s04.mp3',
