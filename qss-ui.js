@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'qss-s01.mp3', st1: 'qss-s02.mp3', st2: 'qss-s03.mp3', st3: 'qss-s04.mp3',
@@ -756,17 +756,18 @@ var CSS = [
     '.p1card-yourturn .p1lineimg{max-height:min(24vh,180px)!important}'
   ];
   var QCSS = [
-    '.qssCover{background:linear-gradient(160deg,#fff2f7 0%,#f4f1ff 55%,#e9fbf6 100%);border-radius:22px;padding:24px 14px;justify-content:center;min-height:min(54vh,420px)}',
+    '.qssCover{background:linear-gradient(160deg,#fff2f7 0%,#f4f1ff 55%,#e9fbf6 100%);border-radius:22px;padding:14px 12px;justify-content:center;min-height:min(40vh,296px)}',
     '.qssCover .p1bigtitle{margin:8px 0 2px;font-size:2rem;line-height:1.4;color:#5d49ca}',
-    '.qssSub{margin:0 0 16px;font-weight:900;color:#8a6bb8;font-size:1rem;letter-spacing:.5px}',
-    '.qssOrn{font-size:1.5rem;color:#f0b3cc;margin:14px 0 0;letter-spacing:6px}',
+    '.qssCoverArt{display:block;width:auto;max-width:84%;max-height:min(24vh,178px);margin:4px auto 0;border-radius:14px;box-shadow:0 6px 16px #5d49ca22}',
+    '.qssSub{margin:0 0 8px;font-weight:900;color:#8a6bb8;font-size:1rem;letter-spacing:.5px}',
+    '.qssOrn{font-size:1.3rem;color:#f0b3cc;margin:8px 0 0;letter-spacing:6px}',
     '.qssPic{max-height:min(24vh,186px)!important;width:auto;max-width:100%;border-radius:16px;display:block;margin:6px auto 2px}',
     '.qssLine{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-size:1.05rem;line-height:2.05;color:#26305a;text-align:center;margin:8px 2px 0}',
     '.qssLine.qssBig{font-size:1.2rem;line-height:2.15;margin:18px 4px;color:#3a2b6b}',
     '.qssInstr{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-weight:900;font-size:.95rem;color:#5d49ca;margin:6px 0 2px;text-align:center;line-height:1.75}',
     '.qssTwo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}',
     '.qssPicBtn{background:#fff;border:2px solid #e6e2f2;border-radius:18px;padding:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,box-shadow .2s}',
-    '.qssPicBtn img{width:100%;height:auto;max-height:min(23vh,170px);object-fit:contain;border-radius:12px;display:block}',
+    '.qssPicBtn img{width:100%;height:auto;max-height:min(24vh,178px);object-fit:contain;border-radius:12px;display:block}',
     '.qssPicBtn.on{border-color:#20a78e;box-shadow:0 0 0 4px #20a78e26}',
     '.qssPicBtn.bad{border-color:#e0506e;box-shadow:0 0 0 4px #e0506e22}',
     '.qssFaces{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-top:8px}',
@@ -796,8 +797,8 @@ var CSS = [
     return '<div class="p1stage qssCover"><div class="p1chips"><span class="p1chip">' + UNIT + '</span><span class="p1chip">' + CHAPTER + '</span></div>'
       + '<h1 class="p1bigtitle">' + LESSON + '</h1>'
       + '<p class="qssSub">قِصَّةُ اسْتِمَاع</p>'
-      + '<div class="qssOrn">❀ ❀ ❀</div>'
-      + '<button class="p1btn" id="p1start" style="margin-top:16px">يلا نسمع</button><p class="p1fb" id="p1fb"></p></div>';
+      + '<img class="qssCoverArt" src="' + q('qss-p4.webp') + '" alt="بَاسِمٌ مَعَ أُسْرَتِهِ فِي الْقِصَّة">'
+      + '<button class="p1btn" id="p1start" style="margin-top:8px">يلا نسمع</button><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageStory(i) {
     var s = ST[i];
@@ -851,7 +852,7 @@ var CSS = [
       + '<div class="p1bar"><span style="width:' + pct + '%"></span></div>'
       + '<article class="p1card qssCard p1card-' + (c.kind || '') + '" id="p1card">' + (STAGES[c.kind] ? STAGES[c.kind]() : '') + '</article>'
       + '<div class="p1nav' + (c.index === 0 ? ' p1first' : '') + '"><button class="p1btn light" id="p1prev"' + (c.index === 0 ? ' disabled' : '') + '>' + esc(c.prevLabel) + '</button>'
-      + '<button class="p1btn" id="p1next">' + esc(c.nextLabel) + '</button></div>'
+      + '<button class="p1btn" id="p1next">' + esc(c.index === c.total - 1 ? 'خَلَصْت ✓' : c.nextLabel) + '</button></div>'
       + '</div>'
       + '<button class="p1book" id="p1book">افتح صفحة الكتاب</button>'
       + '<div class="p1modal" id="p1modal"><div class="p1sheet"><button class="p1close" id="p1close">✕ إغلاق</button>'
@@ -873,7 +874,15 @@ var CSS = [
     cfg = c;
     var prev = document.getElementById('p1prev'), next = document.getElementById('p1next');
     if (prev) prev.addEventListener('click', function () { stopAudio(); c.go(-1); });
-    if (next) next.addEventListener('click', function () { stopAudio(); c.go(1); });
+    if (next) next.addEventListener('click', function () {
+      stopAudio();
+      if (c.index === c.total - 1) {
+        var qs = new URLSearchParams(location.search);
+        location.href = 'kg1.html?c=' + (qs.get('c') || 'kg1-ar') + '&u=' + (qs.get('u') || '1');
+        return;
+      }
+      c.go(1);
+    });
     var bk = document.getElementById('p1book'), md = document.getElementById('p1modal'), cl = document.getElementById('p1close');
     if (bk && md) bk.addEventListener('click', function () { md.classList.add('open'); });
     if (cl && md) cl.addEventListener('click', function () { md.classList.remove('open'); });
