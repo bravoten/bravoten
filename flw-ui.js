@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '3';
+  var VER = '4';
 
   var SND = {
     cover: 'flw-s01.mp3', col: 'flw-s02.mp3', st1: 'flw-s03.mp3',
