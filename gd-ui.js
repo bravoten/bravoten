@@ -693,6 +693,7 @@ var CSS = [
   }
   function stagePick() {
     var h = '<div class="p1stage"><p class="p1hint" style="margin:0 0 2px;font-weight:900;font-size:.8rem;line-height:1.5">أَنَا تَعَلَّمْتُ: أُحَدِّدُ صُورَةَ الْجَدِّ وَالْجَدَّةِ</p>'
+      + '<button class="p1btn light" id="p1qrobot" style="padding:4px 10px;font-size:.8rem">🔊 اسمع السؤال</button>'
       + '<div class="p1ans p1likes">';
     PICK.forEach(function (a, i) {
       h += '<button class="p1sndbtn p1card2" data-i="' + i + '" data-ans="' + a.ans + '" aria-label="' + esc(a.alt) + '">'
@@ -829,6 +830,16 @@ var CSS = [
     '.p1stage img.p1homeimg{height:auto!important;max-height:min(30vh,215px)!important;width:auto!important;max-width:100%!important;margin:6px auto!important;display:block!important;border-radius:12px!important;object-fit:contain!important}',
     '.p1card-draw .p1card2{background:#fff}',
     '.p1card-learn .p1stage,.p1card-words .p1stage{justify-content:center!important}',
+    '.p1card-words .p1stage,.p1card-pick .p1stage{margin:auto 0!important}',
+    '.p1card-words .p1stage{display:flex!important;flex-direction:column!important;justify-content:center!important;flex:1 1 auto!important;height:auto!important;min-height:0!important}',
+    '.p1card-words .p1quad{flex:0 0 auto!important}',
+    '#p1card.p1card-words .p1stage,#p1card.p1card-pick .p1stage{display:flex!important;flex-direction:column!important;justify-content:center!important;height:calc(58vh - 6px)!important}',
+    '#p1card.p1card-words .p1stage>.p1hint{flex:0 0 auto!important}',
+    '.p1trows{gap:8px!important}',
+    '.p1trow{background:#fdeaf0!important;border-color:#f7d9e4!important;padding:6px 10px!important}',
+    '.p1trow img{width:92px!important;height:92px!important;border-radius:14px!important}',
+    '.p1trow b{font-size:1rem!important}',
+    '.p1card-colour .p1bigart img{max-height:min(46vh,320px)!important}',
     '.p1card-learn .p1likes.p1duo{align-content:center!important;align-self:center!important}',
     '.p1card-words .p1quad{align-content:center!important;align-self:center!important}'
   ];
