@@ -2,12 +2,12 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'byt-s01.mp3', learn: 'byt-s02.mp3', words: 'byt-s03.mp3', ask: 'byt-s04.mp3',
-    times: 'byt-s05.mp3', draw: 'byt-s06.mp3', pick: 'byt-s07.mp3', colour: 'byt-s07.mp3',
-    home: 'byt-s08.mp3', cert: 'byt-s09.mp3', summary: 'byt-s10.mp3',
+    times: 'byt-s05.mp3', draw: 'byt-s06.mp3', colour: 'byt-s07.mp3', pick: 'byt-s08.mp3',
+    home: 'byt-s09.mp3', cert: 'byt-s09.mp3', summary: 'byt-s10.mp3',
     q1: 'byt-q1.mp3',
     n01: 'byt-n01.mp3', n02: 'byt-n02.mp3', n03: 'byt-n03.mp3', n04: 'byt-n04.mp3'
   };
@@ -37,9 +37,10 @@
   ];
   /* نشاط ٢ — الأفعال في البيت */
   var TIMES = [
-    { img: 'byt-sleep.webp', alt: 'أنام' },
-    { img: 'byt-brush.webp', alt: 'أنظف أسناني' },
-    { img: 'byt-tub.webp', alt: 'أستحم' }
+    { img: 'byt-sleep.webp', lab: 'أَنَامُ', side: 'v', pair: 'bed' },
+    { img: 'byt-brush.webp', lab: 'أُنَظِّفُ أَسْنَانِي', side: 'v', pair: 'bath' },
+    { img: 'byt-bed.webp', lab: 'غُرْفَةُ النَّوْمِ', side: 'p', pair: 'bed' },
+    { img: 'byt-bath.webp', lab: 'الْحَمَّامُ', side: 'p', pair: 'bath' }
   ];
   /* نشاط ٤ — أشكال البيوت للتلوين */
   var COLOUR = [
@@ -610,10 +611,35 @@ var CSS = [
     '.p1duo2 .p1card2 img{height:164px!important;max-height:164px!important}'
   ];
 
+
+  var BYT2 = [
+    '.p1match{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;max-width:326px;margin:0 auto;align-content:start}',
+    '.p1mcol{display:flex;flex-direction:column;gap:7px}',
+    '.p1mitem{background:#fff;border:2px solid #d9d5ea;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}',
+    '.p1mitem img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:0;max-height:none}',
+    '.p1mitem b{font-family:\'BTNaskh\',serif;font-size:.66rem;line-height:1.15;color:#283a68;padding:2px 1px 3px;display:block;text-align:center;white-space:nowrap}',
+    '.p1mitem.sel{border-color:#7b6ce0;box-shadow:0 0 0 3px #7b6ce044}',
+    '.p1mitem.on{border-color:#20a78e;background:#e9f7ef}',
+    '.p1mitem.bad{border-color:#e05a5a;background:#fdecec}',
+    '.p1card-times .p1stage,.p1card-home .p1stage,.p1card-words .p1stage{justify-content:flex-start!important}',
+    '.p1card-times .p1stage{padding-top:2px}',
+    '.p1card-words .p1quad{grid-template-columns:1fr 1fr!important;gap:9px!important;max-width:100%!important;align-content:start!important}',
+    '.p1card-words .p1quad .p1card2{padding:0!important;overflow:hidden!important;border-radius:16px!important}',
+    '.p1card-words .p1quad .p1card2 img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important;max-height:none!important;border-radius:0!important}',
+    '.p1card-words .p1wlbl{font-size:.78rem!important;padding:3px 2px 4px!important;display:block!important}',
+    '.p1card-colour .p1likes{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;max-width:100%!important;align-content:start!important}',
+    '.p1card-colour .p1likes .p1card2{padding:0!important;overflow:hidden!important;border-radius:16px!important}',
+    '.p1card-colour .p1likes .p1card2 img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;max-height:none!important;border-radius:0!important;background:#fdeaf0}',
+    '.p1card-draw img{width:auto!important;max-width:100%!important;max-height:170px!important;height:auto!important;object-fit:contain!important;border-radius:12px!important}',
+    '.p1card-home .p1homeimg{width:100%!important;max-width:342px!important;height:auto!important;max-height:none!important;border-radius:14px!important}',
+    '.p1card-summary .p1a-sum{width:min(300px,82vw)!important;max-height:none!important;height:auto!important}',
+    '.p1card-colour .p1stage,.p1card-pick .p1stage{justify-content:flex-start!important}'
+  ];
+
   function injectCSS() {
     if (document.getElementById('amycss')) return;
     var st = document.createElement('style');
-    st.id = 'amycss'; st.textContent = CSSALL;
+    st.id = 'amycss'; st.textContent = CSSALL + BYT2.join('');
     document.head.appendChild(st);
   }
 
@@ -651,12 +677,16 @@ var CSS = [
     return h + '</div><p class="p1chip" id="p1fcnt" style="margin:6px auto 0;display:inline-block">٠ من ١</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageTimes() {
-    var h = '<div class="p1stage"><p class="p1hint" style="margin:0 0 6px;font-weight:900;font-size:.76rem;line-height:1.5">نَشَاط ٢: أَصِلُ الْأَفْعَالَ الَّتِي أَقُومُ بِهَا فِي بَيْتِي بِالْمَكَانِ الْمُنَاسِبِ</p><div class="p1likes">';
-    TIMES.forEach(function (t, i) {
-      h += '<button class="p1card2" data-i="' + i + '" aria-label="' + esc(t.alt) + '">'
-        + '<img src="' + q(t.img) + '" alt="' + esc(t.alt) + '"></button>';
+    var h = '<div class="p1stage"><p class="p1hint" style="margin:0 0 4px;font-weight:900;font-size:.74rem;line-height:1.45">نَشَاط ٢: أَصِلُ الْأَفْعَالَ الَّتِي أَقُومُ بِهَا فِي بَيْتِي بِالْمَكَانِ الْمُنَاسِبِ</p><div class="p1match">';
+    ['v', 'p'].forEach(function (side) {
+      h += '<div class="p1mcol">';
+      TIMES.filter(function (t) { return t.side === side; }).forEach(function (t) {
+        h += '<button class="p1mitem" data-pair="' + t.pair + '" data-side="' + side + '" data-lbl="' + esc(t.lab) + '">'
+          + '<img src="' + q(t.img) + '" alt="' + esc(t.lab) + '"><b>' + t.lab + '</b></button>';
+      });
+      h += '</div>';
     });
-    return h + '</div><p class="p1fb" id="p1fb"></p></div>';
+    return h + '</div><p class="p1chip" id="p1fcnt" style="margin:4px auto 0;display:inline-block">٠ من ٢</p><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageColour() {
     var h = '<div class="p1stage"><p class="p1hint" style="margin:0 0 6px;font-weight:900;font-size:.76rem;line-height:1.5">نَشَاط ٤: أَلَوِّنُ، وَأَتَعَرَّفُ أَصْحَابِي بِشَكْلِ بَيْتِي</p><div class="p1likes">';
@@ -668,9 +698,9 @@ var CSS = [
   }
   function stageDraw() {
     return '<div class="p1stage"><p class="p1hint" style="margin:0 0 2px;font-weight:900;font-size:.76rem;line-height:1.5">نَشَاط ٣: أَرْسُمُ 🙂 عِنْدَ الْأَفْعَالِ الَّتِي أُحِبُّ أَنْ أَقُومَ بِهَا فِي بَيْتِي</p>'
-      + '<img style="width:min(78px,22vw);height:auto" src="' + q('byt-play.webp') + '" alt="ولد يلعب">'
+      + '<img style="width:100%!important;max-width:342px!important;height:196px!important;object-fit:cover!important;border-radius:14px!important" src="' + q('byt-play.webp') + '" alt="ولد يلعب">'
       + '<div class="p1card2" id="p1fr1" style="width:100%;max-width:330px;padding:6px;cursor:crosshair">'
-      + '<canvas id="p1pad" width="620" height="360" style="display:block;width:100%;height:auto;border:3px dashed #c9a06a;border-radius:12px;background:#fffdf6;touch-action:none"></canvas>'
+      + '<canvas id="p1pad" width="620" height="300" style="display:block;width:100%;height:auto;max-height:148px;border:3px dashed #c9a06a;border-radius:12px;background:#fffdf6;touch-action:none"></canvas>'
       + '<b style="display:block;margin-top:6px">أَرْسُمُ 🙂</b></div>'
       + '<p class="p1hint" style="font-weight:900;font-size:.72rem;line-height:1.6;margin-top:4px">ارْسُم الوَجْه 🙂 بِصُبَاعَك جُوَّه الْإِطَار.</p>'
       + '<p class="p1fb" id="p1fb"></p></div>';
@@ -687,7 +717,7 @@ var CSS = [
   }
   function stageHome() {
     return '<div class="p1stage"><p class="p1hint" style="font-weight:900;font-size:.76rem;line-height:1.5;margin:0 0 4px">أَنَا وَأُسْرَتِي — نَشَاط مَنْزِلِي</p>'
-      + '<img class="p1homeimg" src="' + q('byt-home.webp') + '" alt="ارسم مفتاح بيتك">'
+      + '<img class="p1homeimg" style="width:100%!important;max-width:342px!important;height:auto!important;max-height:none!important" src="' + q('byt-home.webp') + '" alt="ارسم مفتاح بيتك">'
       + '<p class="p1stext" style="font-size:.78rem;line-height:1.62;padding:7px 9px;margin-top:4px">سَاعِدْ طِفْلَكَ فِي رَسْمِ مِفْتَاحِ بَيْتِهِ. ارْسُمْ مِفْتَاحَ بَيْتِكَ.</p>'
       + '<button class="p1btn light" id="p1csay" style="margin-top:6px">🔊 اسمع</button><p class="p1fb" id="p1fb"></p></div>';
   }
@@ -872,10 +902,22 @@ var CSS = [
     }
     if (kind === 'times') {
       play(SND.times);
-      [].slice.call(document.querySelectorAll('.p1likes .p1card2')).forEach(function (b) {
+      var sel = null, mdone = 0;
+      [].slice.call(document.querySelectorAll('.p1mitem')).forEach(function (b) {
         b.addEventListener('click', function () {
-          b.classList.add('on');
-          fb('برافو! دِي حَاجَة بِنِعْمَلْهَا فِي الْبَيْت', true); markDone();
+          if (b.classList.contains('on')) return;
+          if (!sel) { sel = b; b.classList.add('sel'); return; }
+          if (sel === b) { b.classList.remove('sel'); sel = null; return; }
+          if (sel.dataset.side === b.dataset.side) { sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+          if (sel.dataset.pair === b.dataset.pair) {
+            sel.classList.remove('sel'); sel.classList.add('on'); b.classList.add('on');
+            sel = null; mdone++; cnt(mdone, 2);
+            if (mdone === 2) { fb('مُمْتَاز! وَصَّلْت كُلّ فِعْل بِمَكَانُه', true); markDone(); }
+            else { fb('بَرَافُو! صَحّ', true); }
+          } else {
+            b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 520);
+            sel.classList.remove('sel'); sel = null; fb('حَاوِل تَانِي — فَكّر فِين بِنْعْمَل كِدَه', false);
+          }
         });
       });
     }
