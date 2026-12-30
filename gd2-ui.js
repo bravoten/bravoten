@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'gd2-s01.mp3', song: 'gd2-s02.mp3', line1: 'gd2-s03.mp3', line2: 'gd2-s04.mp3',
@@ -893,7 +893,7 @@ var CSS = [
           if (b.dataset.ans === '1') { qdone = 1; b.classList.add('on'); fb('برافو! أَنَا أُحِبُّ أُسْرَتِي', true); markDone(); return; }
           if (qdone) return;
           b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 450);
-          fb('لأ — فَكَّر تَانِي: إِيهْ أَوَّلْ سِطْرْ فِي الْأُغْنِيَة؟', false);
+          fb('لأ — فَكَّر تَانِي: إِيهْ أَوَّل سِطْر فِي الْأُغْنِيَة؟', false);
         });
       });
     }

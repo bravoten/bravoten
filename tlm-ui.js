@@ -812,7 +812,7 @@ var CSS = [
   function stageAct3() {
     var h = '<div class="p1stage"><p class="p1hint" style="margin:0 0 6px;font-weight:900;font-size:.84rem;line-height:1.6">نَشَاطُ ٣ — أُمَيِّزُ الْحَرْفَ فِي الْكَلِمَةِ</p>';
     WORDS.forEach(function (w) {
-      h += '<div class="p1roww"><span class="p1word">' + w.w + '</span><span class="p1let on" style="min-width:44px;height:44px;font-size:1.4rem">' + w.l + '</span><span class="p1tagname">فِيهَا</span></div>';
+      h += '<div class="p1roww"><span class="p1word">' + w.w + '</span><button class="p1let" data-i="' + w.l + '" style="min-width:44px;height:44px;font-size:1.4rem">' + w.l + '</button><span class="p1tagname">فِيهَا</span></div>';
     });
     return h + '<button class="p1btn light" id="p1csay" style="margin-top:8px">🔊 اسمع</button><p class="p1fb" id="p1fb"></p></div>';
   }
@@ -839,9 +839,9 @@ var CSS = [
     return h + '</div><button class="p1btn light" id="p1csay" style="margin-top:10px">🔊 اسمع</button><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageYourturn() {
-    return '<div class="p1stage"><p class="p1hint" style="margin:0 0 4px;font-weight:900;font-size:.9rem">دَلَوْقْتِي دَوْرُك</p>'
+    return '<div class="p1stage"><p class="p1hint" style="margin:0 0 4px;font-weight:900;font-size:.9rem">دِلْوِقْتِي دَوْرُك</p>'
       + '<img class="p1pic" src="' + q('tlm-letters.webp') + '" alt="حروف الدرس">'
-      + '<div class="p1rows" style="margin-top:8px"><div class="p1row">قُولْ أَوَّلْ حَرْفْ مِنِ اسْمَك</div></div>'
+      + '<div class="p1rows" style="margin-top:8px"><div class="p1row">قُولْ أَوَّل حَرْفْ مِنِ اسْمَك</div></div>'
       + '<button class="p1btn light" id="p1csay" style="margin-top:10px">🔊 اسمع</button><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageAsk() {
@@ -915,7 +915,7 @@ var CSS = [
         b.addEventListener('click', function () {
           if (b.classList.contains('on')) return;
           b.classList.add('on'); n++;
-          if (n >= 6) { fb('برافو! دِي الْحُرُوفِ الِّي اتْعَلَّمْنَاهَا', true); markDone(); }
+          if (n >= 6) { fb('برافو! دِي الْحُرُوف اللي اتْعَلَّمْنَاهَا', true); markDone(); }
         });
       });
     }
@@ -940,7 +940,7 @@ var CSS = [
           if (solved >= PICS.length) return;
           if (b.dataset.ans === '1') {
             b.classList.add('on'); solved++; paint();
-            fb(PICS[i].w + ' — أَوَّلْ حَرْف ' + PICS[i].ok, true);
+            fb(PICS[i].w + ' — أَوَّل حَرْف ' + PICS[i].ok, true);
             if (solved >= PICS.length) { markDone(); return; }
             i++; setTimeout(show, 550);
           } else {
@@ -950,7 +950,18 @@ var CSS = [
       });
     }
     if (kind === 'act2b') { play(SND.act2b); markDone(); }
-    if (kind === 'act3') { play(SND.act3); markDone(); }
+    if (kind === 'act3') {
+      play(SND.act3);
+      var sw3 = 0;
+      [].slice.call(document.querySelectorAll('.p1let[data-i]')).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.classList.contains('on')) return;
+          b.classList.add('on'); sw3++;
+          fb('برافو! الْحَرْف فِيهَا', true);
+          if (sw3 >= 4) markDone();
+        });
+      });
+    }
     if (kind === 'act4') {
       play(SND.act4);
       var done = {}, nd = 0;
@@ -976,10 +987,10 @@ var CSS = [
       [].slice.call(document.querySelectorAll('.p1opt')).forEach(function (b) {
         b.addEventListener('click', function () {
           if (!seenq[b.dataset.i]) { seenq[b.dataset.i] = 1; nq++; cnt(nq, 1); }
-          if (b.dataset.ans === '1') { qdone = 1; b.classList.add('on'); fb('برافو! حِصَان أَوَّلْ حَرْف فِيهَا حَاء', true); markDone(); return; }
+          if (b.dataset.ans === '1') { qdone = 1; b.classList.add('on'); fb('برافو! حِصَان أَوَّل حَرْف فِيهَا حَاء', true); markDone(); return; }
           if (qdone) return;
           b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 450);
-          fb('لأ — فَكَّر تَانِي: إِيهْ أَوَّلْ حَرْف فِي حِصَان؟', false);
+          fb('لأ — فَكَّر تَانِي: إِيهْ أَوَّل حَرْف فِي حِصَان؟', false);
         });
       });
     }

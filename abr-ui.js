@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'abr-s01.mp3', intro: 'abr-s02.mp3', name: 'abr-s03.mp3', age: 'abr-s04.mp3',
@@ -793,7 +793,7 @@ var CSS = [
     return h + '</div><button class="p1btn light" id="p1csay" style="margin-top:10px">🔊 اسمع</button><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageYourturn() {
-    return '<div class="p1stage"><p class="p1hint" style="margin:0 0 4px;font-weight:900;font-size:.9rem">دَلَوْقْتِي دَوْرُك</p>'
+    return '<div class="p1stage"><p class="p1hint" style="margin:0 0 4px;font-weight:900;font-size:.9rem">دِلْوِقْتِي دَوْرُك</p>'
       + '<img class="p1lineimg" src="' + q('abr-cover.webp') + '" alt="ولدان يتحدثان في ميكروفون">'
       + '<div class="p1rows" style="margin-top:8px"><div class="p1row">عَرِّفْ نَفْسَك</div></div>'
       + '<button class="p1btn light" id="p1csay" style="margin-top:10px">🔊 اسمع</button><p class="p1fb" id="p1fb"></p></div>';
@@ -873,10 +873,10 @@ var CSS = [
       [].slice.call(document.querySelectorAll('.p1opt')).forEach(function (b) {
         b.addEventListener('click', function () {
           if (!seenq[b.dataset.i]) { seenq[b.dataset.i] = 1; nq++; cnt(nq, 1); }
-          if (b.dataset.ans === '1') { qdone = 1; b.classList.add('on'); fb('برافو! أَوَّلْ حَاجَة نَقُولْهَا اسْمِنَا', true); markDone(); return; }
+          if (b.dataset.ans === '1') { qdone = 1; b.classList.add('on'); fb('برافو! أَوَّل حَاجَة نَقُولْهَا اسْمِنَا', true); markDone(); return; }
           if (qdone) return;
           b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 450);
-          fb('لأ — فَكَّر تَانِي: إِيهْ أَوَّلْ حَاجَة بِنْقُولْهَا لَمَّا نِعَرِّفْ نَفْسِنَا؟', false);
+          fb('لأ — فَكَّر تَانِي: إِيهْ أَوَّل حَاجَة بِنْقُولْهَا لَمَّا نِعَرِّفْ نَفْسِنَا؟', false);
         });
       });
     }
