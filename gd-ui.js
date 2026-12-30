@@ -693,7 +693,6 @@ var CSS = [
   }
   function stagePick() {
     var h = '<div class="p1stage"><p class="p1hint" style="margin:0 0 2px;font-weight:900;font-size:.8rem;line-height:1.5">أَنَا تَعَلَّمْتُ: أُحَدِّدُ صُورَةَ الْجَدِّ وَالْجَدَّةِ</p>'
-      + '<button class="p1btn light" id="p1qrobot" style="padding:4px 10px;font-size:.8rem">🔊 اسمع السؤال</button>'
       + '<div class="p1ans p1likes">';
     PICK.forEach(function (a, i) {
       h += '<button class="p1sndbtn p1card2" data-i="' + i + '" data-ans="' + a.ans + '" aria-label="' + esc(a.alt) + '">'
