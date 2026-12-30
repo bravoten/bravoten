@@ -198,6 +198,7 @@ body.bookmode .card{overflow:visible}
 <script src="byt-ui.js?v=5"></script>
 <script src="gd-ui.js?v=2"></script>
 <script src="gd2-ui.js?v=1"></script>
+<script src="abr-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1189,9 +1190,17 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 60 من ملف الكتاب',
       goal: 'أتحدث عن نفسي وعن أسرتي وألعابي.',
       steps: [
-        { h: 'نشاهد الفيديو', video: 'videos/abber.mp4', p: 'نتفرج على الفيديو مرة، وبعدين نكرر معاه.' },
-        { h: 'أعرّف نفسي', p: 'أقول اسمي كاملًا، وأذكر أسماء أفراد أسرتي، وما أحب أن أفعل.', list: [['🙂', 'اسمي ... .'], ['👨‍👩‍👧', 'أسرتي: أمي وأبي وإخوتي.'], ['⚽', 'ألعب مع أصدقائي.']] },
-        { h: 'أتحدث عن صورة', p: 'أنظر إلى صورة الأسرة وأقول جملًا كاملة: الأب يقرأ، الأم تبتسم، الأطفال يلعبون.' },
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'نشاط ١', p1: 'intro' },
+        { h: 'اسمي', p1: 'name' },
+        { h: 'عمري', p1: 'age' },
+        { h: 'أسرتي', p1: 'family' },
+        { h: 'أنشطتي', p1: 'acts' },
+        { h: 'نشاط ٢', p1: 'play' },
+        { h: 'نقرأ الجمل', p1: 'sentences' },
+        { h: 'دورك', p1: 'yourturn' },
+        { h: 'سؤال', p1: 'ask' },
+        { h: 'الخلاصة', p1: 'summary' },
       ],
       q: [
         { q: 'أيّ جملة كاملة؟', o: ['أنا أحب أسرتي', 'أسرتي', 'يحبّ'], a: 'أنا أحب أسرتي' },
@@ -2208,6 +2217,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_BYT && _lt.indexOf('بَيْتِي') >= 0) return window.BT_BYT;
     if (cid === 'kg1-ar' && window.BT_GDD && _lt.indexOf('جدي وجدتي') >= 0) return window.BT_GDD;
     if (cid === 'kg1-ar' && window.BT_GD2 && _lt.indexOf('أنشودة: أسرتي') >= 0) return window.BT_GD2;
+    if (cid === 'kg1-ar' && window.BT_ABR && ui === 1 && _lt.indexOf('أنا أعبر') >= 0) return window.BT_ABR;
     if (window.BT_AMY && _lt.indexOf('أُمِّي وَأَبِي') >= 0) return window.BT_AMY;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
