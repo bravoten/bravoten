@@ -187,7 +187,6 @@ body.bookmode .card{overflow:visible}
 <script src="lam-ui.js?v=2"></script>
 <script src="seen-ui.js?v=1"></script>
 <script src="noon-ui.js?v=1"></script>
-<script src="zhr-ui.js?v=2"></script>
 <script src="ash-ui.js?v=6"></script>
 <script src="shm-ui.js?v=1"></script>
 <script src="bhr-ui.js?v=2"></script>
@@ -202,6 +201,8 @@ body.bookmode .card{overflow:visible}
 <script src="tlm-ui.js?v=2"></script>
 <script src="qss-ui.js?v=5"></script>
 <script src="arn-ui.js?v=2"></script>
+<script src="zhr-ui.js?v=2"></script>
+<script src="flw-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1280,13 +1281,18 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     {
       t: 'الزهور والألوان',
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 64 من ملف الكتاب',
-      goal: 'أتحدّث عن أهمية الزهور في حياتنا، وأميّز الزهرة من الشجرة والنخلة، وأصنع زهرية من خامات البيئة.',
+      goal: 'أَتَعَرَّفُ عَلَى الزُّهُورِ وَأَلْوَانِهَا، وَأُلَوِّنُ الزُّهُورَ الثَّلَاثَةَ.',
       book: 1, unit: 3, page: 64,
       steps: [
-        { h: 'نشاهد الفيديو', video: 'videos/zohour.mp4', p: 'نتفرج على الفيديو مرة، وبعدين نكرر معاه.' },
-        { h: 'أهمية الزهور في حياتنا', p: 'نشاط ٤: نتحدّث عن أهمية الزهور في حياتنا. الزهرة تجمّل المكان، ورائحتها طيبة، ونهديها لمن نحب.', items: [['💐', 'باقة زهور تزيّن البيت'], ['🌹', 'وردة نهديها لأمّي'], ['💧', 'نسقي الزهرة ونعتني بها']] },
-        { h: 'أنا تعلّمت: أرسم دائرة حول الزهرة', p: 'نشاط ٥: أمامنا نخلة وشجرة وزهرة. أرسم دائرة حول الزهرة وحدها.', items: [['🌴', 'نخلة'], ['🌳', 'شجرة'], ['🌸', 'زهرة']] },
-        { h: 'نشاط منزلي: نصنع زهرية', p: 'نشاط ٦: نساعد الطفل في عمل زهرية من خامات البيئة، ثم نضعها في مكان مميّز في البيت.', list: [['🧴', 'زجاجة فارغة نظيفة.'], ['✂️', 'نقصّ بحرص مع الكبير.'], ['🎨', 'نلوّن الزجاجة بالفرشاة والألوان.'], ['🏡', 'نضع الزهرية في مكان مميّز.']] },
+        { h: 'الزُّهُورُ وَالْأَلْوَانُ', p1: 'cover' },
+        { h: 'الْأَلْوَانُ الثَّلَاثَة', p1: 'col' },
+        { h: 'زَهْرَةٌ حَمْرَاء', p1: 'st1' },
+        { h: 'زَهْرَةٌ صَفْرَاء', p1: 'st2' },
+        { h: 'زَهْرَةٌ زَرْقَاء', p1: 'st3' },
+        { h: 'كَلِمَةُ الزُّهُور', p1: 'word' },
+        { h: 'السُّؤَال', p1: 'ask' },
+        { h: 'نَشَاط ٢', p1: 'act2' },
+        { h: 'بَرَافُو', p1: 'done' },
       ],
       q: [
         { q: 'ما أهمية الزهور في حياتنا؟', o: ['تجمّل المكان', 'نتكئ عليها', 'نأكلها'], a: 'تجمّل المكان' },
@@ -2234,7 +2240,6 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1L && _lt.indexOf('اللَّام') >= 0) return window.BT_KG1L;
     if (cid === 'kg1-ar' && window.BT_KG1S && _lt.indexOf('السِّين') >= 0) return window.BT_KG1S;
     if (cid === 'kg1-ar' && window.BT_KG1N && _lt.indexOf('النُّون') >= 0) return window.BT_KG1N;
-    if (cid === 'kg1-ar' && window.BT_ZHR && _lt.indexOf('الزُّهُور وَالأَلْوَان') >= 0) return window.BT_ZHR;
     if (cid === 'kg1-ar' && window.BT_ASH && _lt.indexOf('أَشْجَار خَضْرَاء') >= 0) return window.BT_ASH;
     if (cid === 'kg1-ar' && window.BT_SHM && _lt.indexOf('الشَّمْس وَالقَمَر') >= 0) return window.BT_SHM;
     if (cid === 'kg1-ar' && window.BT_BHR && _lt.indexOf('البَحْر') >= 0) return window.BT_BHR;
@@ -2248,6 +2253,8 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_TLM && ui === 1 && _lt.indexOf('أنا تعلمت') >= 0) return window.BT_TLM;
     if (cid === 'kg1-ar' && window.BT_QSS && ui === 1 && _lt.indexOf('قصة استماع: أسرتي الحبيبة') >= 0) return window.BT_QSS;
     if (cid === 'kg1-ar' && window.BT_ARN && _lt.indexOf('رحلة أرنوب في الطبيعة') >= 0) return window.BT_ARN;
+    if (cid === 'kg1-ar' && window.BT_ZHR && _lt.indexOf('الزُّهُور وَالأَلْوَان') >= 0) return window.BT_ZHR;
+    if (cid === 'kg1-ar' && window.BT_FLW && _lt.indexOf('الزهور والألوان') >= 0) return window.BT_FLW;
     if (window.BT_AMY && _lt.indexOf('أُمِّي وَأَبِي') >= 0) return window.BT_AMY;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
@@ -2308,6 +2315,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_KG1S && BT_KG1S.stop) BT_KG1S.stop();
     if (window.BT_KG1N && BT_KG1N.stop) BT_KG1N.stop();
     if (window.BT_ZHR && BT_ZHR.stop) BT_ZHR.stop();
+    if (window.BT_FLW && BT_FLW.stop) BT_FLW.stop();
     if (window.BT_ASH && BT_ASH.stop) BT_ASH.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
