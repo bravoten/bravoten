@@ -200,6 +200,7 @@ body.bookmode .card{overflow:visible}
 <script src="gd2-ui.js?v=2"></script>
 <script src="abr-ui.js?v=2"></script>
 <script src="tlm-ui.js?v=1"></script>
+<script src="qss-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -500,11 +501,17 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 30 من ملف الكتاب',
       goal: 'أستمع إلى قصة «أسرتي الحبيبة»، وأشارك في أنشطتها الثلاثة.',
       steps: [
-        { h: 'نشاهد الفيديو', video: 'videos/osra.mp4', p: 'نتفرج على الفيديو مرة، وبعدين نكرر معاه.' },
-        { h: 'نستمع إلى القصة', p: 'نشاط ١: نستمع إلى قصة «أسرتي الحبيبة» (قصة الاستماع في نهاية الكتاب).' },
-        { h: 'ماذا فعل باسم في القصة؟', p: 'نشاط ١: بعد الاستماع نلوّن ما فعله باسم.', items: [['🧼', 'غسل وشه'], ['🎒', 'ذهب إلى المدرسة']] },
-        { h: 'ألعب مع أصدقائي', p: 'نشاط ٢: أختار فردًا من أفراد أسرة باسم، وأمثّل دَوره.', items: [['👵', 'الجدة'], ['👦', 'باسم'], ['👨', 'الأب'], ['👩', 'الأم']] },
-        { h: 'شجرة عائلتي', p: 'نشاط ٣: أشارك مع أسرتي في عمل شجرة عائلتي، وأرسم نفسي وأفراد أسرتي.', items: [['🌳', 'شجرة عائلتي'], ['✏️', 'أرسم نفسي وأفراد أسرتي']] },
+        { h: 'أُسْرَتِي الْحَبِيبَة', p1: 'cover' },
+        { h: 'الْقِصَّة ١', p1: 'st1' },
+        { h: 'الْقِصَّة ٢', p1: 'st2' },
+        { h: 'الْقِصَّة ٣', p1: 'st3' },
+        { h: 'الْقِصَّة ٤', p1: 'st4' },
+        { h: 'الْقِصَّة ٥', p1: 'st5' },
+        { h: 'الْقِصَّة ٦', p1: 'st6' },
+        { h: 'نَشَاط ١', p1: 'act1' },
+        { h: 'نَشَاط ٢', p1: 'act2' },
+        { h: 'نَشَاط ٣', p1: 'act3' },
+        { h: 'السُّؤَال', p1: 'ask' },
       ],
       q: [
         { q: 'ما اسم القصة التي نستمع إليها؟', o: ['أسرتي الحبيبة', 'رحلة أرنوب في الطبيعة', 'أنشودة أسرتي'], a: 'أسرتي الحبيبة' },
@@ -2229,6 +2236,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_GD2 && _lt.indexOf('أنشودة: أسرتي') >= 0) return window.BT_GD2;
     if (cid === 'kg1-ar' && window.BT_ABR && ui === 1 && _lt.indexOf('أنا أعبر') >= 0) return window.BT_ABR;
     if (cid === 'kg1-ar' && window.BT_TLM && ui === 1 && _lt.indexOf('أنا تعلمت') >= 0) return window.BT_TLM;
+    if (cid === 'kg1-ar' && window.BT_QSS && ui === 1 && _lt.indexOf('قصة استماع: أسرتي الحبيبة') >= 0) return window.BT_QSS;
     if (window.BT_AMY && _lt.indexOf('أُمِّي وَأَبِي') >= 0) return window.BT_AMY;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;

@@ -841,7 +841,7 @@ var CSS = [
   function stageYourturn() {
     return '<div class="p1stage"><p class="p1hint" style="margin:0 0 4px;font-weight:900;font-size:.9rem">دِلْوِقْتِي دَوْرُك</p>'
       + '<img class="p1pic" src="' + q('tlm-letters.webp') + '" alt="حروف الدرس">'
-      + '<div class="p1rows" style="margin-top:8px"><div class="p1row">قُولْ أَوَّل حَرْفْ مِنِ اسْمَك</div></div>'
+      + '<div class="p1rows" style="margin-top:8px"><div class="p1row">قُلْ أَوَّلَ حَرْفٍ مِنِ اسْمِكَ</div></div>'
       + '<button class="p1btn light" id="p1csay" style="margin-top:10px">🔊 اسمع</button><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageAsk() {
