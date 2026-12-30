@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '3';
+  var VER = '4';
 
   var SND = {
     cover: 'qss-s01.mp3', st1: 'qss-s02.mp3', st2: 'qss-s03.mp3', st3: 'qss-s04.mp3',
