@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '2';
+  var VER = '3';
 
   var SND = {
     cover: 'ekh-s01.mp3', learn: 'ekh-s02.mp3', words: 'ekh-s03.mp3', ask: 'ekh-s04.mp3',
@@ -771,8 +771,8 @@ var CSS = [
     '.p1card-learn .p1likes .p1card2 img,.p1card-words .p1likes .p1card2 img,.p1card-words .p1quad .p1card2 img,.p1card-ask .p1likes .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:0!important;flex:0 0 auto!important}',
     '.p1card-learn .p1likes .p1card2 b,.p1card-words .p1likes .p1card2 b,.p1card-words .p1quad .p1card2 b{display:block!important;padding:5px 2px 7px!important;line-height:1.3!important}',
     '.p1card-learn .p1likes,.p1card-ask .p1likes,.p1card-pick .p1likes,.p1card-times .p1likes,.p1card-words .p1quad,.p1card-words .p1likes{align-items:start!important}',
-    '.p1card-learn .p1likes,.p1card-ask .p1likes{grid-template-columns:repeat(2,1fr)!important;gap:10px!important;max-width:330px!important;margin:0 auto!important}',
-    '.p1card-ask .p1ans.p1likes{grid-template-columns:repeat(2,1fr)!important;gap:10px!important;max-width:330px!important;margin:0 auto!important;align-items:start!important}',
+    '.p1card-learn .p1likes,.p1card-ask .p1likes{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;max-width:100%!important;margin:0 auto!important}',
+    '.p1card-ask .p1ans.p1likes{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;max-width:100%!important;margin:0 auto!important;align-items:start!important}',
     '.p1card-ask .p1ans.p1likes .p1card2{align-self:start!important;height:auto!important;padding:0!important;overflow:hidden!important;border-radius:16px!important;background:#fdeaf0!important;border-color:#f7d9e4!important}',
     '.p1card-ask .p1ans.p1likes .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:0!important}',
     '.p1card-learn .p1likes .p1card2,.p1card-ask .p1likes .p1card2,.p1card-pick .p1likes .p1card2,.p1card-times .p1likes .p1card2,.p1card-words .p1quad .p1card2,.p1card-words .p1likes .p1card2{align-self:start!important;height:auto!important}',
