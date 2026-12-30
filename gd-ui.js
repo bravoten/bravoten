@@ -835,6 +835,7 @@ var CSS = [
     '.p1card-words .p1quad{flex:0 0 auto!important}',
     '#p1card.p1card-words .p1stage,#p1card.p1card-pick .p1stage{display:flex!important;flex-direction:column!important;justify-content:center!important;height:calc(58vh - 6px)!important}',
     '#p1card.p1card-words .p1stage>.p1hint{flex:0 0 auto!important}',
+    '#p1card.p1card-cover,#p1card.p1card-colour,#p1card.p1card-home,#p1card.p1card-summary{background:#fdeaf0!important;border-color:#f7d9e4!important}',
     '.p1trows{gap:8px!important}',
     '.p1trow{background:#fdeaf0!important;border-color:#f7d9e4!important;padding:6px 10px!important}',
     '.p1trow img{width:92px!important;height:92px!important;border-radius:14px!important}',
