@@ -615,7 +615,7 @@ var CSS = [
   function stageCover() {
     return '<div class="p1stage"><div class="p1chips"><span class="p1chip">' + UNIT + '</span><span class="p1chip">' + CHAPTER + '</span></div>'
       + '<h1 class="p1bigtitle">' + LESSON + '</h1>'
-      + '<img class="p1coverimg" src="' + q('ekh-trio.webp') + '" alt="أنا وأخي وأختي من كتاب الوزارة">'
+      + '<img class="p1coverimg" src="' + q('ekh-cover.webp') + '" alt="أنا وأخي وأختي من كتاب الوزارة">'
       + '<button class="p1btn" id="p1start" style="margin-top:8px">يلا نبدأ</button><p class="p1fb" id="p1fb"></p></div>';
   }
   function stageLearn() {
@@ -769,7 +769,15 @@ var CSS = [
     '.p1card-draw .p1duo2 .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}',
     '.p1card-learn .p1likes .p1card2,.p1card-words .p1likes .p1card2,.p1card-words .p1quad .p1card2,.p1card-ask .p1likes .p1card2{padding:0!important;overflow:hidden!important;border-radius:16px!important;gap:0!important;align-items:stretch!important;justify-content:flex-start!important;background:#fdeaf0!important;border-color:#f7d9e4!important}',
     '.p1card-learn .p1likes .p1card2 img,.p1card-words .p1likes .p1card2 img,.p1card-words .p1quad .p1card2 img,.p1card-ask .p1likes .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:0!important;flex:0 0 auto!important}',
-    '.p1card-learn .p1likes .p1card2 b,.p1card-words .p1likes .p1card2 b,.p1card-words .p1quad .p1card2 b{display:block!important;padding:5px 2px 7px!important;line-height:1.3!important}'
+    '.p1card-learn .p1likes .p1card2 b,.p1card-words .p1likes .p1card2 b,.p1card-words .p1quad .p1card2 b{display:block!important;padding:5px 2px 7px!important;line-height:1.3!important}',
+    '.p1card-learn .p1likes,.p1card-ask .p1likes,.p1card-pick .p1likes,.p1card-times .p1likes,.p1card-words .p1quad,.p1card-words .p1likes{align-items:start!important}',
+    '.p1card-learn .p1likes,.p1card-ask .p1likes{grid-template-columns:repeat(2,1fr)!important;gap:10px!important;max-width:330px!important;margin:0 auto!important}',
+    '.p1card-ask .p1ans.p1likes{grid-template-columns:repeat(2,1fr)!important;gap:10px!important;max-width:330px!important;margin:0 auto!important;align-items:start!important}',
+    '.p1card-ask .p1ans.p1likes .p1card2{align-self:start!important;height:auto!important;padding:0!important;overflow:hidden!important;border-radius:16px!important;background:#fdeaf0!important;border-color:#f7d9e4!important}',
+    '.p1card-ask .p1ans.p1likes .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:0!important}',
+    '.p1card-learn .p1likes .p1card2,.p1card-ask .p1likes .p1card2,.p1card-pick .p1likes .p1card2,.p1card-times .p1likes .p1card2,.p1card-words .p1quad .p1card2,.p1card-words .p1likes .p1card2{align-self:start!important;height:auto!important}',
+    '.p1card-times .p1likes .p1card2 img,.p1card-pick .p1likes .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:12px!important}',
+    '.p1stage img.p1coverimg{width:calc(100% + 28px)!important;max-width:calc(100% + 28px)!important;height:auto!important;min-height:0!important;max-height:none!important;margin:6px -14px!important;border-radius:18px!important;object-fit:cover!important;flex:0 0 auto!important}'
   ];
   var CSSALL = CSS + (typeof AEXTRA === 'string' ? AEXTRA : AEXTRA.join('')) + AEXTRA2.join('') + AEXTRA3.join('') + AEXTRA4.join('') + EKHX.join('') + EKHX2.join('');
 
