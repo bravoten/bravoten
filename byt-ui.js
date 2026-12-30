@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '4';
+  var VER = '5';
 
   var SND = {
     cover: 'byt-s01.mp3', learn: 'byt-s02.mp3', words: 'byt-s03.mp3', ask: 'byt-s04.mp3',
