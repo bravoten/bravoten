@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '4';
+  var VER = '5';
 
   var SND = {
     cover: 'qss-s01.mp3', st1: 'qss-s02.mp3', st2: 'qss-s03.mp3', st3: 'qss-s04.mp3',
@@ -32,10 +32,10 @@
 
   /* نشاط ٢ — أفراد أسرة باسم من صفحة ٣٠ */
   var FACES = [
-    { img: 'qss-f1.webp', name: 'الْجَدَّة', gen: 'الْجَدَّةِ' },
-    { img: 'qss-f2.webp', name: 'الْأُخْت', gen: 'الْأُخْتِ' },
-    { img: 'qss-f3.webp', name: 'الْأَب', gen: 'الْأَبِ' },
-    { img: 'qss-f4.webp', name: 'الْأُمّ', gen: 'الْأُمِّ' }
+    { icon: '👵', name: 'الْجَدَّة', gen: 'الْجَدَّةِ' },
+    { icon: '👧', name: 'الْأُخْت', gen: 'الْأُخْتِ' },
+    { icon: '👨', name: 'الْأَب', gen: 'الْأَبِ' },
+    { icon: '👩', name: 'الْأُمّ', gen: 'الْأُمِّ' }
   ];
 
   /* سؤال من نص القصة */
@@ -770,18 +770,22 @@ var CSS = [
     '.qssPicBtn img{width:100%;height:auto;max-height:min(24vh,178px);object-fit:contain;border-radius:12px;display:block}',
     '.qssPicBtn.on{border-color:#20a78e;box-shadow:0 0 0 4px #20a78e26}',
     '.qssPicBtn.bad{border-color:#e0506e;box-shadow:0 0 0 4px #e0506e22}',
-    '.qssFaces{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-top:8px}',
-    '.qssFace{background:none;border:0;padding:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}',
-    '.qssFace img{width:min(25vw,94px);height:min(25vw,94px);border-radius:50%;display:block;transition:box-shadow .2s}',
-    '.qssFace span{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-weight:900;font-size:.92rem;color:#26305a}',
-    '.qssFace.on img{box-shadow:0 0 0 4px #20a78e59}',
+    '.qssFaces{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px;margin-top:10px;width:100%}',
+    '.qssFace{background:#fff;border:2px solid #ece7f5;border-radius:18px;padding:14px 8px 11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}',
+    '.qssFace[data-i="0"]{background:#fff3f8}',
+    '.qssFace[data-i="1"]{background:#f3f2ff}',
+    '.qssFace[data-i="2"]{background:#eff6ff}',
+    '.qssFace[data-i="3"]{background:#fff1f1}',
+    '.qssFace .qssEmo{font-size:min(11vw,42px);line-height:1.1}',
+    '.qssFace span.qssNm{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-weight:900;font-size:1rem;color:#26305a}',
+    '.qssFace.on{background:#f1fdf9;border-color:#20a78e;transform:scale(1.05);box-shadow:0 6px 16px #20a78e33}',
     '.qssTree{width:100%;max-width:100%;height:auto;display:block;margin:10px auto 0;border-radius:14px}',
     '.qssSmall{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-weight:900;font-size:.82rem;color:#20a78e;margin:12px 0 0;text-align:center;line-height:1.7}',
     '.qssCard{justify-content:center}',
     '.p1card-ask .p1opt{display:block;width:100%;margin:9px 0;font-size:1.05rem;padding:13px 10px}',
     '.p1card-act1 .qssTwo{margin-top:12px}',
     '.p1card-act1 .qssPicBtn img{max-height:min(28vh,225px)}',
-    '.p1card-act2 .qssFace img{width:min(28vw,108px);height:min(28vw,108px)}'
+    '.p1card-act2 .qssFace .qssEmo{font-size:min(13vw,52px)}'
   ];
 
   function injectCSS2() {
@@ -819,7 +823,7 @@ var CSS = [
   function stageAct2() {
     var h = '<div class="p1stage"><p class="p1hint" style="margin:0 0 2px;font-weight:900;font-size:.86rem;line-height:1.6">نَشَاطُ ٢ — أَخْتَارُ فَرْدًا مِنْ أَفْرَادِ أُسْرَةِ بَاسِمٍ، وَأُمَثِّلُ دَوْرَهُ</p><div class="qssFaces">';
     FACES.forEach(function (f, i) {
-      h += '<button class="qssFace" data-i="' + i + '"><img src="' + q(f.img) + '" alt="' + f.name + '"><span>' + f.name + '</span></button>';
+      h += '<button class="qssFace" data-i="' + i + '"><span class="qssEmo">' + f.icon + '</span><span class="qssNm">' + f.name + '</span></button>';
     });
     return h + '</div><p class="p1fb" id="p1fb"></p></div>';
   }
