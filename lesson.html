@@ -194,6 +194,7 @@ body.bookmode .card{overflow:visible}
 <script src="zr3-ui.js?v=3"></script>
 <script src="hdha-ui.js?v=2"></script>
 <script src="amy-ui.js?v=2"></script>
+<script src="ekh-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1072,19 +1073,27 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       ]
     },
     {
-      t: 'أخي وأختي',
-      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 41 من ملف الكتاب',
-      goal: 'أتعرف على أخي وأختي، وألعب معهما بلطف.',
+      t: 'إِخْوَتِي وَأَلْعَابِي',
+      crumb: 'KG1 · الوحدة الثانية: أنا وأسرتي · إِخْوَتِي وَأَلْعَابِي',
+      src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة ٤١–٤٢',
+      goal: 'أتعرف على أخي وأختي، وألعب معهما، وأعبّر عن حبي لهما.',
       steps: [
-        { h: 'نشاهد الفيديو', video: 'videos/akhi-wokhti.mp4', p: 'نتفرج على الفيديو مرة، وبعدين نكرر معاه.' },
-        { h: 'أخي وأختي', p: 'أخي ولد وأختي بنت. هما من أسرتي ونلعب معًا.', items: [['👦', 'أخي'], ['👧', 'أختي'], ['🧒', 'أنا']] },
-        { h: 'ألعابنا', p: 'ألعابنا كثيرة: كرة وسيارة ومكعبات وعروسة. نشارك ألعابنا ولا نتشاجر.', items: [['⚽', 'كرة'], ['🚗', 'سيارة'], ['🧱', 'مكعبات'], ['🧸', 'دب']] },
+        { h: 'إخوتي وألعابي', p1: 'cover' },
+        { h: 'نشاط ١: أتعرف أخي وأختي', p1: 'learn' },
+        { h: 'كلمات الدرس', p1: 'words' },
+        { h: 'مين الأخت؟', p1: 'ask' },
+        { h: 'نشاط ٢: الأوقات السعيدة مع إخوتي', p1: 'times' },
+        { h: 'نشاط ٣: أرسم ألعابي', p1: 'draw' },
+        { h: 'أنا تعلمت: أختار أخي وأختي', p1: 'pick' },
+        { h: 'نشاط منزلي', p1: 'home' },
+        { h: 'شهادة الإنجاز', p1: 'cert' },
+        { h: 'الخلاصة', p1: 'summary' }
       ],
       q: [
-        { q: 'اختر صورة أخي.', o: ['👦 أخي', '👧 أختي', '👩 أمي'], a: '👦 أخي' },
-        { q: 'ماذا نفعل بألعابنا؟', o: ['نشارك أصدقاءنا', 'نخبّئها', 'نكسرها'], a: 'نشارك أصدقاءنا' },
-        { q: 'أيّ شيء لعبة؟', o: ['⚽ كرة', '🍽️ طبق', '🛏️ سرير'], a: '⚽ كرة' },
-      ],
+        { q: 'الدَّرْس اِسْمُه إيه؟', o: ['إِخْوَتِي وَأَلْعَابِي', 'أُمِّي وَأَبِي', 'البَحْر'], a: 'إِخْوَتِي وَأَلْعَابِي' },
+        { q: 'مِين اللي بيلعب معانا في البيت؟', o: ['أَخِي وَأُخْتِي', 'الجيران', 'المدرّس'], a: 'أَخِي وَأُخْتِي' },
+        { q: 'نعمل إيه مع ألعابنا؟', o: ['نِلْعَب مع بعض', 'نكسرها', 'نرميها'], a: 'نِلْعَب مع بعض' }
+      ]
     },
     L('الميم'),
     {
@@ -2162,7 +2171,8 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_BHR && _lt.indexOf('البَحْر') >= 0) return window.BT_BHR;
     if (cid === 'kg1-ar' && window.BT_ZR3 && _lt.indexOf('أَنَا أَزْرَع') >= 0) return window.BT_ZR3;
     if (cid === 'kg1-ar' && window.BT_HDHA && _lt.indexOf('هَذَا أَنَا') >= 0) return window.BT_HDHA;
-    if (cid === 'kg1-ar' && window.BT_AMY && _lt.indexOf('أُمِّي وَأَبِي') >= 0) return window.BT_AMY;
+    if (cid === 'kg1-ar' && window.BT_EKH && _lt.indexOf('إِخْوَتِي') >= 0) return window.BT_EKH;
+    if (window.BT_AMY && _lt.indexOf('أُمِّي وَأَبِي') >= 0) return window.BT_AMY;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
     if (_lt.indexOf('الحاء') >= 0 && window.BT_P1H) return window.BT_P1H;
