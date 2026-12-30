@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '2';
+  var VER = '4';
 
   var SND = {
     cover: 'byt-s01.mp3', learn: 'byt-s02.mp3', words: 'byt-s03.mp3', ask: 'byt-s04.mp3',
@@ -621,7 +621,8 @@ var CSS = [
     '.p1mitem.sel{border-color:#7b6ce0;box-shadow:0 0 0 3px #7b6ce044}',
     '.p1mitem.on{border-color:#20a78e;background:#e9f7ef}',
     '.p1mitem.bad{border-color:#e05a5a;background:#fdecec}',
-    '.p1card-times .p1stage,.p1card-home .p1stage,.p1card-words .p1stage{justify-content:flex-start!important}',
+    '.p1card-times .p1stage,.p1card-words .p1stage{justify-content:flex-start!important}',
+    '.p1card-home .p1stage,.p1card-colour .p1stage{justify-content:center!important}',
     '.p1card-times .p1stage{padding-top:2px}',
     '.p1card-words .p1quad{grid-template-columns:1fr 1fr!important;gap:9px!important;max-width:100%!important;align-content:start!important}',
     '.p1card-words .p1quad .p1card2{padding:0!important;overflow:hidden!important;border-radius:16px!important}',
@@ -630,10 +631,12 @@ var CSS = [
     '.p1card-colour .p1likes{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;max-width:100%!important;align-content:start!important}',
     '.p1card-colour .p1likes .p1card2{padding:0!important;overflow:hidden!important;border-radius:16px!important}',
     '.p1card-colour .p1likes .p1card2 img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;max-height:none!important;border-radius:0!important;background:#fdeaf0}',
-    '.p1card-draw img{width:auto!important;max-width:100%!important;max-height:170px!important;height:auto!important;object-fit:contain!important;border-radius:12px!important}',
+    '.p1card-draw img{width:100%!important;max-width:342px!important;height:auto!important;max-height:200px!important;object-fit:contain!important;border-radius:12px!important}',
     '.p1card-home .p1homeimg{width:100%!important;max-width:342px!important;height:auto!important;max-height:none!important;border-radius:14px!important}',
     '.p1card-summary .p1a-sum{width:min(300px,82vw)!important;max-height:none!important;height:auto!important}',
-    '.p1card-colour .p1stage,.p1card-pick .p1stage{justify-content:flex-start!important}'
+    '.p1card-pick .p1stage{justify-content:flex-start!important}',
+    '.p1card-colour .p1figs img,.p1card-colour .p1likes .p1card2 img{max-height:min(30vh,215px)!important}',
+    '.p1card-home .p1homeimg{max-height:min(34vh,240px)!important}'
   ];
 
   function injectCSS() {
@@ -698,7 +701,7 @@ var CSS = [
   }
   function stageDraw() {
     return '<div class="p1stage"><p class="p1hint" style="margin:0 0 2px;font-weight:900;font-size:.76rem;line-height:1.5">نَشَاط ٣: أَرْسُمُ 🙂 عِنْدَ الْأَفْعَالِ الَّتِي أُحِبُّ أَنْ أَقُومَ بِهَا فِي بَيْتِي</p>'
-      + '<img style="width:100%!important;max-width:342px!important;height:196px!important;object-fit:cover!important;border-radius:14px!important" src="' + q('byt-play.webp') + '" alt="ولد يلعب">'
+      + '<img style="width:100%!important;max-width:342px!important;height:auto!important;max-height:200px!important;object-fit:contain!important;border-radius:14px!important" src="' + q('byt-play.webp') + '" alt="ولد يلعب">'
       + '<div class="p1card2" id="p1fr1" style="width:100%;max-width:330px;padding:6px;cursor:crosshair">'
       + '<canvas id="p1pad" width="620" height="300" style="display:block;width:100%;height:auto;max-height:148px;border:3px dashed #c9a06a;border-radius:12px;background:#fffdf6;touch-action:none"></canvas>'
       + '<b style="display:block;margin-top:6px">أَرْسُمُ 🙂</b></div>'
@@ -822,7 +825,7 @@ var CSS = [
     '.p1card-ask .p1ans.p1likes .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:0!important}',
     '.p1card-learn .p1likes .p1card2,.p1card-ask .p1likes .p1card2,.p1card-pick .p1likes .p1card2,.p1card-times .p1likes .p1card2,.p1card-words .p1quad .p1card2,.p1card-words .p1likes .p1card2{align-self:start!important;height:auto!important}',
     '.p1card-times .p1likes .p1card2 img,.p1card-pick .p1likes .p1card2 img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:12px!important}',
-    '.p1stage img.p1coverimg{width:calc(100% + 28px)!important;max-width:calc(100% + 28px)!important;height:auto!important;min-height:0!important;max-height:none!important;margin:6px -14px!important;border-radius:18px!important;object-fit:cover!important;flex:0 0 auto!important}'
+    '.p1stage img.p1coverimg{width:calc(100% + 28px)!important;max-width:calc(100% + 28px)!important;height:auto!important;min-height:0!important;max-height:none!important;margin:6px -14px!important;border-radius:0!important;object-fit:cover!important;background:#fdeaf0!important;flex:0 0 auto!important}'
   ];
   var BYTFIX = [
     '.p1card-colour .p1likes{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;max-width:100%!important;align-items:start!important}',
