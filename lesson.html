@@ -201,6 +201,7 @@ body.bookmode .card{overflow:visible}
 <script src="abr-ui.js?v=2"></script>
 <script src="tlm-ui.js?v=2"></script>
 <script src="qss-ui.js?v=5"></script>
+<script src="arn-ui.js?v=2"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1248,11 +1249,20 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
       t: 'قصة استماع: رحلة أرنوب في الطبيعة',
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 63 من ملف الكتاب',
       goal: 'أستمع إلى قصة «رحلة أرنوب في الطبيعة»، وأشارك في أنشطتها الثلاثة.',
+      book: 1, unit: 3, page: 63,
       steps: [
-        { h: 'نشاهد الفيديو', video: 'videos/arnoub.mp4', p: 'نتفرج على الفيديو مرة، وبعدين نكرر معاه.' },
-        { h: 'ألوّن ما شاهدَه أرنوب', p: 'نشاط ١: أستمع إلى القصة، ثم ألوّن الأشياء التي شاهدها أرنوب في الطبيعة.', items: [['🕊️', 'حمامة'], ['🌸', 'زهرة'], ['☀️', 'شمس']] },
-        { h: 'خطوات زراعة الزهرة', p: 'نشاط ٢: أرتّب مع مجموعتي الخطوات التي قام بها أرنوب لزراعة الزهرة.', items: [['🌱', 'يحفر الأرض'], ['💧', 'يسقي الزرع'], ['🌼', 'تكبر الزهرة وتزهر']] },
-        { h: 'لوحة الطبيعة', p: 'نشاط ٣: أشارك مع أسرتي تصميم لوحة جميلة عن الطبيعة (شمس - قمر - أزهار)، وأقسم اللوحة نصفين: النهار والليل.', items: [['☀️', 'النهار'], ['🌙', 'الليل']] },
+        { h: 'رِحْلَةُ أَرْنُوبَ فِي الطَّبِيعَةِ', p1: 'cover' },
+        { h: 'الْقِصَّة ١', p1: 'st1' },
+        { h: 'الْقِصَّة ٢', p1: 'st2' },
+        { h: 'الْقِصَّة ٣', p1: 'st3' },
+        { h: 'الْقِصَّة ٤', p1: 'st4' },
+        { h: 'الْقِصَّة ٥', p1: 'st5' },
+        { h: 'الْقِصَّة ٦', p1: 'st6' },
+        { h: 'الْقِصَّة ٧', p1: 'st7' },
+        { h: 'نَشَاط ١', p1: 'act1' },
+        { h: 'نَشَاط ٢', p1: 'act2' },
+        { h: 'نَشَاط ٣', p1: 'act3' },
+        { h: 'السُّؤَال', p1: 'ask' },
       ],
       q: [
         { q: 'ما اسم القصة التي نستمع إليها؟', o: ['رحلة أرنوب في الطبيعة', 'أسرتي الحبيبة', 'أنشودة أسرتي'], a: 'رحلة أرنوب في الطبيعة' },
@@ -2237,6 +2247,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_ABR && ui === 1 && _lt.indexOf('أنا أعبر') >= 0) return window.BT_ABR;
     if (cid === 'kg1-ar' && window.BT_TLM && ui === 1 && _lt.indexOf('أنا تعلمت') >= 0) return window.BT_TLM;
     if (cid === 'kg1-ar' && window.BT_QSS && ui === 1 && _lt.indexOf('قصة استماع: أسرتي الحبيبة') >= 0) return window.BT_QSS;
+    if (cid === 'kg1-ar' && window.BT_ARN && _lt.indexOf('رحلة أرنوب في الطبيعة') >= 0) return window.BT_ARN;
     if (window.BT_AMY && _lt.indexOf('أُمِّي وَأَبِي') >= 0) return window.BT_AMY;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
