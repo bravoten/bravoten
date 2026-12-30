@@ -199,6 +199,7 @@ body.bookmode .card{overflow:visible}
 <script src="gd-ui.js?v=2"></script>
 <script src="gd2-ui.js?v=1"></script>
 <script src="abr-ui.js?v=1"></script>
+<script src="tlm-ui.js?v=1"></script>
 <link rel="stylesheet" href="bt-theme.css?v=7">
 </head>
 <body>
@@ -1211,10 +1212,19 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     {
       t: 'أنا تعلمت',
       src: '📗 من كتاب الوزارة — اللغة العربية KG1 · الترم الأول · صفحة 61 من ملف الكتاب',
-      goal: 'أراجع حروف الوحدة الثانية: أ ب م ح ج د.',
+      goal: 'أراجع حروف الوحدة الأولى: أ ب م ح ج د.',
       steps: [
-        { h: 'نشاهد الفيديو', video: 'videos/ana-taallamt.mp4', p: 'نتفرج على الفيديو مرة، وبعدين نكرر معاه.' },
-        { h: 'حروفنا', p: 'تعلمنا ستة حروف في هذه الوحدة. ننطقها معًا ونتذكر كلمة لكل حرف.', items: [['🦁', 'أَسَد', 'أ'], ['🏠', 'بَيْت', 'ب'], ['🍌', 'مَوْز', 'م'], ['🐴', 'حِصَان', 'ح'], ['🐪', 'جَمَل', 'ج'], ['🐻', 'دُبّ', 'د']] },
+        { h: 'يلا نبدأ', p1: 'cover' },
+        { h: 'نشاط ١', p1: 'act1' },
+        { h: 'نشاط ٢', p1: 'act2' },
+        { h: 'نشاط ٢ مراجعة', p1: 'act2b' },
+        { h: 'نشاط ٣', p1: 'act3' },
+        { h: 'نشاط ٤', p1: 'act4' },
+        { h: 'نقرأ الحروف', p1: 'letters' },
+        { h: 'نقرأ الكلمات', p1: 'words' },
+        { h: 'دورك', p1: 'yourturn' },
+        { h: 'سؤال', p1: 'ask' },
+        { h: 'الخلاصة', p1: 'summary' },
       ],
       q: [
         { q: 'ما الحرف الأول في كلمة 🐴 حِصَان؟', o: ['ح', 'ج', 'د'], a: 'ح' },
@@ -2218,6 +2228,7 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_GDD && _lt.indexOf('جدي وجدتي') >= 0) return window.BT_GDD;
     if (cid === 'kg1-ar' && window.BT_GD2 && _lt.indexOf('أنشودة: أسرتي') >= 0) return window.BT_GD2;
     if (cid === 'kg1-ar' && window.BT_ABR && ui === 1 && _lt.indexOf('أنا أعبر') >= 0) return window.BT_ABR;
+    if (cid === 'kg1-ar' && window.BT_TLM && ui === 1 && _lt.indexOf('أنا تعلمت') >= 0) return window.BT_TLM;
     if (window.BT_AMY && _lt.indexOf('أُمِّي وَأَبِي') >= 0) return window.BT_AMY;
     if (_lt.indexOf('الميم') >= 0 && window.BT_P1M) return window.BT_P1M;
     if (_lt.indexOf('الجيم') >= 0 && window.BT_P1J) return window.BT_P1J;
