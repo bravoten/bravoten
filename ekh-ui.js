@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VER = '1';
+  var VER = '2';
 
   var SND = {
     cover: 'ekh-s01.mp3', learn: 'ekh-s02.mp3', words: 'ekh-s03.mp3', ask: 'ekh-s04.mp3',
