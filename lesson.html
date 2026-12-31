@@ -187,7 +187,6 @@ body.bookmode .card{overflow:visible}
 <script src="lam-ui.js?v=2"></script>
 <script src="seen-ui.js?v=1"></script>
 <script src="noon-ui.js?v=1"></script>
-<script src="ash-ui.js?v=6"></script>
 <script src="shm-ui.js?v=1"></script>
 <script src="bhr-ui.js?v=2"></script>
 <script src="zr3-ui.js?v=3"></script>
@@ -2246,7 +2245,6 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (cid === 'kg1-ar' && window.BT_KG1S && _lt.indexOf('السِّين') >= 0) return window.BT_KG1S;
     if (cid === 'kg1-ar' && window.BT_KG1N && _lt.indexOf('النُّون') >= 0) return window.BT_KG1N;
     if (cid === 'kg1-ar' && window.BT_AS2 && _lt.indexOf('أشجار خضراء') >= 0) return window.BT_AS2;
-    if (cid === 'kg1-ar' && window.BT_ASH && _lt.indexOf('أَشْجَار خَضْرَاء') >= 0) return window.BT_ASH;
     if (cid === 'kg1-ar' && window.BT_SHM && _lt.indexOf('الشَّمْس وَالقَمَر') >= 0) return window.BT_SHM;
     if (cid === 'kg1-ar' && window.BT_BHR && _lt.indexOf('البَحْر') >= 0) return window.BT_BHR;
     if (cid === 'kg1-ar' && window.BT_ZR3 && _lt.indexOf('أَنَا أَزْرَع') >= 0) return window.BT_ZR3;
@@ -2323,7 +2321,6 @@ window.__btErr=null;window.addEventListener('error',function(e){window.__btErr=e
     if (window.BT_ZHR && BT_ZHR.stop) BT_ZHR.stop();
     if (window.BT_FLW && BT_FLW.stop) BT_FLW.stop();
     if (window.BT_AS2 && BT_AS2.stop) BT_AS2.stop();
-    if (window.BT_ASH && BT_ASH.stop) BT_ASH.stop();
     const s = lesson.steps[step];
     if (s.p1) { renderP1Step(s); return; }
     document.body.classList.toggle('bookmode', !!(s.book || s.bookp1 != null));
