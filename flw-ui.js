@@ -93,9 +93,12 @@
     /* الألوان */
     '.zhrDots{display:flex;gap:14px;justify-content:center;margin:14px 0 6px}',
     '.zhrDot{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}',
-    '.zhrDot i{display:block;width:74px;height:74px;border-radius:50%;box-shadow:0 4px 12px #00000022;border:3px solid #fff;outline:2px solid #eceaf4}',
+    '.zhrDots{flex-direction:column;gap:8px;margin:4px 0}',
+    '.zhrDot{flex-direction:row;gap:14px;justify-content:center;align-items:center}',
+    '.zhrDot i{flex:0 0 auto}',
+    '.zhrDot i{display:block;width:clamp(104px,37vw,152px);height:clamp(104px,37vw,152px);border-radius:50%;box-shadow:0 6px 16px #0000002e;border:4px solid #fff;outline:2px solid #eceaf4}',
     '.zhrDot.on i{outline:4px solid #20a78e;transform:scale(1.06)}',
-    '.zhrDot span{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-weight:900;font-size:1rem;color:#26305a}',
+    '.zhrDot span{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-weight:900;font-size:1.35rem;color:#26305a;margin:0;min-width:96px;text-align:center}',
     /* كلمة */
     '.zhrWord{font-family:\'BTNaskh\',serif;font-weight:400;font-size:3.1rem;line-height:1.4;color:#a5641a;margin:6px 0 2px}',
     /* السؤال */
@@ -120,7 +123,10 @@
     '.zhrBravo{font-family:\'BTNaskh\',serif;font-weight:400;font-size:2.6rem;color:#15845d;margin:4px 0 2px}',
     '.zhrThree{display:flex;gap:8px;justify-content:center;align-items:flex-end;margin:8px 0 2px}',
     '.zhrThree img{width:auto;max-width:30%;max-height:min(17vh,132px)}',
-    '@media (max-width:520px){.p1card{padding:12px}}'
+    '@media (max-width:520px){.p1card{padding:12px}}',
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
   ].join('');
 
   function injectCSS() {
