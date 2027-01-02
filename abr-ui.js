@@ -434,7 +434,11 @@ var CSS = [
     '.p1pick img{height:56px;width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block}',
     '.p1pick b{font-size:.9rem}',
     '.p1dotrow .p1filldot{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#fff;border:1.5px solid #e6e2f2}',
-    '.p1dotrow .p1filldot img{width:100%;height:100%;object-fit:contain;padding:2px}'
+    '.p1dotrow .p1filldot img{width:100%;height:100%;object-fit:contain;padding:2px}',
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
   ].join('');var AEXTRA = [
     '.p1bigtitle{font-family:\'BTNaskh\',serif;font-weight:900;font-size:1.9rem;line-height:1.35;color:#5b2d8e;margin:0;text-align:center}',
     '.p1bigtitle.sm{font-size:1.5rem}',

@@ -127,6 +127,7 @@
     '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
     '.p1card{flex:1 1 auto}',
     '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
   ].join('');
 
   function injectCSS() {

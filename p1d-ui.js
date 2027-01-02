@@ -259,7 +259,12 @@
     '.p1pc img{width:100%;height:auto;display:block;transition:transform .25s,opacity .25s}',
     '.p1pc.on{opacity:.4;transform:scale(.88)}',
     '.p1jout .p1a-sum{width:min(150px,40vw);margin-top:2px}',
-  ]).concat([".p1words7{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:640px){.p1words7{grid-template-columns:repeat(4,minmax(0,1fr))}}"]).join('');
+  ]).concat([".p1words7{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:640px){.p1words7{grid-template-columns:repeat(4,minmax(0,1fr))}}",
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
+]).join('');
 
   function injectCSS() {
     if (document.getElementById('p1bcss')) return;

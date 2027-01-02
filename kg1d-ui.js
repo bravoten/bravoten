@@ -345,7 +345,11 @@
     '.p1mazezone{position:absolute;background:transparent;border:0;padding:0;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}',
     '.p1mazezone.on{box-shadow:0 0 0 3px #2e9e5b inset;background:rgba(46,158,91,.16)}',
     '.p1mazezone.bad{box-shadow:0 0 0 3px #d33 inset;background:rgba(211,51,51,.14)}',
-  ]).join('');  function injectCSS() {
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
+]).join('');  function injectCSS() {
     if (document.getElementById('p1bcss')) return;
     var st = document.createElement('style');
     st.id = 'p1bcss'; st.textContent = CSS;

@@ -298,7 +298,12 @@
     ,'.p1card-summary .p1jline{margin:0!important}'
     ,'.p1card-summary .p1btn{padding:6px 12px!important}'
     ,'.p1card-summary .p1newword img{height:26px!important}'
-  ]).concat([".p1words7{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:640px){.p1words7{grid-template-columns:repeat(4,minmax(0,1fr))}}"]).join('');
+  ]).concat([".p1words7{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:640px){.p1words7{grid-template-columns:repeat(4,minmax(0,1fr))}}",
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
+]).join('');
 
   function injectCSS() {
     if (document.getElementById('p1bcss')) return;

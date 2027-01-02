@@ -316,8 +316,12 @@
     ".p1pick b{font-size:1rem;font-family:'BTNaskh',\"Segoe UI\",Tahoma,sans-serif}",
     ".p1wcard.p1wpic img{height:min(9vh,62px);width:auto;max-width:100%;object-fit:contain;border-radius:8px;margin:0 auto 2px;display:block}",
     ".p1chip.p1sndbtn{cursor:pointer;border:0;background:#eef7f4;color:#0f7a63}",
-    ".p1card-shapes .p1chips{gap:6px}"
-  ]).join('');  function injectCSS() {
+    ".p1card-shapes .p1chips{gap:6px}",
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
+]).join('');  function injectCSS() {
     if (document.getElementById('p1bcss')) return;
     var st = document.createElement('style');
     st.id = 'p1bcss'; st.textContent = CSS;

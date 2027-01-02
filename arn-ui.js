@@ -164,7 +164,11 @@
     '.arnItem.gone{display:none}',
     '.arnQ{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-weight:900;font-size:1.02rem;line-height:1.9;color:#1d3a4d;margin:4px 0 2px}',
     '.arnNote{font-family:\'BTNaskh\',"Segoe UI",Tahoma,sans-serif;font-size:.85rem;line-height:1.75;color:#5d49ca;margin:6px 0 0}',
-    '@media (max-width:520px){.p1card{padding:14px}}'
+    '@media (max-width:520px){.p1card{padding:14px}}',
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
   ].join('');
 
   function injectCSS2() {

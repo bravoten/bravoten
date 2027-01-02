@@ -377,7 +377,11 @@ var CSS = [
     'body.lam .p1certimg.p1boardimg{width:92%;height:auto;max-height:none;margin:6px auto 0}',
     'body.lam .p1certimg.p1boardimg{width:auto;height:min(16vh,120px);max-height:none;margin:4px auto 0}',
     'body.lam .p1newword img{height:44px!important}',
-    'body.lam .p1card-cert .p1hint{font-size:.86rem;line-height:1.5}'
+    'body.lam .p1card-cert .p1hint{font-size:.86rem;line-height:1.5}',
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
   ].join('');
   function injectCSS() {
     if (document.getElementById('p1bcss')) return;

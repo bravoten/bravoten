@@ -339,8 +339,12 @@
     ".p1tile{padding:0;border:0;background:none;cursor:pointer;line-height:0}",
     ".p1tile img{width:100%;height:auto;display:block;border-radius:14px;border:3px solid transparent}",
     ".p1tile.on img{border-color:#22a06b}",
-    ".p1tile.bad img{border-color:#e0483d}"
-  ]).join('');  function injectCSS() {
+    ".p1tile.bad img{border-color:#e0483d}",
+    '.p1wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 139px)}',
+    '.p1card{flex:1 1 auto}',
+    '.p1nav{margin-top:auto}',
+    '.p1wrap:has(+ .p1book){min-height:calc(100dvh - 214px)}',
+]).join('');  function injectCSS() {
     if (document.getElementById('p1bcss')) return;
     var st = document.createElement('style');
     st.id = 'p1bcss'; st.textContent = CSS;
